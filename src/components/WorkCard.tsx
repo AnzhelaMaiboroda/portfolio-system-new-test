@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import { DESKTOP_MIN, TABLET_MIN } from "@/breakpoints";
 
 export interface WorkCardProps {
   /** Назва роботи. */
@@ -46,7 +47,7 @@ export function WorkCard({
           src={image}
           alt={imageAlt}
           fill
-          sizes="(min-width: 1121px) 33vw, (min-width: 901px) 50vw, 100vw"
+          sizes={`(min-width: ${DESKTOP_MIN}px) 33vw, (min-width: ${TABLET_MIN}px) 50vw, 100vw`}
           className="object-cover object-top"
         />
       </span>

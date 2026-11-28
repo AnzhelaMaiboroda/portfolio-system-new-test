@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { TABLET_MIN } from "@/breakpoints";
 
 export interface MobileMenuLink {
   label: string;
@@ -39,7 +40,7 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
         buttonRef.current?.focus();
       }
     };
-    const wide = window.matchMedia("(min-width: 901px)");
+    const wide = window.matchMedia(`(min-width: ${TABLET_MIN}px)`);
     const onResize = () => {
       if (wide.matches) setOpen(false);
     };
@@ -62,7 +63,7 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent focus-visible:outline-2"
+        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
       >
         <svg
           viewBox="0 0 24 24"

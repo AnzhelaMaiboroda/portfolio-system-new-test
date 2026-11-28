@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { TABLET_MIN } from "@/breakpoints";
 import { Button } from "./Button";
 
 export interface HeroProps {
@@ -27,7 +28,7 @@ function ArrowRight() {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -66,7 +67,7 @@ export function Hero({
               alt={imageAlt}
               fill
               priority
-              sizes="(min-width: 901px) 50vw, 100vw"
+              sizes={`(min-width: ${TABLET_MIN}px) 50vw, 100vw`}
               className="object-cover object-top"
             />
           </div>
@@ -76,7 +77,7 @@ export function Hero({
           <div className="grid w-full grid-cols-4 gap-4 px-4 tablet:grid-cols-12 tablet:gap-6 tablet:px-8 desktop:px-gutter">
             <div className="col-span-4 flex flex-col items-start gap-8 tablet:col-span-5 desktop:col-span-6 desktop:gap-gutter">
               <div className="flex flex-col gap-8">
-                <h1 className="m-0 font-body text-heading text-ink desktop:text-display">
+                <h1 className="m-0 font-body text-display-sm text-ink desktop:text-display">
                   {title}
                 </h1>
                 <p className="m-0 font-display text-subtitle text-ink">{tagline}</p>

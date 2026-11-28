@@ -22,12 +22,12 @@ const meta = {
 **Варіанти.** Один вигляд; розкладка змінюється за шириною екрана: до 900px бургер, від 901px рядок пунктів, від 1121px бічний відступ \`gutter\`.
 
 **Стани**
-- ім'я: \`font-display\`, \`text-heading\` (на мобільному \`text-subtitle\`), жирний.
-- пункти: \`text-body\`, \`ink\`; hover змінює колір на \`accent\` (лише на пристроях з курсором).
+- ім'я: \`font-display\`, \`text-heading\` (на мобільному \`text-heading-sm\`); hover: заливка \`hover-fill\`.
+- пункти: \`text-body\`, \`ink\`; hover: заливка \`hover-fill\` з \`rounded-control\` (лише на пристроях з курсором).
 - focus (клавіатура): контур 2px кольору \`accent\` з відступом 4px.
 - стани перемикача мови й мобільного меню описані в їхніх компонентах.
 
-**Токени:** \`ink\`, \`accent\`, \`line\`, \`font-display\`, \`font-body\`, \`text-heading\`, \`text-subtitle\`, \`text-body\`, \`nav-gap\`, \`gutter\`, \`tablet:\` і \`desktop:\`.
+**Токени:** \`ink\`, \`accent\`, \`hover-fill\`, \`line\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-heading\`, \`text-heading-sm\`, \`text-body\`, \`nav-gap\`, \`gutter\`, \`tablet:\` і \`desktop:\`.
 
 **Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; контур фокусу \`accent\` на \`canvas\` 14,13:1. Фон шапки прозорий: вона лежить на \`canvas\` або на нижній темній частині світіння.
 

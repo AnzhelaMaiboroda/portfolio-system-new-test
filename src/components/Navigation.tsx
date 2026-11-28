@@ -40,7 +40,7 @@ export function Navigation({
       <div className="flex items-center justify-between px-4 py-2 tablet:px-8 tablet:py-4 desktop:px-gutter">
         <Link
           href={homeHref}
-          className="font-display text-subtitle font-bold text-ink outline-offset-4 outline-accent focus-visible:outline-2 tablet:text-heading"
+          className="-mx-2 rounded-control px-2 font-display text-heading-sm text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2 tablet:text-heading"
         >
           {name}
         </Link>
@@ -50,7 +50,7 @@ export function Navigation({
               <Link
                 key={link.href}
                 href={link.href}
-                className="font-body text-body text-ink outline-offset-4 outline-accent hover:text-accent focus-visible:outline-2"
+                className="-mx-3 rounded-control px-3 py-2 font-body text-body text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
               >
                 {link.label}
               </Link>

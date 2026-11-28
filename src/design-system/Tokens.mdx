@@ -62,8 +62,20 @@ import { fontVariables as fv } from "../app/fonts";
     <div className="font-body text-lead">Дивитися роботи</div>
   </div>
   <div>
-    <div className="font-body text-body text-ink-muted">text-lead · font-display, font-normal (навички)</div>
-    <div className="font-display text-lead font-normal">Design Systems</div>
+    <div className="font-body text-body text-ink-muted">text-skill · font-display (навички)</div>
+    <div className="font-display text-skill">Design Systems</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-caption · font-display (навички на мобільному) [запропоновано]</div>
+    <div className="font-display text-caption">Design Systems</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-display-sm · font-body (заголовок до 1120px) [запропоновано]</div>
+    <div className="font-body text-display-sm">Цифровий досвід як архітектурний маршрут</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-heading-sm · font-display (логотип на мобільному) [запропоновано]</div>
+    <div className="font-display text-heading-sm">Єва Мартинюк</div>
   </div>
   <div>
     <div className="font-body text-body text-ink-muted">text-lang · font-body</div>
@@ -103,11 +115,11 @@ import { fontVariables as fv } from "../app/fonts";
 
 <div className={fv + " sb-unstyled bg-canvas text-ink flex flex-wrap gap-6 p-6 rounded-card font-body text-body"}>
   <div className="flex flex-col items-start gap-2">
-    <span className="bg-accent h-touch w-gutter rounded-control" />
+    <span className="bg-accent h-touch w-8 rounded-control" />
     <span>rounded-control</span>
   </div>
   <div className="flex flex-col items-start gap-2">
-    <span className="bg-surface border border-line h-touch w-gutter rounded-card" />
+    <span className="bg-surface border border-line h-touch w-8 rounded-card" />
     <span>rounded-card</span>
   </div>
 </div>
@@ -117,9 +129,9 @@ import { fontVariables as fv } from "../app/fonts";
 ## Пропорції картинок
 
 <div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col items-start gap-2 p-6 rounded-card font-body text-body"}>
-  <span className="bg-surface border border-line aspect-portrait w-gutter" />
+  <span className="bg-surface border border-line aspect-portrait w-8" />
   <span>aspect-portrait (портрет hero)</span>
-  <span className="bg-surface border border-line aspect-cover w-gutter" />
+  <span className="bg-surface border border-line aspect-cover w-8" />
   <span>aspect-cover (обкладинка картки роботи) [запропоновано]</span>
 </div>
 

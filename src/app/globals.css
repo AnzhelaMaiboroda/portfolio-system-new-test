@@ -60,6 +60,23 @@
   --text-body--line-height: 1.4;
   --text-body--letter-spacing: 0.27px;
   --text-body--font-weight: 500;
+  /* Компактні й додаткові стилі [запропоновано, значення зі старого проєкту] */
+  --text-display-sm: 32px; /* заголовок до 1120px */
+  --text-display-sm--line-height: 1.49;
+  --text-display-sm--letter-spacing: 1.92px;
+  --text-display-sm--font-weight: 700;
+  --text-heading-sm: 22px; /* логотип на мобільному */
+  --text-heading-sm--line-height: 1.4;
+  --text-heading-sm--letter-spacing: 0.66px;
+  --text-heading-sm--font-weight: 700;
+  --text-skill: 24px; /* навички: Bona Nova SC */
+  --text-skill--line-height: 1.4;
+  --text-skill--letter-spacing: 0.72px;
+  --text-skill--font-weight: 400;
+  --text-caption: 16px; /* навички на мобільному, дрібний текст */
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.48px;
+  --text-caption--font-weight: 400;
 
   /* ---------- Пропорції картинок ---------- */
   --aspect-portrait: 688 / 954; /* портрет на першому екрані */
@@ -70,6 +87,7 @@
      Відстані між великими секціями (--spacing-section) у макеті ще немає. */
   --container-page: 1376px;
   --breakpoint-*: initial;
+  /* Ті самі значення в src/breakpoints.ts (для JS) і в @media нижче: змінюй разом */
   --breakpoint-tablet: 901px; /* від 901: малий ноутбук */
   --breakpoint-desktop: 1121px; /* від 1121: десктоп */
 }
