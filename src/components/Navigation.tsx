@@ -36,7 +36,7 @@ export function Navigation({
   current,
 }: NavigationProps) {
   return (
-    <header className="relative z-10 border-b border-line">
+    <header className="relative z-30 border-b border-line">
       <div className="flex items-center justify-between px-4 py-2 tablet:px-8 tablet:py-4 desktop:px-gutter">
         <Link
           href={homeHref}

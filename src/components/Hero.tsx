@@ -57,17 +57,22 @@ export function Hero({
     <section className="hero-glow relative flex min-h-screen flex-col overflow-hidden px-4 text-ink tablet:px-8">
       {header}
       <div className="relative flex flex-1 flex-col">
-        <div className="hero-fade relative aspect-portrait w-full tablet:absolute tablet:inset-y-0 tablet:right-0 tablet:aspect-auto tablet:w-1/2">
-          <Image
-            src={image}
-            alt={imageAlt}
-            fill
-            priority
-            sizes="(min-width: 901px) 50vw, 100vw"
-            className="object-cover object-top"
-          />
+        {/* Від 901px висота портрета дорівнює висоті екрана (модель видно повністю,
+            а не обрізану по плечі), ширина йде за пропорцією aspect-portrait */}
+        <div className="hero-fade relative aspect-portrait w-full tablet:absolute tablet:inset-y-0 tablet:right-0 tablet:flex tablet:aspect-auto tablet:w-1/2 tablet:justify-center">
+          <div className="relative size-full tablet:aspect-portrait tablet:h-full tablet:w-auto tablet:max-w-full">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              priority
+              sizes="(min-width: 901px) 50vw, 100vw"
+              className="object-cover object-top"
+            />
+          </div>
         </div>
-        <div className="relative z-10 -mt-8 flex flex-1 items-center py-8 tablet:mt-0">
+        {/* Відступи зверху й знизу не менше gutter: текст не липне до ліній і блоку навичок */}
+        <div className="relative z-10 -mt-8 flex flex-1 items-center py-8 tablet:mt-0 tablet:py-gutter">
           <div className="grid w-full grid-cols-4 gap-4 px-4 tablet:grid-cols-12 tablet:gap-6 tablet:px-8 desktop:px-gutter">
             <div className="col-span-4 flex flex-col items-start gap-8 tablet:col-span-5 desktop:col-span-6 desktop:gap-gutter">
               <div className="flex flex-col gap-8">

@@ -60,7 +60,7 @@ export function LanguageSwitcher({ label, current, options }: LanguageSwitcherPr
         aria-controls={listId}
         aria-label={`${label}: ${active.label}`}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-touch cursor-pointer items-center gap-2 font-body text-lang text-ink outline-offset-4 outline-accent focus-visible:outline-2"
+        className="flex min-h-touch cursor-pointer items-center gap-2 rounded-control px-2 font-body text-lang text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
       >
         <span>{active.label}</span>
         <svg
