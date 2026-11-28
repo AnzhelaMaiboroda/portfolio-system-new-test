@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { SkillsBar } from "./SkillsBar";
 
 const meta = {
-  title: "Components/SkillsBar",
+  title: "Sections/SkillsBar",
   component: SkillsBar,
   tags: ["autodocs"],
   parameters: {
@@ -20,7 +20,7 @@ const meta = {
 
 **Стани.** Блок не інтерактивний, станів hover і focus немає. Текст \`font-display\`: \`text-skill\` (від 901px) або \`text-caption\` (на мобільному).
 
-**Токени:** \`ink\`, \`line\`, \`overlay\`, \`font-display\`, \`text-skill\`, \`text-caption\`, \`gutter\`, \`tablet:\` і \`desktop:\`.
+**Токени:** \`ink\`, \`line\`, \`overlay\`, \`font-display\`, \`text-skill\`, \`text-caption\`, \`page-px\`, \`tablet:\` і \`desktop:\`.
 
 **Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; на \`overlay\` не менше 14:1.
 
@@ -31,7 +31,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { SkillsBar } from "@/components/SkillsBar";
+import { SkillsBar } from "@/app/[lang]/_sections/SkillsBar";
 
 <SkillsBar
   label="Навички"

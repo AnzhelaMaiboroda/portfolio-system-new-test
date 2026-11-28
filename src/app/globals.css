@@ -82,6 +82,19 @@
   --aspect-portrait: 688 / 954; /* портрет на першому екрані */
   --aspect-cover: 4 / 3; /* обкладинка картки роботи [запропоновано] */
 
+  /* ---------- Анімація ---------- */
+  --animate-menu-in: menu-in 0.2s ease-out; /* поява панелі мобільного меню */
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   /* ---------- Контейнер і точки зламу ---------- */
   /* Ширина контенту: лише для сторінок (max-w-page), не для компонентів.
      Відстані між великими секціями (--spacing-section) у макеті ще немає. */
@@ -159,4 +172,49 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+  Утиліти розкладки сторінки: єдине місце, де вживаються токени gutter і nav-gap.
+  Компоненти беруть готові імена (page-px, page-py, cta-gap, nav-gap-sm, nav-gap-lg).
+  Значення точок зламу ті самі, що --breakpoint-* у @theme.
+*/
+/* Бічний відступ контенту: 16, від 901px 32, від 1121px gutter */
+@utility page-px {
+  padding-inline: --spacing(4);
+  @media (min-width: 901px) {
+    padding-inline: --spacing(8);
+  }
+  @media (min-width: 1121px) {
+    padding-inline: var(--spacing-gutter);
+  }
+}
+
+/* Вертикальний відступ текстової колонки hero: 32, від 901px gutter */
+@utility page-py {
+  padding-block: --spacing(8);
+  @media (min-width: 901px) {
+    padding-block: var(--spacing-gutter);
+  }
+}
+
+/* Проміжок між текстом і кнопкою hero: 32, від 1121px gutter (як у Figma) */
+@utility cta-gap {
+  gap: --spacing(8);
+  @media (min-width: 1121px) {
+    gap: var(--spacing-gutter);
+  }
+}
+
+/* Проміжок між пунктами меню */
+@utility nav-gap-lg {
+  gap: var(--spacing-nav-gap);
+}
+
+/* Проміжок у правій частині навігації: 8, від 901px nav-gap */
+@utility nav-gap-sm {
+  gap: --spacing(2);
+  @media (min-width: 901px) {
+    gap: var(--spacing-nav-gap);
+  }
 }

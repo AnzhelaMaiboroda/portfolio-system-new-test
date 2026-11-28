@@ -3,7 +3,7 @@ import {
   LanguageSwitcher,
   type LanguageSwitcherProps,
 } from "./LanguageSwitcher";
-import { MobileMenu, type MobileMenuLink } from "./MobileMenu";
+import { MobileMenu, type MobileMenuLink } from "@/components/MobileMenu";
 
 export interface NavigationProps {
   /** Ім'я в логотипі. */
@@ -37,15 +37,15 @@ export function Navigation({
 }: NavigationProps) {
   return (
     <header className="relative z-30 border-b border-line">
-      <div className="flex items-center justify-between px-4 py-2 tablet:px-8 tablet:py-4 desktop:px-gutter">
+      <div className="flex items-center justify-between page-px py-2 tablet:py-4">
         <Link
           href={homeHref}
           className="-mx-2 rounded-control px-2 font-display text-heading-sm text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2 tablet:text-heading"
         >
           {name}
         </Link>
-        <div className="flex items-center gap-2 tablet:gap-nav-gap">
-          <nav aria-label={navLabel} className="hidden items-center gap-nav-gap tablet:flex">
+        <div className="flex items-center nav-gap-sm">
+          <nav aria-label={navLabel} className="hidden items-center nav-gap-lg tablet:flex">
             {links.map((link) => (
               <Link
                 key={link.href}

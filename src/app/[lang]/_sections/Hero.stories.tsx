@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import portrait from "../assets/hero-portrait.png";
+import portrait from "@/assets/hero-portrait.png";
 import { Hero } from "./Hero";
 import { Navigation } from "./Navigation";
 import { SkillsBar } from "./SkillsBar";
 
 const meta = {
-  title: "Components/Hero",
+  title: "Sections/Hero",
   component: Hero,
   tags: ["autodocs"],
   parameters: {
@@ -25,7 +25,7 @@ const meta = {
 
 **Стани.** Блок сам не інтерактивний: стани кнопки описані в \`Button\`. Світіння за портретом це декоративний шар (\`hero-glow\`) з кольорів \`canvas\` і \`ink\`, воно не заходить під текст і навички.
 
-**Токени:** \`canvas\`, \`ink\`, \`aspect-portrait\`, \`font-body\`, \`font-display\`, \`text-display\`, \`text-display-sm\` (заголовок до 1120px), \`text-subtitle\`, \`gutter\`, \`tablet:\` і \`desktop:\`, а також \`Button\`.
+**Токени:** \`canvas\`, \`ink\`, \`aspect-portrait\`, \`font-body\`, \`font-display\`, \`text-display\`, \`text-display-sm\` (заголовок до 1120px), \`text-subtitle\`, \`page-px\`, \`page-py\`, \`cta-gap\` (на основі \`gutter\`), \`tablet:\` і \`desktop:\`, а також \`Button\`.
 
 **Контраст** (порахований і виміряний на макеті): білий текст на \`canvas\` 16,11:1; найгірше місце під заголовком, найближче до світіння, не нижче 7,5:1. Пар нижче 4,5:1 немає.
 
@@ -37,7 +37,7 @@ const meta = {
 
 \`\`\`tsx
 import portrait from "@/assets/hero-portrait.png";
-import { Hero } from "@/components/Hero";
+import { Hero } from "@/app/[lang]/_sections/Hero";
 
 <Hero
   title="«Цифровий досвід як архітектурний маршрут»"

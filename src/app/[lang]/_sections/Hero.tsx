@@ -1,7 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { TABLET_MIN } from "@/breakpoints";
-import { Button } from "./Button";
+import { Button } from "@/components/Button";
 
 export interface HeroProps {
   /** Головний заголовок. */
@@ -73,9 +73,9 @@ export function Hero({
           </div>
         </div>
         {/* Відступи зверху й знизу не менше gutter: текст не липне до ліній і блоку навичок */}
-        <div className="relative z-10 -mt-8 flex flex-1 items-center py-8 tablet:mt-0 tablet:py-gutter">
-          <div className="grid w-full grid-cols-4 gap-4 px-4 tablet:grid-cols-12 tablet:gap-6 tablet:px-8 desktop:px-gutter">
-            <div className="col-span-4 flex flex-col items-start gap-8 tablet:col-span-5 desktop:col-span-6 desktop:gap-gutter">
+        <div className="relative z-10 -mt-8 flex flex-1 items-center tablet:mt-0 page-py">
+          <div className="grid w-full grid-cols-4 gap-4 page-px tablet:grid-cols-12 tablet:gap-6">
+            <div className="col-span-4 flex flex-col items-start cta-gap tablet:col-span-5 desktop:col-span-6">
               <div className="flex flex-col gap-8">
                 <h1 className="m-0 font-body text-display-sm text-ink desktop:text-display">
                   {title}

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
 import portrait from "@/assets/hero-portrait.png";
-import { Hero } from "@/components/Hero";
-import { Navigation } from "@/components/Navigation";
-import { SkillsBar } from "@/components/SkillsBar";
+import { Hero } from "./_sections/Hero";
+import { Navigation } from "./_sections/Navigation";
+import { SkillsBar } from "./_sections/SkillsBar";
 import { getDictionary, hasLocale, languageOptions } from "@/i18n/dictionaries";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {

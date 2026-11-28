@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const meta = {
-  title: "Components/LanguageSwitcher",
+  title: "Sections/LanguageSwitcher",
   component: LanguageSwitcher,
   tags: ["autodocs"],
   parameters: {
@@ -38,7 +38,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { LanguageSwitcher } from "@/app/[lang]/_sections/LanguageSwitcher";
 
 <LanguageSwitcher
   label="Мова"

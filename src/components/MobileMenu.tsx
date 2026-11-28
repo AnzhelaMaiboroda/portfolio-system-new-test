@@ -31,7 +31,7 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (event: MouseEvent) => {
+    const onDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
     const onKey = (event: KeyboardEvent) => {
@@ -44,12 +44,18 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
     const onResize = () => {
       if (wide.matches) setOpen(false);
     };
-    document.addEventListener("mousedown", onDown);
+    // Клавіатура: фокус пішов за межі меню, панель закривається
+    const onFocusIn = (event: FocusEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey);
+    document.addEventListener("focusin", onFocusIn);
     wide.addEventListener("change", onResize);
     return () => {
-      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("focusin", onFocusIn);
       wide.removeEventListener("change", onResize);
     };
   }, [open]);
@@ -63,7 +69,7 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((value) => !value)}
-        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
+        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 motion-reduce:transition-none hover:bg-hover-fill focus-visible:outline-2"
       >
         <svg
           viewBox="0 0 24 24"
@@ -85,14 +91,17 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
         <nav
           id={panelId}
           aria-label={label}
-          className="absolute inset-x-4 top-full z-20 mt-2 flex flex-col gap-2 rounded-control bg-overlay p-4"
+          className="absolute inset-x-4 top-full z-20 mt-2 flex animate-menu-in flex-col gap-2 rounded-control bg-overlay p-4 motion-reduce:animate-none"
         >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               aria-current={link.href === current ? "true" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                buttonRef.current?.focus();
+              }}
               className={
                 "rounded-control p-4 font-body text-lead outline-offset-4 outline-accent focus-visible:outline-2 " +
                 (link.href === current

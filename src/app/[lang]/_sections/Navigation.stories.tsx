@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Navigation } from "./Navigation";
 
 const meta = {
-  title: "Components/Navigation",
+  title: "Sections/Navigation",
   component: Navigation,
   tags: ["autodocs"],
   parameters: {
@@ -19,7 +19,7 @@ const meta = {
 - \`language\`: параметри перемикача мови (дивись \`LanguageSwitcher\`).
 - \`current\`: адреса поточного розділу для підсвічування в мобільному меню.
 
-**Варіанти.** Один вигляд; розкладка змінюється за шириною екрана: до 900px бургер, від 901px рядок пунктів, від 1121px бічний відступ \`gutter\`.
+**Варіанти.** Один вигляд; розкладка змінюється за шириною екрана: до 900px бургер, від 901px рядок пунктів, від 1121px бічний відступ \`gutter\` (утиліта \`page-px\`).
 
 **Стани**
 - ім'я: \`font-display\`, \`text-heading\` (на мобільному \`text-heading-sm\`); hover: заливка \`hover-fill\`.
@@ -27,7 +27,7 @@ const meta = {
 - focus (клавіатура): контур 2px кольору \`accent\` з відступом 4px.
 - стани перемикача мови й мобільного меню описані в їхніх компонентах.
 
-**Токени:** \`ink\`, \`accent\`, \`hover-fill\`, \`line\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-heading\`, \`text-heading-sm\`, \`text-body\`, \`nav-gap\`, \`gutter\`, \`tablet:\` і \`desktop:\`.
+**Токени:** \`ink\`, \`accent\`, \`hover-fill\`, \`line\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-heading\`, \`text-heading-sm\`, \`text-body\`, \`nav-gap-sm\`, \`nav-gap-lg\`, \`page-px\`, \`tablet:\` і \`desktop:\`.
 
 **Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; контур фокусу \`accent\` на \`canvas\` 14,13:1. Фон шапки прозорий: вона лежить на \`canvas\` або на нижній темній частині світіння.
 
@@ -38,7 +38,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { Navigation } from "@/components/Navigation";
+import { Navigation } from "@/app/[lang]/_sections/Navigation";
 
 <Navigation
   name="Єва Мартинюк"
