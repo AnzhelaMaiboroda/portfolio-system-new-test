@@ -17,6 +17,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Усі шляхи, крім службових (_next, файли зі статикою, наприклад favicon.ico)
-  matcher: ["/((?!_next|.*\\..*).*)"],
+  // Усі шляхи, крім службових (_next, storybook, файли зі статикою, наприклад favicon.ico)
+  matcher: ["/((?!_next|storybook(?:/|$)|.*\\..*).*)"],
 };
