@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
 import portrait from "@/assets/hero-portrait.png";
+import aboutPhoto1 from "@/assets/about-1.webp";
+import aboutPhoto2 from "@/assets/about-2.webp";
+import { About } from "./_sections/About";
 import { Hero } from "./_sections/Hero";
 import { Navigation } from "./_sections/Navigation";
 import { SkillsBar } from "./_sections/SkillsBar";
@@ -11,6 +14,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const t = getDictionary(lang);
 
   return (
+    <>
     <Hero
       title={t.title}
       tagline={t.tagline}
@@ -34,5 +38,13 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
       footer={<SkillsBar skills={[...t.skills]} label={t.skillsLabel} />}
     />
+    <About
+      title={t.aboutTitle}
+      services={[...t.aboutServices]}
+      servicesLabel={t.aboutServicesLabel}
+      text={[...t.aboutText]}      photos={[aboutPhoto1, aboutPhoto2]}
+      photoAlts={[t.aboutPhotoAlts[0], t.aboutPhotoAlts[1]]}
+    />
+    </>
   );
 }

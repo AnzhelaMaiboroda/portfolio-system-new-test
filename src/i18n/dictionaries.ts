@@ -28,6 +28,21 @@ const dictionaries = {
     skillsLabel: "Навички",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Портрет Єви Мартинюк",
+    aboutTitle: "Про мене",
+    aboutServicesLabel: "Що я можу зробити як дизайнерка",
+    aboutServices: [
+      "Веб-дизайн",
+      "UX-дослідження",
+      "Дизайн-системи",
+      "Прототипування",
+      "Інтерфейси в Figma",
+      "Візуальна подача проєктів",
+    ],
+    aboutText: [
+      "Я Єва Мартинюк, архітекторка за освітою та UX/UI-дизайнерка за новим напрямом. Звикла бачити простір через композицію, ритм і деталі — тепер шукаю ці ж принципи в цифрових інтерфейсах.",
+      "Мені цікаво, як архітектурне мислення може формувати досвід взаємодії з продуктом: від першого враження до найменшого елемента. Зараз досліджую цю межу між фізичним і цифровим та хочу розвиватися в студії, де вони перетинаються.",
+    ],
+    aboutPhotoAlts: ["Єва в кріслі з ноутбуком", "Єва за робочим столом з кресленнями"],
   },
   en: {
     htmlLang: "en",
@@ -49,6 +64,21 @@ const dictionaries = {
     skillsLabel: "Skills",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Portrait of Yeva Martynyuk",
+    aboutTitle: "About me",
+    aboutServicesLabel: "What I can do as a designer",
+    aboutServices: [
+      "Web design",
+      "UX research",
+      "Design systems",
+      "Prototyping",
+      "Interfaces in Figma",
+      "Visual project presentation",
+    ],
+    aboutText: [
+      "I'm Yeva Martynyuk, an architect by education and a UX/UI designer by my new direction. I'm used to seeing space through composition, rhythm and detail — now I look for the same principles in digital interfaces.",
+      "I'm curious how architectural thinking can shape the experience of interacting with a product: from the first impression to the smallest element. I'm now exploring the line between physical and digital and want to grow in a studio where they meet.",
+    ],
+    aboutPhotoAlts: ["Yeva in an armchair with a laptop", "Yeva at her desk with drawings"],
   },
 } as const;
 
