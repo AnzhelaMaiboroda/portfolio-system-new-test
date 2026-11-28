@@ -17,6 +17,7 @@ const meta = {
 - \`size\`: \`md\` (за замовчуванням) або \`lg\`.
 - \`disabled\`: вимкнена кнопка, за замовчуванням \`false\`. Робиться через \`aria-disabled\`, кнопка лишається у фокусі.
 - \`disabledReason\`: пояснення під вимкненою кнопкою, зв'язане з нею через \`aria-describedby\`.
+- \`href\`: якщо задано, кнопка стає посиланням (\`<a>\`) з тим самим виглядом: для переходу на сторінку чи якір (\`#cases\`). Посилання не буває вимкненим, \`disabled\` тоді ігнорується.
 - решта звичайних атрибутів кнопки (\`onClick\`, \`type\`, \`aria-label\`).
 
 **Варіанти**
@@ -63,6 +64,7 @@ import { Button } from "@/components/Button";
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text" },
   },
   args: {
     children: "Дивитися роботи",

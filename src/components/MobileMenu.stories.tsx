@@ -1,0 +1,84 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { MobileMenu } from "./MobileMenu";
+
+const meta = {
+  title: "Components/MobileMenu",
+  component: MobileMenu,
+  tags: ["autodocs"],
+  parameters: {
+    layout: "padded",
+    docs: {
+      description: {
+        component: `
+Мобільне меню: кнопка-бургер і панель з пунктами меню. Видиме лише на екранах до 900px (від 901px сховане класом \`tablet:hidden\`), тому в Storybook дивись його через **Viewport** у тулбарі: обери Mobile.
+
+**Параметри**
+- \`label\`: підпис кнопки й навігації для читача екрана, наприклад «Меню». Обов'язковий.
+- \`links\`: пункти меню (\`label\`, \`href\`).
+- \`current\`: адреса поточного розділу, цей пункт підсвічується.
+
+**Варіанти.** Один вигляд.
+
+**Стани**
+- default: кнопка 44×44 (\`touch\`) з іконкою з трьох ліній кольору \`ink\`.
+- відкрите: іконка стає хрестиком, під шапкою випадає панель \`overlay\` з пунктами стовпчиком (\`text-lead\`, \`rounded-control\`, відступ 16, без розділювачів). Панель позиціонується від найближчого предка з \`relative\` (шапки).
+- hover і натиснутий пункт: заливка \`hover-fill\` (hover лише на пристроях з курсором).
+- поточний розділ: заливка \`accent\`, текст \`ink-on-accent\`.
+- focus (клавіатура): контур 2px кольору \`accent\` з відступом 4px.
+- Закривається: Escape (фокус повертається на бургер), клік поза меню, вибір пункту, перехід на ширину від 901px.
+
+**Токени:** \`ink\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`, \`touch\`.
+
+**Контраст** (порахований): \`ink\` на \`overlay\` не менше 14:1; \`ink\` на \`hover-fill\` 8,88:1; \`ink-on-accent\` на \`accent\` 14,13:1; контур фокусу \`accent\` на \`canvas\` 14,13:1.
+
+**Коли використовувати.** У шапці на вузьких екранах замість рядка пунктів. Використовується разом із \`Navigation\`, окремо зазвичай не потрібен.
+
+**Коли не використовувати.** На широких екранах: там пункти йдуть у рядок. Анімації появи панелі поки немає.
+
+**Як брати в код**
+
+\`\`\`tsx
+import { MobileMenu } from "@/components/MobileMenu";
+
+<header className="relative">
+  <MobileMenu
+    label="Меню"
+    links={[
+      { label: "Про мене", href: "#about" },
+      { label: "Проекти", href: "#cases" },
+    ]}
+  />
+</header>
+\`\`\`
+`,
+      },
+    },
+  },
+  argTypes: {
+    label: { control: "text" },
+    current: { control: "select", options: ["", "#about", "#cases", "#contacts"] },
+    links: { control: false },
+  },
+  args: {
+    label: "Меню",
+    current: "",
+    links: [
+      { label: "Про мене", href: "#about" },
+      { label: "Проекти", href: "#cases" },
+      { label: "Контакти", href: "#contacts" },
+    ],
+  },
+  // Панель позиціонується від найближчого relative: показуємо її в «шапці»
+  decorators: [
+    (Story) => (
+      <header className="relative flex justify-end border-b border-line px-4 py-2 tablet:justify-start">
+        <Story />
+      </header>
+    ),
+  ],
+} satisfies Meta<typeof MobileMenu>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Playground: Story = {};

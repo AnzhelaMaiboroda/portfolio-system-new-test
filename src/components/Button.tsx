@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type MouseEvent } from "react";
 
 export type ButtonVariant = "primary" | "secondary";
@@ -19,10 +20,15 @@ export interface ButtonProps
   disabled?: boolean;
   /** Пояснення під вимкненою кнопкою, зв'язане з нею через `aria-describedby`. */
   disabledReason?: string;
+  /**
+   * Якщо задано, кнопка стає посиланням (`<a>`) з тим самим виглядом: для переходу
+   * на сторінку або якір (`#cases`). Посилання не буває вимкненим, `disabled` ігнорується.
+   */
+  href?: string;
 }
 
 const base =
-  "inline-flex items-center justify-center rounded-control border font-body " +
+  "inline-flex items-center justify-center gap-4 rounded-control border font-body " +
   "cursor-pointer transition-colors duration-200 " +
   "outline-offset-4 outline-accent focus-visible:outline-2 " +
   "aria-disabled:cursor-not-allowed";
@@ -52,6 +58,7 @@ export function Button({
   size = "md",
   disabled = false,
   disabledReason,
+  href,
   type = "button",
   className,
   onClick,
@@ -60,6 +67,17 @@ export function Button({
 }: ButtonProps) {
   const reasonId = useId();
   const hasReason = disabled && Boolean(disabledReason);
+  const classes = [base, variants[variant], sizes[size], className]
+    .filter(Boolean)
+    .join(" ");
+
+  if (href !== undefined) {
+    return (
+      <Link href={href} aria-label={rest["aria-label"]} className={classes}>
+        {children}
+      </Link>
+    );
+  }
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (disabled) {
@@ -77,9 +95,7 @@ export function Button({
         aria-disabled={disabled || undefined}
         aria-describedby={hasReason ? reasonId : rest["aria-describedby"]}
         onClick={handleClick}
-        className={[base, variants[variant], sizes[size], className]
-          .filter(Boolean)
-          .join(" ")}
+        className={classes}
       >
         {children}
       </button>
