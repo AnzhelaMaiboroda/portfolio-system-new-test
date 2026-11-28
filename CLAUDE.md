@@ -62,7 +62,15 @@
 
 ## Компоненти
 
-Готові (кожен має одну історію в Storybook з Controls і docs): `Button` (`src/components/Button.tsx`), `FormField` (`FormField.tsx`), `WorkCard` (`WorkCard.tsx`, картка роботи з обкладинкою `aspect-cover`, `rounded-card`). Запланований перший екран: навігація, перемикач мови, блок навичок, hero з портретом. Картинки компонентів лежать у `src/assets` і імпортуються в код.
+Готові (кожен у `src/components/`, має одну історію в Storybook з Controls і docs, title `Components/<Назва>`):
+
+- **`Button`**: варіанти `primary` (заливка `accent`, текст `ink-on-accent`, 14,13:1) і `secondary` (без заливки, межа `ink-muted`); розміри `md` (`text-body`) і `lg` (`text-lead`); `rounded-control`. Hover: `primary` на `ink-muted`, `secondary` на `hover-fill`. Вимкнена через `aria-disabled` (не атрибут `disabled`), лишається у фокусі, пояснення в `disabledReason` зв'язане через `aria-describedby`.
+- **`FormField`**: текстове поле з підписом над ним, заливка `surface`, межа `ink-muted` (не `line`), `rounded-control`. Стани: hover (межа `ink`), focus, заповнене, помилка (`error`: межа `danger`, іконка й текст під полем, `aria-invalid` і `aria-describedby`), `disabled` (атрибут `disabled`).
+- **`WorkCard`**: клікабельна картка (`next/link`): обкладинка з `aspect-cover`, назва (`text-lead`), опис (`text-body`, `ink-muted`), `surface` з рамкою `line`, `rounded-card`. Hover: `hover-fill`. Картинка передається імпортом із `src/assets`, не з `public`.
+
+Спільне для всіх: focus-контур 2px `accent` з відступом 4px (`focus-visible`), hover лише через `hover:` (на пристроях з курсором), стани стилізуються в самому компоненті токенами.
+
+Ще не зроблені (перший екран): навігація, перемикач мови, блок навичок, hero з портретом.
 
 **Мобільне меню (бургер), домовлена специфікація для ≤900px:**
 - У навігації: логотип, потім перемикач мови, потім кнопка-бургер (найправіше). Пункти меню на десктопі в рядок, на мобільному в панелі.
@@ -81,7 +89,9 @@
 - Hover лише на пристроях з курсором (`@media (hover: hover) and (pointer: fine)`), щоб на дотикових екранах не залипав.
 - Усі стани (hover, focus, disabled) стилізуються в самому компоненті токенами.
 - Після змін `@theme` перезапускати dev-сервер.
-- Токени переглядаються й документуються в Storybook (сторінка «Токени»).
+- Токени й компоненти переглядаються й документуються в Storybook (`npm run storybook`, http://localhost:6006; сторінка «Токени» і розділ «Components»). Нові компоненти й картинки Storybook підхоплює лише після перезапуску.
+- Один компонент це одна історія з Controls і docs (опис, параметри, варіанти і стани, токени за іменами, контраст, коли використовувати, як брати в код). Окремих історій по станах не робимо.
+- Картинки компонентів лежать у `src/assets` і імпортуються в код.
 
 ## Посилання
 
