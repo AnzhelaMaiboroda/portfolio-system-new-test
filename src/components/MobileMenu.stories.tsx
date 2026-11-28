@@ -16,6 +16,8 @@ const meta = {
 - \`label\`: підпис кнопки й навігації для читача екрана, наприклад «Меню». Обов'язковий.
 - \`links\`: пункти меню (\`label\`, \`href\`).
 - \`current\`: адреса поточного розділу, цей пункт підсвічується.
+- \`disabled\`: вимикає меню (через \`aria-disabled\`, бургер лишається у фокусі).
+- \`disabledReason\`: пояснення для читача екрана, зв'язане з кнопкою через \`aria-describedby\`.
 
 **Варіанти.** Один вигляд.
 
@@ -25,12 +27,13 @@ const meta = {
 - hover і натиснутий пункт: заливка \`hover-fill\` (hover лише на пристроях з курсором).
 - поточний розділ: заливка \`accent\`, текст \`ink-on-accent\`.
 - focus (клавіатура): контур 2px кольору \`accent\` з відступом 4px.
+- disabled: іконка кольору \`ink-muted\`, курсор \`not-allowed\`, без hover; клік і Enter панель не відкривають, відкрита панель закривається.
 - Закривається: Escape, вибір пункту (в обох випадках фокус повертається на бургер), клік поза меню, вихід фокуса з меню, перехід на ширину від 901px.
 - Анімація: панель з'являється за 0,2s (\`animate-menu-in\`), без анімації при \`prefers-reduced-motion\`.
 
-**Токени:** \`ink\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`, \`touch\`.
+**Токени:** \`ink\`, \`ink-muted\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`, \`touch\`.
 
-**Контраст** (порахований): \`ink\` на \`overlay\` не менше 14:1; \`ink\` на \`hover-fill\` 8,88:1; \`ink-on-accent\` на \`accent\` 14,13:1; контур фокусу \`accent\` на \`canvas\` 14,13:1.
+**Контраст** (порахований): \`ink-muted\` на \`canvas\` 8,37:1 (вимкнений бургер); \`ink\` на \`overlay\` не менше 14:1; \`ink\` на \`hover-fill\` 8,88:1; \`ink-on-accent\` на \`accent\` 14,13:1; контур фокусу \`accent\` на \`canvas\` 14,13:1.
 
 **Коли використовувати.** У шапці на вузьких екранах замість рядка пунктів. Використовується разом із \`Navigation\`, окремо зазвичай не потрібен.
 
@@ -58,10 +61,14 @@ import { MobileMenu } from "@/components/MobileMenu";
     label: { control: "text" },
     current: { control: "select", options: ["", "#about", "#cases", "#contacts"] },
     links: { control: false },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     label: "Меню",
     current: "",
+    disabled: false,
+    disabledReason: "",
     links: [
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
@@ -82,3 +89,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Disabled: Story = {
+  args: { disabled: true, disabledReason: "Меню тимчасово недоступне" },
+};

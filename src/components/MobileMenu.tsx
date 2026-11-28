@@ -16,6 +16,14 @@ export interface MobileMenuProps {
   links: MobileMenuLink[];
   /** Адреса поточного розділу: цей пункт підсвічується. */
   current?: string;
+  /**
+   * Вимкнене меню. Робиться через `aria-disabled`, а не атрибут `disabled`:
+   * бургер лишається у фокусі, а читач екрана може прочитати пояснення.
+   * Клік і Enter нічого не відкривають.
+   */
+  disabled?: boolean;
+  /** Пояснення для читача екрана, зв'язане з кнопкою через `aria-describedby`. */
+  disabledReason?: string;
 }
 
 /**
@@ -23,11 +31,20 @@ export interface MobileMenuProps {
  * Панель позиціонується відносно найближчого предка з `relative` (шапки навігації).
  * Закривається по Escape, кліку поза меню, виборі пункту й на ширині від 901px.
  */
-export function MobileMenu({ label, links, current }: MobileMenuProps) {
-  const [open, setOpen] = useState(false);
+export function MobileMenu({
+  label,
+  links,
+  current,
+  disabled = false,
+  disabledReason,
+}: MobileMenuProps) {
+  const [openState, setOpen] = useState(false);
+  const open = openState && !disabled;
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  const reasonId = useId();
+  const hasReason = disabled && Boolean(disabledReason);
 
   useEffect(() => {
     if (!open) return;
@@ -68,8 +85,13 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
         aria-label={label}
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
-        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 motion-reduce:transition-none hover:bg-hover-fill focus-visible:outline-2"
+        aria-disabled={disabled || undefined}
+        aria-describedby={hasReason ? reasonId : undefined}
+        onClick={() => {
+          if (disabled) return;
+          setOpen((value) => !value);
+        }}
+        className="flex size-touch cursor-pointer items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 motion-reduce:transition-none not-aria-disabled:hover:bg-hover-fill focus-visible:outline-2 aria-disabled:cursor-not-allowed aria-disabled:text-ink-muted"
       >
         <svg
           viewBox="0 0 24 24"
@@ -87,6 +109,11 @@ export function MobileMenu({ label, links, current }: MobileMenuProps) {
           )}
         </svg>
       </button>
+      {hasReason && (
+        <span id={reasonId} className="sr-only">
+          {disabledReason}
+        </span>
+      )}
       {open && (
         <nav
           id={panelId}

@@ -19,6 +19,8 @@ const meta = {
 - \`image\`: обкладинка, імпортована з теки \`src/assets\` (не з \`public\`).
 - \`imageAlt\`: опис обкладинки для читача екрана, за замовчуванням порожній (назва вже пояснює).
 - \`href\`: куди веде картка.
+- \`disabled\`: недоступна картка (через \`aria-disabled\`, вона лишається у фокусі, але нікуди не веде).
+- \`disabledReason\`: пояснення під описом, зв'язане з карткою через \`aria-describedby\`.
 - \`className\`: лише для розташування картки в сітці.
 
 **Варіанти.** Один вигляд. Обкладинка завжди за пропорцією \`aspect-cover\`, зображення обрізається під неї (\`object-cover\`, зверху).
@@ -27,10 +29,11 @@ const meta = {
 - default: заливка \`surface\`, рамка \`line\`, кути \`rounded-card\`.
 - hover: заливка стає \`hover-fill\`. Працює лише на пристроях з курсором.
 - focus (клавіатура, \`Tab\`): контур 2px кольору \`accent\` з відступом 4px навколо всієї картки.
+- disabled: назва й опис кольору \`ink-muted\`, пояснення (\`text-caption\`) під описом, курсор \`not-allowed\`, без hover; клік нікуди не веде.
 
-**Токени:** \`surface\`, \`line\`, \`hover-fill\`, \`accent\`, \`ink\`, \`ink-muted\`, \`rounded-card\`, \`aspect-cover\`, \`text-lead\`, \`text-body\`, \`font-body\`.
+**Токени:** \`surface\`, \`line\`, \`hover-fill\`, \`accent\`, \`ink\`, \`ink-muted\`, \`rounded-card\`, \`aspect-cover\`, \`text-lead\`, \`text-body\`, \`text-caption\`, \`font-body\`.
 
-**Контраст** (порахований): назва \`ink\` на \`surface\` 13,72:1, у hover на \`hover-fill\` 8,88:1; опис \`ink-muted\` на \`surface\` 7,12:1, у hover на \`hover-fill\` 4,61:1 (не нижче 4,5:1); контур фокусу \`accent\` на \`canvas\` 14,13:1 (потрібно не менше 3:1). Рамка \`line\` декоративна, текст на ній не лежить.
+**Контраст** (порахований): у disabled назва й пояснення \`ink-muted\` на \`surface\` 7,12:1; назва \`ink\` на \`surface\` 13,72:1, у hover на \`hover-fill\` 8,88:1; опис \`ink-muted\` на \`surface\` 7,12:1, у hover на \`hover-fill\` 4,61:1 (не нижче 4,5:1); контур фокусу \`accent\` на \`canvas\` 14,13:1 (потрібно не менше 3:1). Рамка \`line\` декоративна, текст на ній не лежить.
 
 **Коли використовувати.** У списку або сітці робіт, коли кожна картка веде на сторінку роботи. Картки одного списку мають однакову пропорцію обкладинки.
 
@@ -61,6 +64,8 @@ import { WorkCard } from "@/components/WorkCard";
     imageAlt: { control: "text" },
     href: { control: "text" },
     image: { control: false },
+    disabled: { control: "boolean" },
+    disabledReason: { control: "text" },
   },
   args: {
     title: "Коворкінг",
@@ -68,6 +73,8 @@ import { WorkCard } from "@/components/WorkCard";
     image: cover,
     imageAlt: "",
     href: "#",
+    disabled: false,
+    disabledReason: "",
   },
 } satisfies Meta<typeof WorkCard>;
 
@@ -75,3 +82,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Playground: Story = {};
+
+export const Disabled: Story = {
+  args: { disabled: true, disabledReason: "Робота ще не опублікована" },
+};
