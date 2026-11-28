@@ -1,0 +1,130 @@
+import { Meta, ColorPalette, ColorItem } from "@storybook/addon-docs/blocks";
+import { fontVariables as fv } from "../app/fonts";
+
+<Meta title="Foundations/Tokens" />
+
+# Токени дизайн-системи
+
+Єдине джерело значень: блок `@theme` у `src/app/globals.css`. Тут вони лише показані. Позначка **[запропоновано]** означає, що в макеті такого значення не було: його можна змінити.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem
+    title="Поверхні й лінії"
+    subtitle="canvas, surface, line"
+    colors={{
+      "canvas (фон сторінки)": "var(--color-canvas)",
+      "surface (картки й поля) [запропоновано]": "var(--color-surface)",
+      "line (лінії й рамки карток)": "var(--color-line)",
+      "hover-fill (наведення)": "var(--color-hover-fill)",
+      "overlay (панелі, 96%)": "var(--color-overlay)",
+    }}
+  />
+  <ColorItem
+    title="Акцент"
+    subtitle="accent, ink-on-accent"
+    colors={{
+      "accent": "var(--color-accent)",
+      "ink-on-accent (текст на акценті)": "var(--color-ink-on-accent)",
+    }}
+  />
+  <ColorItem
+    title="Текст"
+    subtitle="ink, ink-muted"
+    colors={{
+      "ink (основний)": "var(--color-ink)",
+      "ink-muted (приглушений) [запропоновано]": "var(--color-ink-muted)",
+    }}
+  />
+  <ColorItem
+    title="Помилка"
+    subtitle="danger"
+    colors={{
+      "danger (текст помилки, межа поля) [запропоновано]": "var(--color-danger)",
+    }}
+  />
+</ColorPalette>
+
+## Шрифти й розміри тексту
+
+<div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col gap-6 p-6 rounded-card"}>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-display · font-body</div>
+    <div className="font-body text-display">Цифровий досвід як архітектурний маршрут</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-heading · font-display</div>
+    <div className="font-display text-heading">Єва Мартинюк</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-lead · font-body (кнопка)</div>
+    <div className="font-body text-lead">Дивитися роботи</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-lead · font-display, font-normal (навички)</div>
+    <div className="font-display text-lead font-normal">Design Systems</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-lang · font-body</div>
+    <div className="font-body text-lang">UA</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-subtitle · font-display</div>
+    <div className="font-display text-subtitle">«Архітектура + діджитал»</div>
+  </div>
+  <div>
+    <div className="font-body text-body text-ink-muted">text-body · font-body (меню)</div>
+    <div className="font-body text-body">Про мене · Проекти · Контакти</div>
+  </div>
+</div>
+
+## Відступи
+
+Лише п'ять кроків: `p-2`, `p-3`, `p-4`, `p-6`, `p-8`.
+
+<div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col gap-3 p-6 rounded-card font-body text-body"}>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-2" /><span>2 (8)</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-3" /><span>3 (12)</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-4" /><span>4 (16)</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-6" /><span>6 (24)</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-8" /><span>8 (32)</span></div>
+</div>
+
+Окремі токени розкладки (поза шкалою): `gutter` (бічні відступи контенту), `nav-gap` (проміжок між пунктами меню), `touch` (мінімальна зона натискання).
+
+<div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col gap-3 p-6 rounded-card font-body text-body"}>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-gutter" /><span>gutter</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-nav-gap" /><span>nav-gap</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-touch w-touch" /><span>touch</span></div>
+</div>
+
+## Радіуси
+
+<div className={fv + " sb-unstyled bg-canvas text-ink flex flex-wrap gap-6 p-6 rounded-card font-body text-body"}>
+  <div className="flex flex-col items-start gap-2">
+    <span className="bg-accent h-touch w-gutter rounded-control" />
+    <span>rounded-control</span>
+  </div>
+  <div className="flex flex-col items-start gap-2">
+    <span className="bg-surface border border-line h-touch w-gutter rounded-card" />
+    <span>rounded-card</span>
+  </div>
+</div>
+
+Решта кутів прямі.
+
+## Пропорції картинок
+
+<div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col items-start gap-2 p-6 rounded-card font-body text-body"}>
+  <span className="bg-surface border border-line aspect-portrait w-gutter" />
+  <span>aspect-portrait (портрет hero)</span>
+</div>
+
+Пропорція обкладинки робіт (`aspect-cover`) з'явиться, коли буде макет карток.
+
+## Правила
+
+- У компонентах і історіях лише ці токени: hex, стандартні класи Tailwind (`bg-white`, `text-sm`) і значення в квадратних дужках (`p-[13px]`) не використовуємо.
+- Контраст тексту з фоном не нижче 4,5:1.
+- Градієнт-світіння за портретом — окремий декоративний шар, він не заходить під текст і навички.

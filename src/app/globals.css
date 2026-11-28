@@ -1,7 +1,96 @@
 @import "tailwindcss";
 
-/* Токени дизайн-системи додаються тут (наступний крок). */
+/*
+  Токени дизайн-системи: єдине джерело значень.
+  Джерело: макет Figma (перший екран) + адаптив зі старого проєкту.
+  Усе, чого немає тут, у компонентах не використовуємо.
+  [запропоновано] = у макеті немає, значення підтверджено «поки».
+*/
+
+@theme {
+  /* ---------- Кольори ---------- */
+  --color-*: initial;
+  --color-canvas: #2c1e15; /* фон сторінки */
+  --color-surface: #3a2a1f; /* картки й поля [запропоновано] */
+  --color-line: #ffedde; /* декоративні лінії й рамки карток */
+  --color-accent: #ffedde; /* акцент, фон кнопки */
+  --color-ink: #ffffff; /* основний текст */
+  --color-ink-muted: #c9b8a8; /* приглушений текст [запропоновано] */
+  --color-ink-on-accent: #2c1e15; /* текст на акценті (кнопка) */
+  --color-danger: #ff7a8c; /* помилка: текст і межа поля [запропоновано] */
+  --color-hover-fill: #56473d; /* заливка при наведенні (accent 20% на canvas) */
+  --color-overlay: rgb(44 30 21 / 0.96); /* випадні панелі: список мов, меню */
+
+  /* ---------- Відступи: лише 8, 12, 16, 24, 32 px ---------- */
+  --spacing: initial;
+  --spacing-*: initial;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  /* Розкладка (поза шкалою) */
+  --spacing-gutter: 60px; /* бічні відступи контенту на десктопі */
+  --spacing-nav-gap: 40px; /* проміжок між пунктами меню */
+  --spacing-touch: 44px; /* мінімальна зона натискання */
+
+  /* ---------- Радіуси ---------- */
+  --radius-*: initial;
+  --radius-control: 9px; /* кнопки, поля */
+  --radius-card: 9px; /* картки (у макеті карток ще немає) */
+
+  /* ---------- Розміри тексту (розмір, висота рядка, трекінг, вага) ---------- */
+  --text-*: initial;
+  --text-display: 48px; /* головний заголовок */
+  --text-display--line-height: 1.49;
+  --text-display--letter-spacing: 1.92px;
+  --text-display--font-weight: 700;
+  --text-heading: 32px; /* логотип */
+  --text-heading--line-height: 1.4;
+  --text-heading--letter-spacing: 0.96px;
+  --text-heading--font-weight: 700;
+  --text-lead: 24px; /* текст кнопки, навички */
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: 0.72px;
+  --text-lead--font-weight: 500;
+  --text-lang: 24px; /* перемикач мови */
+  --text-lang--line-height: 1.4;
+  --text-lang--letter-spacing: 0.36px;
+  --text-lang--font-weight: 400;
+  --text-subtitle: 22px; /* підпис «Архітектура + діджитал» */
+  --text-subtitle--line-height: 1.4;
+  --text-subtitle--letter-spacing: 0.44px;
+  --text-subtitle--font-weight: 400;
+  --text-body: 18px; /* мітки меню */
+  --text-body--line-height: 1.4;
+  --text-body--letter-spacing: 0.27px;
+  --text-body--font-weight: 500;
+
+  /* ---------- Пропорції картинок ---------- */
+  --aspect-portrait: 688 / 954; /* портрет на першому екрані */
+
+  /* ---------- Контейнер і точки зламу ---------- */
+  --container-content: 1376px;
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 901px; /* від 901: малий ноутбук */
+  --breakpoint-desktop: 1121px; /* від 1121: десктоп */
+}
+
+/* Шрифти підключені в app/fonts.ts (next/font), змінні стоять на <html> */
+@theme inline {
+  --font-*: initial;
+  --font-display: var(--font-bona-nova), serif;
+  --font-body: var(--font-roboto-serif), serif;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+}
 
 body {
   margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
 }
