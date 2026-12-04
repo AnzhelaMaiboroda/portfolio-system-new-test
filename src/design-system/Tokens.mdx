@@ -103,10 +103,11 @@ import { fontVariables as fv } from "../app/fonts";
   <div className="flex items-center gap-4"><span className="bg-accent h-4 w-8" /><span>p-8</span></div>
 </div>
 
-Окремі токени розкладки (поза шкалою): `gutter` (бічні відступи контенту), `nav-gap` (проміжок між пунктами меню), `touch` (мінімальна зона натискання).
+Окремі токени розкладки (поза шкалою): `gutter` (бічні відступи контенту), `nav-gap` (проміжок між пунктами меню), `touch` (мінімальна зона натискання), `section` (відступ зверху й знизу в блоках сторінки).
 
 <div className={fv + " sb-unstyled bg-canvas text-ink flex flex-col gap-3 p-6 rounded-card font-body text-body"}>
   <div className="flex items-center gap-4"><span className="bg-accent h-4 w-gutter" /><span>gutter</span></div>
+  <div className="flex items-center gap-4"><span className="bg-accent h-4 w-section" /><span>section</span></div>
   <div className="flex items-center gap-4"><span className="bg-accent h-4 w-nav-gap" /><span>nav-gap</span></div>
   <div className="flex items-center gap-4"><span className="bg-accent h-touch w-touch" /><span>touch</span></div>
 </div>
@@ -139,4 +140,4 @@ import { fontVariables as fv } from "../app/fonts";
 
 - У компонентах і історіях лише ці токени: hex, стандартні класи Tailwind (`bg-white`, `text-sm`) і значення в квадратних дужках (`p-[13px]`) не використовуємо.
 - Контраст тексту з фоном не нижче 4,5:1.
-- Градієнт-світіння за портретом — окремий декоративний шар, він не заходить під текст і навички.
+- Креслення за портретом — декоративний SVG, він не заходить під текст і навички.

@@ -29,7 +29,7 @@ const meta = {
 
 **Токени:** \`ink\`, \`accent\`, \`hover-fill\`, \`line\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-heading\`, \`text-heading-sm\`, \`text-body\`, \`nav-gap-sm\`, \`nav-gap-lg\`, \`page-px\`, \`tablet:\` і \`desktop:\`.
 
-**Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; контур фокусу \`accent\` на \`canvas\` 14,13:1. Фон шапки прозорий: вона лежить на \`canvas\` або на нижній темній частині світіння.
+**Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; контур фокусу \`accent\` на \`canvas\` 14,13:1. Фон шапки прозорий: вона лежить на \`canvas\` або поверх першого екрана того самого кольору.
 
 **Коли використовувати.** Угорі кожної сторінки сайту, один раз.
 
@@ -78,6 +78,7 @@ import { Navigation } from "@/app/[lang]/_sections/Navigation";
     links: [
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
+      { label: "Послуги", href: "#services" },
       { label: "Контакти", href: "#contacts" },
     ],
     language: {

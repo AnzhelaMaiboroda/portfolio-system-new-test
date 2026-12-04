@@ -28,6 +28,7 @@
   --spacing-gutter: 60px; /* бічні відступи контенту на десктопі */
   --spacing-nav-gap: 40px; /* проміжок між пунктами меню */
   --spacing-touch: 44px; /* мінімальна зона натискання */
+  --spacing-section: 100px; /* відступ зверху й знизу між блоками сторінки */
 
   /* ---------- Радіуси ---------- */
   --radius-*: initial;
@@ -96,8 +97,7 @@
   }
 
   /* ---------- Контейнер і точки зламу ---------- */
-  /* Ширина контенту: лише для сторінок (max-w-page), не для компонентів.
-     Відстані між великими секціями (--spacing-section) у макеті ще немає. */
+  /* Ширина контенту: лише для сторінок (max-w-page), не для компонентів. */
   --container-page: 1376px;
   --breakpoint-*: initial;
   /* Ті самі значення в src/breakpoints.ts (для JS) і в @media нижче: змінюй разом */
@@ -112,36 +112,7 @@
   --font-body: var(--font-roboto-serif), serif;
 }
 
-/*
-  Декоративні шари першого екрана. Кольори тільки з токенів.
-  Світіння за портретом: canvas з прозорістю на світлій базі (ink), далі
-  згасає в чистий canvas, тому під текст і навички світла частина не заходить.
-*/
-@utility hero-glow {
-  background:
-    radial-gradient(
-      60.04% 52.75% at 66.81% 50%,
-      color-mix(in srgb, var(--color-canvas) 52%, transparent) 6.73%,
-      color-mix(in srgb, var(--color-canvas) 68%, transparent) 30.29%,
-      color-mix(in srgb, var(--color-canvas) 84%, transparent) 52.4%,
-      color-mix(in srgb, var(--color-canvas) 93%, transparent) 70.67%,
-      var(--color-canvas) 92.79%
-    ),
-    var(--color-ink);
-
-  /* Мобільний: чистий canvas, світіння лише за фото */
-  @media (max-width: 900px) {
-    background:
-      radial-gradient(
-        ellipse 70% 300px at 50% 260px,
-        color-mix(in srgb, var(--color-ink) 30%, transparent) 0%,
-        color-mix(in srgb, var(--color-ink) 12%, transparent) 55%,
-        transparent 100%
-      ),
-      var(--color-canvas);
-  }
-}
-
+/* Декоративний шар першого екрана */
 /* Нижня частина портрета розчиняється в фон (маска; колір неважливий, лише прозорість) */
 @utility hero-fade {
   @media (max-width: 900px) {

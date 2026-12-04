@@ -4,10 +4,6 @@ import { TABLET_MIN } from "@/breakpoints";
 export interface AboutProps {
   /** Великий заголовок секції. */
   title: string;
-  /** Роботи, які дизайнерка може виконати. */
-  services: string[];
-  /** Підпис списку робіт для читача екрана. */
-  servicesLabel: string;
   /** Текст про себе: абзаци. */
   text: string[];
   /** Два фото ліворуч, імпортовані з теки `assets`. */
@@ -76,14 +72,11 @@ function BlueprintDecor() {
 }
 
 /**
- * Секція «Про мене» на світлому фоні `accent`: великий заголовок, під ним роботи
- * дизайнерки трьома колонками з лініями, далі ліворуч два накладені фото з
+ * Секція «Про мене» на світлому фоні `accent`: великий заголовок, далі ліворуч два накладені фото з
  * креслярським декором, праворуч невеликий текст. На мобільному все в одну колонку.
  */
 export function About({
   title,
-  services,
-  servicesLabel,
   text,
   photos,
   photoAlts = ["", ""],
@@ -93,29 +86,15 @@ export function About({
     <section
       id="about"
       aria-labelledby="about-title"
-      className="overflow-hidden bg-accent text-ink-on-accent page-px page-py"
+      className="overflow-hidden bg-accent py-section text-ink-on-accent page-px"
     >
-      <div className="mx-auto flex w-full max-w-page flex-col gap-8 py-gutter">
+      <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <h2
           id="about-title"
           className="m-0 text-center font-display text-display-sm text-ink-on-accent desktop:text-display"
         >
           {title}
         </h2>
-
-        <ul
-          aria-label={servicesLabel}
-          className="m-0 grid list-none grid-cols-1 gap-x-6 gap-y-4 p-0 tablet:grid-cols-3"
-        >
-          {services.map((service) => (
-            <li
-              key={service}
-              className="border-t border-ink-on-accent pt-4 text-center font-display text-subtitle text-ink-on-accent"
-            >
-              {service}
-            </li>
-          ))}
-        </ul>
 
         <div className="grid grid-cols-1 items-center gap-8 pt-8 tablet:grid-cols-12 tablet:items-center tablet:gap-6 tablet:pt-gutter">
           <div className="relative flex flex-col pb-8 tablet:col-span-6 tablet:pb-0">

@@ -2,9 +2,15 @@ import { notFound } from "next/navigation";
 import portrait from "@/assets/hero-portrait.png";
 import aboutPhoto1 from "@/assets/about-1.webp";
 import aboutPhoto2 from "@/assets/about-2.webp";
+import serviceDesign from "@/assets/service-design.webp";
+import serviceSpatial from "@/assets/service-spatial.webp";
+import serviceResearch from "@/assets/service-research.webp";
+import serviceAudit from "@/assets/service-audit.webp";
+import serviceSystem from "@/assets/service-system.webp";
 import { About } from "./_sections/About";
 import { Hero } from "./_sections/Hero";
 import { Navigation } from "./_sections/Navigation";
+import { Services } from "./_sections/Services";
 import { SkillsBar } from "./_sections/SkillsBar";
 import { getDictionary, hasLocale, languageOptions } from "@/i18n/dictionaries";
 
@@ -12,6 +18,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
+  // Порядок картинок той самий, що й послуг у словнику
+  const serviceImages = [serviceDesign, serviceSpatial, serviceResearch, serviceAudit, serviceSystem];
 
   return (
     <>
@@ -38,11 +46,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       }
       footer={<SkillsBar skills={[...t.skills]} label={t.skillsLabel} />}
     />
+    <Services
+      title={t.servicesTitle}
+      intro={t.servicesIntro}
+      items={t.services.map((service, index) => ({ ...service, image: serviceImages[index] }))}
+      ctaText={t.servicesCtaText}
+      ctaHref="#contacts"
+    />
     <About
       title={t.aboutTitle}
-      services={[...t.aboutServices]}
-      servicesLabel={t.aboutServicesLabel}
-      text={[...t.aboutText]}      photos={[aboutPhoto1, aboutPhoto2]}
+      text={[...t.aboutText]}
+      photos={[aboutPhoto1, aboutPhoto2]}
       photoAlts={[t.aboutPhotoAlts[0], t.aboutPhotoAlts[1]]}
     />
     </>

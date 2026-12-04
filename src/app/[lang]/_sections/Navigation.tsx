@@ -50,7 +50,7 @@ export function Navigation({
               <Link
                 key={link.href}
                 href={link.href}
-                className="-mx-3 rounded-control px-3 py-2 font-body text-body text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
+                className="-mx-3 rounded-control px-3 py-2 font-body text-body whitespace-nowrap text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
               >
                 {link.label}
               </Link>

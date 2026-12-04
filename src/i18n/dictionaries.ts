@@ -19,28 +19,52 @@ const dictionaries = {
     links: [
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
+      { label: "Послуги", href: "#services" },
       { label: "Контакти", href: "#contacts" },
     ],
     title: "«Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.»",
     tagline: "«Архітектура + діджитал»",
-    cta: "Дивитися роботи",
-    ctaHref: "#cases",
+    cta: "Надіслати заявку",
+    ctaHref: "#contacts",
     skillsLabel: "Навички",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Портрет Єви Мартинюк",
-    aboutTitle: "Про мене",
-    aboutServicesLabel: "Що я можу зробити як дизайнерка",
-    aboutServices: [
-      "Веб-дизайн",
-      "UX-дослідження",
-      "Дизайн-системи",
-      "Прототипування",
-      "Інтерфейси в Figma",
-      "Візуальна подача проєктів",
+    servicesTitle: "Послуги",
+    servicesIntro:
+      "Допоможу вам пройти шлях від дослідження потреб користувачів до готового інтерфейсу.",
+    services: [
+      {
+        title: "UX/UI дизайн",
+        description:
+          "Проєктую вебсайти та цифрові продукти для онлайн-магазинів і сервісів. Вибудовую послідовну навігацію та зрозумілу візуальну ієрархію.",
+      },
+      {
+        title: "Phygital & Spatial UI",
+        description:
+          "Створюю концепції, що поєднують цифровий інтерфейс із фізичним простором. Це бронювання місць, інтерактивна навігація та віртуальні тури.",
+      },
+      {
+        title: "UX-дослідження та інформаційна архітектура",
+        description:
+          "Досліджую потреби й поведінку аудиторії. За допомогою User Flow прибираю зайві кроки та заплутану навігацію.",
+      },
+      {
+        title: "UX/UI аудит та редизайн",
+        description:
+          "Аналізую наявні інтерфейси та пропоную рішення для проблемних місць. Покращую мобільну версію та доступність за принципами WCAG.",
+      },
+      {
+        title: "Дизайн-системи та UI Kit",
+        description:
+          "Розробляю компоненти, стилі та правила їх використання. Така основа зберігає цілісність і спрощує масштабування продукту.",
+      },
     ],
+    servicesCtaText: "Маєте задачу? Надішліть заявку через форму.",
+    aboutTitle: "Про мене",
     aboutText: [
-      "Я Єва Мартинюк, архітекторка за освітою та UX/UI-дизайнерка за новим напрямом. Звикла бачити простір через композицію, ритм і деталі — тепер шукаю ці ж принципи в цифрових інтерфейсах.",
-      "Мені цікаво, як архітектурне мислення може формувати досвід взаємодії з продуктом: від першого враження до найменшого елемента. Зараз досліджую цю межу між фізичним і цифровим та хочу розвиватися в студії, де вони перетинаються.",
+      "Я Єва Мартинюк, студентка архітектурного університету в Чернівцях, спеціальність «Архітектура та містобудування». Завершила курс UX/UI і маю 1 рік досвіду в навчальних проєктах.",
+      "Архітектура навчила мене мислити маршрутом: де людина починає, куди повертає і як знаходить вихід. Цей підхід я переношу в інтерфейси через чітку композицію, зрозумілу навігацію та увагу до деталей.",
+      "Шукаю стажування або Junior UX/UI позицію в студії на межі архітектури та діджитал у країнах Європи. Відкрита й до фрилансу.",
     ],
     aboutPhotoAlts: ["Єва в кріслі з ноутбуком", "Єва за робочим столом з кресленнями"],
   },
@@ -55,28 +79,52 @@ const dictionaries = {
     links: [
       { label: "About me", href: "#about" },
       { label: "Projects", href: "#cases" },
+      { label: "Services", href: "#services" },
       { label: "Contacts", href: "#contacts" },
     ],
     title: "«Digital experience as an architectural route: logic, scale and a sense of space.»",
     tagline: "«Architecture + digital»",
-    cta: "View works",
-    ctaHref: "#cases",
+    cta: "Send a request",
+    ctaHref: "#contacts",
     skillsLabel: "Skills",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Portrait of Yeva Martynyuk",
-    aboutTitle: "About me",
-    aboutServicesLabel: "What I can do as a designer",
-    aboutServices: [
-      "Web design",
-      "UX research",
-      "Design systems",
-      "Prototyping",
-      "Interfaces in Figma",
-      "Visual project presentation",
+    servicesTitle: "Services",
+    servicesIntro:
+      "I can take you from user needs research to a finished interface.",
+    services: [
+      {
+        title: "UX/UI design",
+        description:
+          "I design websites and digital products for online shops and services. I build consistent navigation and a clear visual hierarchy.",
+      },
+      {
+        title: "Phygital & Spatial UI",
+        description:
+          "I create concepts that connect digital interfaces with physical space. These include seat booking, interactive navigation and virtual tours.",
+      },
+      {
+        title: "UX research and information architecture",
+        description:
+          "I research audience needs and behaviour. I use User Flows to remove extra steps and confusing navigation.",
+      },
+      {
+        title: "UX/UI audit and redesign",
+        description:
+          "I review existing interfaces and suggest solutions for problem areas. I improve the mobile version and accessibility following WCAG.",
+      },
+      {
+        title: "Design systems and UI Kits",
+        description:
+          "I build components, styles and usage guidelines. This foundation keeps a product consistent and easier to scale.",
+      },
     ],
+    servicesCtaText: "Have a task? Send a request through the form.",
+    aboutTitle: "About me",
     aboutText: [
-      "I'm Yeva Martynyuk, an architect by education and a UX/UI designer by my new direction. I'm used to seeing space through composition, rhythm and detail — now I look for the same principles in digital interfaces.",
-      "I'm curious how architectural thinking can shape the experience of interacting with a product: from the first impression to the smallest element. I'm now exploring the line between physical and digital and want to grow in a studio where they meet.",
+      "I'm Yeva Martynyuk, a student at the architecture university in Chernivtsi, majoring in Architecture and Urban Planning. I've completed a UX/UI course and have 1 year of experience in study projects.",
+      "Architecture taught me to think in routes: where a person starts, where they turn and how they find the way out. I bring this approach to interfaces through clear composition, simple navigation and attention to detail.",
+      "I'm looking for an internship or a junior UX/UI position at a studio where architecture meets digital, in European countries. I'm also open to freelance work.",
     ],
     aboutPhotoAlts: ["Yeva in an armchair with a laptop", "Yeva at her desk with drawings"],
   },
