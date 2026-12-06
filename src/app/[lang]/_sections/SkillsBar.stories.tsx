@@ -35,7 +35,7 @@ import { SkillsBar } from "@/app/[lang]/_sections/SkillsBar";
 
 <SkillsBar
   label="Навички"
-  skills={["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"]}
+  skills={["Figma", "Web Design", "UX Research", "User Flow", "Design Systems", "Interaction Design"]}
 />
 \`\`\`
 `,
@@ -48,7 +48,7 @@ import { SkillsBar } from "@/app/[lang]/_sections/SkillsBar";
   },
   args: {
     label: "Навички",
-    skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
+    skills: ["Figma", "Web Design", "UX Research", "User Flow", "Design Systems", "Interaction Design"],
   },
 } satisfies Meta<typeof SkillsBar>;
 

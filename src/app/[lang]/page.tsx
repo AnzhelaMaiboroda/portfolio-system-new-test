@@ -10,11 +10,12 @@ import serviceSystem from "@/assets/service-system.webp";
 import { submitContact } from "./actions";
 import { About } from "./_sections/About";
 import { Contact } from "./_sections/Contact";
+import { Footer } from "./_sections/Footer";
 import { Hero } from "./_sections/Hero";
 import { Navigation } from "./_sections/Navigation";
 import { Services } from "./_sections/Services";
 import { SkillsBar } from "./_sections/SkillsBar";
-import { getDictionary, hasLocale, languageOptions } from "@/i18n/dictionaries";
+import { getDictionary, hasLocale, languageOptions, siteContacts } from "@/i18n/dictionaries";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
@@ -66,6 +67,26 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       description={t.contact.description}
       form={t.contact}
       action={submitContact.bind(null, lang)}
+    />
+    <Footer
+      name={t.name}
+      homeHref={`/${lang}`}
+      navTitle={t.footer.navTitle}
+      navLabel={t.footer.navLabel}
+      links={[...t.links]}
+      contactsTitle={t.footer.contactsTitle}
+      contacts={[
+        { label: siteContacts.email, href: `mailto:${siteContacts.email}` },
+        { label: siteContacts.phone, href: siteContacts.phoneHref },
+        { label: "LinkedIn", href: siteContacts.linkedin, external: true },
+        { label: "Behance", href: siteContacts.behance, external: true },
+      ]}
+      language={{
+        label: t.langLabel,
+        current: lang,
+        options: [...languageOptions],
+      }}
+      copyright={`© 2026 ${t.name}. ${t.footer.rights}`}
     />
     </>
   );

@@ -16,8 +16,9 @@ const meta = {
 - \`label\`: підпис для читача екрана, наприклад «Мова». Обов'язковий.
 - \`current\`: код поточної мови (\`uk\` або \`en\`).
 - \`options\`: усі мови: \`code\`, короткий підпис \`label\` (\`UA\`) і адреса \`href\` (\`/uk\`).
+- \`dropUp\`: список відкривається вгору (для футера внизу сторінки). За замовчуванням вниз.
 
-**Варіанти.** Один вигляд.
+**Варіанти.** Список відкривається вниз (шапка) або вгору (\`dropUp\`, футер).
 
 **Стани**
 - default: кнопка з поточною мовою й стрілкою, текст \`text-lang\`.
@@ -56,11 +57,13 @@ import { LanguageSwitcher } from "@/app/[lang]/_sections/LanguageSwitcher";
   argTypes: {
     label: { control: "text" },
     current: { control: "select", options: ["uk", "en"] },
+    dropUp: { control: "boolean" },
     options: { control: false },
   },
   args: {
     label: "Мова",
     current: "uk",
+    dropUp: false,
     options: [
       { code: "uk", label: "UA", href: "#uk" },
       { code: "en", label: "EN", href: "#en" },

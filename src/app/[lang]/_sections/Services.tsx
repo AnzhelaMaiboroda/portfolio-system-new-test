@@ -1,5 +1,4 @@
 import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
 import { TABLET_MIN } from "@/breakpoints";
 
 export interface ServiceItem {
@@ -132,24 +131,27 @@ function BuildingDrawing() {
   );
 }
 
-/** Стрілка вниз як креслярська вісь: вузол, засічки, пунктирне коло й вістря. */
+/**
+ * Стрілка вниз, намальована пензлем: стебло звужується догори й злегка вигинається, вістря з двох
+ * різких мазків. Заливка кольору `line`, тонкі прожилки імітують сухий пензель. Лише оформлення.
+ */
 function RouteArrow() {
   return (
     <svg
-      viewBox="0 0 48 100"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1"
+      viewBox="0 0 60 100"
       aria-hidden="true"
       className="h-section w-auto text-line"
     >
-      <path d="M24 10V96M18 86L24 96L30 86" />
-      <circle cx="24" cy="6" r="4" />
-      <g opacity="0.5">
-        <path d="M18 28H30M18 72H30M6 50H42M8 96H40" />
-        <circle cx="24" cy="50" r="14" strokeDasharray="6 4" />
+      <g fill="currentColor">
+        <path d="M20.5 3C22 28 29 54 29.5 88L36 88.5C36 54 28 28 24.5 3.5Z" />
+        <path d="M33 98C25 90 15 80 9.5 73.5L13.5 69.5C21 76 29 84 36.5 93.5Z" />
+        <path d="M33 98C38 88 46 77 53.5 68.5L49 65.5C41 74 34 83 29.5 93Z" />
       </g>
-      <circle cx="24" cy="50" r="3" fill="currentColor" />
+      <g fill="none" stroke="currentColor" strokeLinecap="round" strokeOpacity="0.55" strokeWidth="0.7">
+        <path d="M23 14C25 38 30.5 58 31 82" />
+        <path d="M26.5 30C27.5 48 32 66 33 86" />
+        <path d="M17 78L30 92M46 74L35 90" />
+      </g>
     </svg>
   );
 }
@@ -157,7 +159,7 @@ function RouteArrow() {
 /**
  * Секція «Послуги» («маршрут»): зверху креслення будинку ліворуч і
  * заголовок зі вступом праворуч, далі пронумеровані рядки (номер, лінія, назва з
- * поясненням, картинка), унизу заклик зі стрілкою вниз, що веде до форми. До 900px усе в одну колонку.
+ * поясненням, картинка), унизу заклик з намальованою пензлем стрілкою вниз, що веде до форми. До 900px усе в одну колонку.
  */
 export function Services({
   title,
@@ -212,13 +214,13 @@ export function Services({
           </ol>
 
           <div className="flex justify-center pt-8">
-            <Link
+            <a
               href={ctaHref}
               className="flex min-h-touch flex-col items-center gap-4 rounded-control p-2 text-center font-display text-subtitle text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:text-ink-muted focus-visible:outline-2"
             >
               {ctaText}
               <RouteArrow />
-            </Link>
+            </a>
           </div>
         </div>
       </div>

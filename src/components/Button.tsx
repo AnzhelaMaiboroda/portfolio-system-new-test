@@ -72,10 +72,13 @@ export function Button({
     .join(" ");
 
   if (href !== undefined) {
+    // Якір (#contact) іде звичайним <a>: next/link не прокручує до нього повторно,
+    // якщо адреса вже містить цей самий якір
+    const Anchor = href.startsWith("#") ? "a" : Link;
     return (
-      <Link href={href} aria-label={rest["aria-label"]} className={classes}>
+      <Anchor href={href} aria-label={rest["aria-label"]} className={classes}>
         {children}
-      </Link>
+      </Anchor>
     );
   }
 

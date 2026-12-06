@@ -19,13 +19,15 @@ export interface LanguageSwitcherProps {
   current: string;
   /** Усі доступні мови. */
   options: LanguageOption[];
+  /** Список відкривається вгору (для футера внизу сторінки). */
+  dropUp?: boolean;
 }
 
 /**
  * Перемикач мови: кнопка з поточною мовою й випадний список посилань.
  * Закривається по Escape, кліку поза списком і після вибору.
  */
-export function LanguageSwitcher({ label, current, options }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ label, current, options, dropUp = false }: LanguageSwitcherProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -75,7 +77,10 @@ export function LanguageSwitcher({ label, current, options }: LanguageSwitcherPr
       {open && (
         <ul
           id={listId}
-          className="absolute right-0 top-full z-20 mt-3 flex w-max flex-col gap-2 rounded-control border border-line bg-overlay p-2"
+          className={
+            "absolute right-0 z-20 flex w-max flex-col gap-2 rounded-control border border-line bg-overlay p-2 " +
+            (dropUp ? "bottom-full mb-3" : "top-full mt-3")
+          }
         >
           {options.map((option) => (
             <li key={option.code}>

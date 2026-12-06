@@ -110,7 +110,7 @@ export function Hero({
   footer,
 }: HeroProps) {
   return (
-    <section className="relative flex min-h-screen flex-col overflow-hidden bg-canvas px-4 text-ink tablet:px-8">
+    <section id="top" className="relative flex min-h-screen flex-col overflow-hidden bg-canvas px-4 text-ink tablet:px-8">
       {header}
       <div className="relative flex flex-1 flex-col">
         {/* Від 901px висота портрета дорівнює висоті екрана (модель видно повністю,

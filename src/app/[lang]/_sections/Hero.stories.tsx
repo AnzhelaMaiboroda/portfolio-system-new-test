@@ -42,7 +42,7 @@ import { Hero } from "@/app/[lang]/_sections/Hero";
 <Hero
   title="«Цифровий досвід як архітектурний маршрут»"
   tagline="«Архітектура + діджитал»"
-  ctaLabel="Надіслати заявку"
+  ctaLabel="Надіслати повідомлення"
   ctaHref="#contact"
   image={portrait}
   header={<Navigation {...navigationProps} />}
@@ -66,7 +66,7 @@ import { Hero } from "@/app/[lang]/_sections/Hero";
   args: {
     title: "«Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.»",
     tagline: "«Архітектура + діджитал»",
-    ctaLabel: "Надіслати заявку",
+    ctaLabel: "Надіслати повідомлення",
     ctaHref: "#contact",
     image: portrait,
     imageAlt: "Портрет Єви Мартинюк",

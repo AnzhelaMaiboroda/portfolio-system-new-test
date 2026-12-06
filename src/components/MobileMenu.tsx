@@ -120,8 +120,11 @@ export function MobileMenu({
           aria-label={label}
           className="absolute inset-x-4 top-full z-20 mt-2 flex animate-menu-in flex-col gap-2 rounded-control bg-overlay p-4 motion-reduce:animate-none"
         >
-          {links.map((link) => (
-            <Link
+          {links.map((link) => {
+            // Якір іде звичайним <a>: next/link не прокручує до нього повторно
+            const Anchor = link.href.startsWith("#") ? "a" : Link;
+            return (
+            <Anchor
               key={link.href}
               href={link.href}
               aria-current={link.href === current ? "true" : undefined}
@@ -137,8 +140,9 @@ export function MobileMenu({
               }
             >
               {link.label}
-            </Link>
-          ))}
+            </Anchor>
+            );
+          })}
         </nav>
       )}
     </div>

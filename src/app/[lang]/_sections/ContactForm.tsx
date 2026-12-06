@@ -13,7 +13,6 @@ import {
 } from "./contact-validation";
 
 export interface ContactTexts {
-  formTitle: string;
   formSubtitle: string;
   nameLabel: string;
   namePlaceholder: string;
@@ -115,10 +114,7 @@ function ContactFormSession({
         </div>
       ) : (
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-2">
-            <h3 className="m-0 font-display text-heading-sm text-ink">{texts.formTitle}</h3>
-            <p className="m-0 font-body text-body text-ink-muted">{texts.formSubtitle}</p>
-          </div>
+          <p className="m-0 font-body text-body text-ink-muted">{texts.formSubtitle}</p>
 
           <form action={formAction} onSubmit={guard} noValidate className="flex flex-col gap-6">
             {state.status === "failed" && (
@@ -133,31 +129,29 @@ function ContactFormSession({
               </div>
             )}
 
-            <div className="grid grid-cols-1 gap-6 tablet:grid-cols-2">
-              <FormField
-                id={FIELD_IDS.name}
-                name="name"
-                label={texts.nameLabel}
-                placeholder={texts.namePlaceholder}
-                autoComplete="name"
-                value={values.name}
-                onChange={change("name")}
-                error={state.errors.name}
-                errorPrefix={texts.errorPrefix}
-              />
-              <FormField
-                id={FIELD_IDS.email}
-                name="email"
-                type="email"
-                label={texts.emailLabel}
-                placeholder={texts.emailPlaceholder}
-                autoComplete="email"
-                value={values.email}
-                onChange={change("email")}
-                error={state.errors.email}
-                errorPrefix={texts.errorPrefix}
-              />
-            </div>
+            <FormField
+              id={FIELD_IDS.name}
+              name="name"
+              label={texts.nameLabel}
+              placeholder={texts.namePlaceholder}
+              autoComplete="name"
+              value={values.name}
+              onChange={change("name")}
+              error={state.errors.name}
+              errorPrefix={texts.errorPrefix}
+            />
+            <FormField
+              id={FIELD_IDS.email}
+              name="email"
+              type="email"
+              label={texts.emailLabel}
+              placeholder={texts.emailPlaceholder}
+              autoComplete="email"
+              value={values.email}
+              onChange={change("email")}
+              error={state.errors.email}
+              errorPrefix={texts.errorPrefix}
+            />
 
             <FormField
               id={FIELD_IDS.message}
@@ -208,7 +202,7 @@ function ContactFormSession({
   );
 }
 
-/** Форма заявки. Кнопка «ще одне повідомлення» створює форму заново (порожню). */
+/** Форма: поля одне під одним, кнопка внизу. Кнопка «ще одне повідомлення» створює форму заново (порожню). */
 export function ContactForm(props: ContactFormProps) {
   const [session, setSession] = useState(0);
 

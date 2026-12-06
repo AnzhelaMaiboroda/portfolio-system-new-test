@@ -38,23 +38,28 @@ export function Navigation({
   return (
     <header className="relative z-30 border-b border-line">
       <div className="flex items-center justify-between page-px py-2 tablet:py-4">
-        <Link
-          href={homeHref}
+        {/* Адреса з #top: клік повертає нагору, навіть коли ми вже на головній */}
+        <a
+          href={`${homeHref.split("#")[0]}#top`}
           className="-mx-2 rounded-control px-2 font-display text-heading-sm text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2 tablet:text-heading"
         >
           {name}
-        </Link>
+        </a>
         <div className="flex items-center nav-gap-sm">
           <nav aria-label={navLabel} className="hidden items-center nav-gap-lg tablet:flex">
-            {links.map((link) => (
-              <Link
+            {links.map((link) => {
+              // Якір іде звичайним <a>: next/link не прокручує до нього повторно
+              const Anchor = link.href.startsWith("#") ? "a" : Link;
+              return (
+              <Anchor
                 key={link.href}
                 href={link.href}
                 className="-mx-3 rounded-control px-3 py-2 font-body text-body whitespace-nowrap text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2"
               >
                 {link.label}
-              </Link>
-            ))}
+              </Anchor>
+              );
+            })}
           </nav>
           <LanguageSwitcher {...language} />
           <MobileMenu label={menuLabel} links={links} current={current} />
