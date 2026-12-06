@@ -60,13 +60,23 @@
 У `src/components/` лише чотири компоненти: `Button`, `FormField`, `WorkCard`, `MobileMenu`. Кожен має історію `Components/<Назва>` у `*.stories.tsx`.
 
 - **`Button`**: `variant` `primary` (`bg-accent`, `text-ink-on-accent`) і `secondary` (межа `ink-muted`); `size` `md` і `lg`. Hover: `primary` на `ink-muted`, `secondary` на `hover-fill`. З `href` стає посиланням. Вимкнена через `aria-disabled` і `disabledReason` (`aria-describedby`).
-- **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань зі зведення помилок; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`.
+- **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань на поле; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`. `hint` (підказка під полем, замість неї показується помилка) і `aside` (вміст праворуч під полем, наприклад лічильник символів).
 - **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-cover`, назва, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
 - **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Закривається по Escape, кліку поза меню, виборі пункту, виході фокуса й на ширині >900; фокус повертається на бургер. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
-- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`. Збираються в `src/app/[lang]/page.tsx` разом з компонентами. Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
+- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `Contact` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
 - **Мови:** тексти в `src/i18n/dictionaries.ts`, `src/proxy.ts` переспрямовує `/` за мовою браузера.
 
 Спільне: focus-контур 2px `accent` з відступом 4px (`focus-visible`), hover лише через `hover:` на пристроях з курсором, стани стилізуються в самому компоненті.
+
+## Форма заявки
+
+- Секція `Contact` (`id="contact"`) у `src/app/[lang]/_sections/`. Форму викликає серверна функція `submitContact` у `src/app/[lang]/actions.ts`; перевірки полів у `_sections/contact-validation.ts`, тексти в `contact` у `src/i18n/dictionaries.ts`.
+- Порядок у функції: пастка для ботів (заповнена: відповідь як на успіх, нічого не робимо), перевірка полів, лист.
+- Лист надсилається через Resend (`resend.emails.send`, клієнт створюється всередині функції): від «Портфоліо <onboarding@resend.dev>», кому адреса власниці, `replyTo` пошта відвідувача, тема «Заявка з сайту від [ім'я]», тіло простим текстом.
+- Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) обробляється однаково: `console.error` на сервері без ключа, форма лишається з введеним, над нею повідомлення про збій; успіх не показується.
+- Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables. У код ключ не записуємо, без префікса `NEXT_PUBLIC_`.
+- Файли `.env*` не відкриваємо й не читаємо (`.env*` у `.gitignore`).
+- Перед змінами SDK дивись типи в `node_modules/resend` (поле адреси відповіді в поточній версії `replyTo`).
 
 ## Правила
 

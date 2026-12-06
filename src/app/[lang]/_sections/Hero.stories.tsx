@@ -17,7 +17,7 @@ const meta = {
 
 **Параметри**
 - \`title\`: головний заголовок, \`tagline\`: рядок під ним.
-- \`ctaLabel\`, \`ctaHref\`: єдина дія (кнопка-посилання, якір на секцію, наприклад \`#contacts\`).
+- \`ctaLabel\`, \`ctaHref\`: єдина дія (кнопка-посилання, якір на секцію, наприклад \`#contact\`).
 - \`image\`, \`imageAlt\`: портрет, імпортований із \`src/assets\`.
 - \`header\`, \`footer\`: верх і низ екрана (зазвичай \`Navigation\` і \`SkillsBar\`).
 
@@ -43,7 +43,7 @@ import { Hero } from "@/app/[lang]/_sections/Hero";
   title="«Цифровий досвід як архітектурний маршрут»"
   tagline="«Архітектура + діджитал»"
   ctaLabel="Надіслати заявку"
-  ctaHref="#contacts"
+  ctaHref="#contact"
   image={portrait}
   header={<Navigation {...navigationProps} />}
   footer={<SkillsBar skills={skills} />}
@@ -67,7 +67,7 @@ import { Hero } from "@/app/[lang]/_sections/Hero";
     title: "«Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.»",
     tagline: "«Архітектура + діджитал»",
     ctaLabel: "Надіслати заявку",
-    ctaHref: "#contacts",
+    ctaHref: "#contact",
     image: portrait,
     imageAlt: "Портрет Єви Мартинюк",
     header: (
@@ -78,7 +78,7 @@ import { Hero } from "@/app/[lang]/_sections/Hero";
           { label: "Про мене", href: "#about" },
           { label: "Проекти", href: "#cases" },
           { label: "Послуги", href: "#services" },
-          { label: "Контакти", href: "#contacts" },
+          { label: "Контакти", href: "#contact" },
         ]}
         navLabel="Головна навігація"
         menuLabel="Меню"

@@ -6,7 +6,7 @@ export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 // Тексти першого екрана: з плану сайту (docs/plan.md, розділ 3, блок 1).
-// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#about, #cases, #contacts).
+// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#about, #cases, #contact).
 const dictionaries = {
   uk: {
     htmlLang: "uk",
@@ -20,12 +20,12 @@ const dictionaries = {
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
       { label: "Послуги", href: "#services" },
-      { label: "Контакти", href: "#contacts" },
+      { label: "Контакти", href: "#contact" },
     ],
     title: "«Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.»",
     tagline: "«Архітектура + діджитал»",
     cta: "Надіслати заявку",
-    ctaHref: "#contacts",
+    ctaHref: "#contact",
     skillsLabel: "Навички",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Портрет Єви Мартинюк",
@@ -67,6 +67,39 @@ const dictionaries = {
       "Шукаю стажування або Junior UX/UI позицію в студії на межі архітектури та діджитал у країнах Європи. Відкрита й до фрилансу.",
     ],
     aboutPhotoAlts: ["Єва в кріслі з ноутбуком", "Єва за робочим столом з кресленнями"],
+    // Тексти форми заявки: з таблиці текстів секції «Contact & Connect»
+    contact: {
+      title: "Збудуймо новий цифровий маршрут разом",
+      description:
+        "Відкрита до обговорення стажування чи Junior UI/UX позиції, комерційних та Phygital-проєктів. Якщо ви шукаєте дизайнерку із системним архітектурним мисленням — напишіть мені!",
+      formTitle: "Залишити повідомлення",
+      formSubtitle: "Опишіть вашу задачу або ідею — я відповім протягом одного робочого дня.",
+      nameLabel: "Ваше ім'я",
+      namePlaceholder: "Ім'я та прізвище або назва компанії",
+      emailLabel: "Ваш Email",
+      emailPlaceholder: "name@example.com",
+      messageLabel: "Ваше повідомлення",
+      messagePlaceholder: "Коротко розкажіть про ваш проєкт, терміни чи вакансію...",
+      messageHint: "Максимум 1000 символів",
+      counter: "символів",
+      counterLimit: "Досягнуто ліміту — 1000 символів",
+      submit: "Відправити повідомлення →",
+      sending: "Надсилаємо...",
+      errorPrefix: "Помилка:",
+      errors: {
+        nameEmpty: "Введіть ваше ім'я.",
+        emailEmpty: "Введіть ваш Email.",
+        emailInvalid: "Введіть коректну Email-адресу.",
+        messageEmpty: "Напишіть повідомлення.",
+        messageTooLong: "Повідомлення перевищує ліміт у 1000 символів.",
+      },
+      failure:
+        "Щось пішло не так. Не вдалося надіслати повідомлення. Спробуйте ще раз трохи пізніше або напишіть мені напряму на Email.",
+      successTitle: "Дякую! Повідомлення успішно відправлено.",
+      successText: "Відповім протягом одного робочого дня. Бажаю гарного дня!",
+      another: "Написати ще одне повідомлення",
+      trapLabel: "Не заповнюйте це поле",
+    },
   },
   en: {
     htmlLang: "en",
@@ -80,12 +113,12 @@ const dictionaries = {
       { label: "About me", href: "#about" },
       { label: "Projects", href: "#cases" },
       { label: "Services", href: "#services" },
-      { label: "Contacts", href: "#contacts" },
+      { label: "Contacts", href: "#contact" },
     ],
     title: "«Digital experience as an architectural route: logic, scale and a sense of space.»",
     tagline: "«Architecture + digital»",
     cta: "Send a request",
-    ctaHref: "#contacts",
+    ctaHref: "#contact",
     skillsLabel: "Skills",
     skills: ["Figma", "Web Design", "UX Research", "Design Systems", "Interaction Design"],
     portraitAlt: "Portrait of Yeva Martynyuk",
@@ -127,6 +160,39 @@ const dictionaries = {
       "I'm looking for an internship or a junior UX/UI position at a studio where architecture meets digital, in European countries. I'm also open to freelance work.",
     ],
     aboutPhotoAlts: ["Yeva in an armchair with a laptop", "Yeva at her desk with drawings"],
+    // Form texts: from the "Contact & Connect" texts table
+    contact: {
+      title: "Let's Build a New Digital Journey Together",
+      description:
+        "I'm open to internship opportunities, Junior UI/UX positions, commercial and Phygital projects. If you're looking for a designer with a systematic, architectural mindset — let's talk!",
+      formTitle: "Leave a Message",
+      formSubtitle: "Tell me about your project or idea — I'll get back to you within one business day.",
+      nameLabel: "Your Name",
+      namePlaceholder: "Full name or company name",
+      emailLabel: "Your Email",
+      emailPlaceholder: "name@example.com",
+      messageLabel: "Your Message",
+      messagePlaceholder: "Tell me briefly about your project, timeline or job opportunity...",
+      messageHint: "Maximum 1000 characters",
+      counter: "characters",
+      counterLimit: "Character limit reached — 1000 characters",
+      submit: "Send Message →",
+      sending: "Sending...",
+      errorPrefix: "Error:",
+      errors: {
+        nameEmpty: "Please enter your name.",
+        emailEmpty: "Please enter your email.",
+        emailInvalid: "Please enter a valid email address.",
+        messageEmpty: "Please enter your message.",
+        messageTooLong: "Your message exceeds the 1000-character limit.",
+      },
+      failure:
+        "Something went wrong. Your message couldn't be sent. Please try again later or contact me directly via email.",
+      successTitle: "Thank you! Your message has been sent successfully.",
+      successText: "I'll get back to you within one business day. Have a lovely day!",
+      another: "Send Another Message",
+      trapLabel: "Do not fill in this field",
+    },
   },
 } as const;
 

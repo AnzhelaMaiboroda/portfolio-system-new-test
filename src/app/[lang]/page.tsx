@@ -7,7 +7,9 @@ import serviceSpatial from "@/assets/service-spatial.webp";
 import serviceResearch from "@/assets/service-research.webp";
 import serviceAudit from "@/assets/service-audit.webp";
 import serviceSystem from "@/assets/service-system.webp";
+import { submitContact } from "./actions";
 import { About } from "./_sections/About";
+import { Contact } from "./_sections/Contact";
 import { Hero } from "./_sections/Hero";
 import { Navigation } from "./_sections/Navigation";
 import { Services } from "./_sections/Services";
@@ -51,13 +53,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       intro={t.servicesIntro}
       items={t.services.map((service, index) => ({ ...service, image: serviceImages[index] }))}
       ctaText={t.servicesCtaText}
-      ctaHref="#contacts"
+      ctaHref="#contact"
     />
     <About
       title={t.aboutTitle}
       text={[...t.aboutText]}
       photos={[aboutPhoto1, aboutPhoto2]}
       photoAlts={[t.aboutPhotoAlts[0], t.aboutPhotoAlts[1]]}
+    />
+    <Contact
+      title={t.contact.title}
+      description={t.contact.description}
+      form={t.contact}
+      action={submitContact.bind(null, lang)}
     />
     </>
   );

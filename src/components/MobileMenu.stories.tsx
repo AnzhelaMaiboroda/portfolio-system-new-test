@@ -59,7 +59,7 @@ import { MobileMenu } from "@/components/MobileMenu";
   },
   argTypes: {
     label: { control: "text" },
-    current: { control: "select", options: ["", "#about", "#cases", "#contacts"] },
+    current: { control: "select", options: ["", "#about", "#cases", "#contact"] },
     links: { control: false },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
@@ -72,7 +72,7 @@ import { MobileMenu } from "@/components/MobileMenu";
     links: [
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
-      { label: "Контакти", href: "#contacts" },
+      { label: "Контакти", href: "#contact" },
     ],
   },
   // Панель позиціонується від найближчого relative: показуємо її в «шапці»

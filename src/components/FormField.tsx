@@ -2,6 +2,7 @@
 
 import {
   useId,
+  type ReactNode,
   type InputHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
@@ -16,6 +17,10 @@ interface FormFieldBase {
    * За замовчуванням «Помилка:»; для англійської версії передай «Error:».
    */
   errorPrefix?: string;
+  /** Підказка під полем. Поки є помилка, замість неї показується текст помилки. */
+  hint?: string;
+  /** Вміст у правому кутку під полем, на одному рядку з підказкою або помилкою (наприклад лічильник символів). */
+  aside?: ReactNode;
   /** Вимкнене поле. Використовує атрибут `disabled`: значення не змінюється й не надсилається. */
   disabled?: boolean;
 }
@@ -50,12 +55,14 @@ const control =
  * Межа `ink-muted`, кути `rounded-control`, кольори тільки з токенів.
  */
 export function FormField(props: FormFieldProps) {
-  const { label, error, errorPrefix = "Помилка:", disabled = false, id, className } = props;
+  const { label, error, errorPrefix = "Помилка:", hint, aside, disabled = false, id, className } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
+  const hintId = `${fieldId}-hint`;
+  const showHint = Boolean(hint) && !error;
   const describedBy =
-    [props["aria-describedby"], error ? errorId : undefined]
+    [props["aria-describedby"], error ? errorId : undefined, showHint ? hintId : undefined]
       .filter(Boolean)
       .join(" ") || undefined;
 
@@ -67,9 +74,9 @@ export function FormField(props: FormFieldProps) {
   } as const;
 
   // Власні пропси компонента не мають потрапити на елемент поля
-  const { label: _label, error: _error, errorPrefix: _prefix, className: _class, multiline: _multiline, ...native } =
+  const { label: _label, error: _error, errorPrefix: _prefix, hint: _hint, aside: _aside, className: _class, multiline: _multiline, ...native } =
     props;
-  void [_label, _error, _prefix, _class, _multiline];
+  void [_label, _error, _prefix, _hint, _aside, _class, _multiline];
 
   const field = props.multiline ? (
     <textarea
@@ -96,29 +103,38 @@ export function FormField(props: FormFieldProps) {
         {label}
       </label>
       {field}
-      {error && (
-        <p
-          id={errorId}
-          className="flex items-start gap-2 font-body text-body text-danger"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-            className="size-6 shrink-0"
-          >
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 7v6M12 16.5v.01" />
-          </svg>
-          <span>
-            <span className="sr-only">{errorPrefix} </span>
-            {error}
-          </span>
-        </p>
+      {(error || showHint || aside) && (
+        <div className="flex items-start justify-between gap-4">
+          {error ? (
+            <p
+              id={errorId}
+              className="flex items-start gap-2 font-body text-body text-danger"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="size-6 shrink-0"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v6M12 16.5v.01" />
+              </svg>
+              <span>
+                <span className="sr-only">{errorPrefix} </span>
+                {error}
+              </span>
+            </p>
+          ) : showHint ? (
+            <p id={hintId} className="m-0 font-body text-caption text-ink-muted">
+              {hint}
+            </p>
+          ) : null}
+          {aside && <div className="ml-auto shrink-0">{aside}</div>}
+        </div>
       )}
     </div>
   );

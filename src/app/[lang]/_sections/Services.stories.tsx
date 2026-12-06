@@ -39,7 +39,7 @@ import { Services } from "@/app/[lang]/_sections/Services";
   intro="Допоможу пройти шлях від дослідження до інтерфейсу."
   items={[{ title: "UX/UI дизайн", description: "Проєктую вебсайти.", image: design }]}
   ctaText="Маєте задачу? Надішліть заявку через форму."
-  ctaHref="#contacts"
+  ctaHref="#contact"
 />
 \`\`\`
 `,
@@ -72,7 +72,7 @@ import { Services } from "@/app/[lang]/_sections/Services";
       },
     ],
     ctaText: "Маєте задачу? Надішліть заявку через форму.",
-    ctaHref: "#contacts",
+    ctaHref: "#contact",
   },
 } satisfies Meta<typeof Services>;
 

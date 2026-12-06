@@ -65,7 +65,7 @@ import { Navigation } from "@/app/[lang]/_sections/Navigation";
     homeHref: { control: "text" },
     navLabel: { control: "text" },
     menuLabel: { control: "text" },
-    current: { control: "select", options: ["", "#about", "#cases", "#contacts"] },
+    current: { control: "select", options: ["", "#about", "#cases", "#contact"] },
     links: { control: false },
     language: { control: false },
   },
@@ -79,7 +79,7 @@ import { Navigation } from "@/app/[lang]/_sections/Navigation";
       { label: "Про мене", href: "#about" },
       { label: "Проекти", href: "#cases" },
       { label: "Послуги", href: "#services" },
-      { label: "Контакти", href: "#contacts" },
+      { label: "Контакти", href: "#contact" },
     ],
     language: {
       label: "Мова",
