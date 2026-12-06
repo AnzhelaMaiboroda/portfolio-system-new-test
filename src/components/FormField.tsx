@@ -1,18 +1,41 @@
 "use client";
 
-import { useId, type InputHTMLAttributes } from "react";
+import {
+  useId,
+  type InputHTMLAttributes,
+  type TextareaHTMLAttributes,
+} from "react";
 
-export interface FormFieldProps
-  extends Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+interface FormFieldBase {
   /** Підпис поля. Завжди стоїть над полем. */
   label: string;
   /** Текст помилки. Якщо заданий, поле в стані помилки: межа `danger`, текст і іконка під полем. */
   error?: string;
+  /**
+   * Візуально прихований префікс перед текстом помилки, його читають скрінрідери.
+   * За замовчуванням «Помилка:»; для англійської версії передай «Error:».
+   */
+  errorPrefix?: string;
   /** Вимкнене поле. Використовує атрибут `disabled`: значення не змінюється й не надсилається. */
   disabled?: boolean;
 }
 
-const input =
+export interface FormFieldInputProps
+  extends FormFieldBase,
+    Omit<InputHTMLAttributes<HTMLInputElement>, "size"> {
+  multiline?: false;
+}
+
+export interface FormFieldTextareaProps
+  extends FormFieldBase,
+    TextareaHTMLAttributes<HTMLTextAreaElement> {
+  /** Багаторядкове поле (`textarea`) для довгого тексту, наприклад повідомлення. */
+  multiline: true;
+}
+
+export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
+
+const control =
   "w-full min-h-touch rounded-control border border-ink-muted bg-surface " +
   "px-4 py-3 font-body text-body text-ink placeholder:text-ink-muted " +
   "transition-colors duration-200 " +
@@ -22,25 +45,47 @@ const input =
   "disabled:cursor-not-allowed disabled:border-surface disabled:text-ink-muted";
 
 /**
- * Текстове поле з підписом над ним. Стани: default, hover, focus, заповнене,
- * помилка і disabled. Межа `ink-muted`, кути `rounded-control`, кольори тільки з токенів.
+ * Поле з підписом над ним: однорядкове (`input`) або багаторядкове (`textarea`,
+ * `multiline`). Стани: default, hover, focus, заповнене, помилка і disabled.
+ * Межа `ink-muted`, кути `rounded-control`, кольори тільки з токенів.
  */
-export function FormField({
-  label,
-  error,
-  disabled = false,
-  id,
-  type = "text",
-  className,
-  ...rest
-}: FormFieldProps) {
+export function FormField(props: FormFieldProps) {
+  const { label, error, errorPrefix = "Помилка:", disabled = false, id, className } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const describedBy =
-    [rest["aria-describedby"], error ? errorId : undefined]
+    [props["aria-describedby"], error ? errorId : undefined]
       .filter(Boolean)
       .join(" ") || undefined;
+
+  const shared = {
+    id: fieldId,
+    disabled,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": describedBy,
+  } as const;
+
+  // Власні пропси компонента не мають потрапити на елемент поля
+  const { label: _label, error: _error, errorPrefix: _prefix, className: _class, multiline: _multiline, ...native } =
+    props;
+  void [_label, _error, _prefix, _class, _multiline];
+
+  const field = props.multiline ? (
+    <textarea
+      {...(native as TextareaHTMLAttributes<HTMLTextAreaElement>)}
+      {...shared}
+      rows={props.rows ?? 4}
+      className={`${control} resize-y`}
+    />
+  ) : (
+    <input
+      {...(native as InputHTMLAttributes<HTMLInputElement>)}
+      {...shared}
+      type={props.type ?? "text"}
+      className={control}
+    />
+  );
 
   return (
     <div className={["flex w-full flex-col gap-2", className].filter(Boolean).join(" ")}>
@@ -50,15 +95,7 @@ export function FormField({
       >
         {label}
       </label>
-      <input
-        {...rest}
-        id={fieldId}
-        type={type}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy}
-        className={input}
-      />
+      {field}
       {error && (
         <p
           id={errorId}
@@ -77,7 +114,10 @@ export function FormField({
             <circle cx="12" cy="12" r="9" />
             <path d="M12 7v6M12 16.5v.01" />
           </svg>
-          <span>{error}</span>
+          <span>
+            <span className="sr-only">{errorPrefix} </span>
+            {error}
+          </span>
         </p>
       )}
     </div>
