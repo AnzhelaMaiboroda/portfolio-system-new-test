@@ -175,7 +175,7 @@ export function Services({
           <div className="flex flex-col items-start justify-center gap-6 page-px pb-8">
             <h2
               id="services-title"
-              className="m-0 font-display text-display-sm text-ink uppercase desktop:text-display"
+              className="m-0 font-body text-display-sm text-ink desktop:text-display"
             >
               {title}
             </h2>

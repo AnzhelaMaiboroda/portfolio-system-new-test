@@ -91,7 +91,7 @@ export function About({
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <h2
           id="about-title"
-          className="m-0 text-center font-display text-display-sm text-ink-on-accent desktop:text-display"
+          className="m-0 font-body text-display-sm text-ink-on-accent desktop:text-display"
         >
           {title}
         </h2>
