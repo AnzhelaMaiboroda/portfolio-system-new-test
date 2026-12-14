@@ -49,7 +49,7 @@ export function Navigation({
           <nav aria-label={navLabel} className="hidden items-center nav-gap-lg tablet:flex">
             {links.map((link) => {
               // Якір іде звичайним <a>: next/link не прокручує до нього повторно
-              const Anchor = link.href.startsWith("#") ? "a" : Link;
+              const Anchor = link.href.includes("#") ? "a" : Link;
               return (
               <Anchor
                 key={link.href}

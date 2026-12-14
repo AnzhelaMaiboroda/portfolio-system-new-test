@@ -182,6 +182,11 @@ body {
   gap: var(--spacing-nav-gap);
 }
 
+/* Перший екран: висота екрана мінус шапка з layout (`--header-h` виставляє SiteHeader) */
+@utility hero-screen {
+  min-height: calc(100vh - var(--header-h, 0px));
+}
+
 /* Проміжок у правій частині навігації: 8, від 901px nav-gap */
 @utility nav-gap-sm {
   gap: --spacing(2);

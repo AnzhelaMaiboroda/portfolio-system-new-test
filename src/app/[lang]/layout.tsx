@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getDictionary, hasLocale, locales } from "@/i18n/dictionaries";
+import { getDictionary, hasLocale, languageOptions, locales, siteContacts } from "@/i18n/dictionaries";
 import { fontVariables } from "../fonts";
+import { Footer } from "./_sections/Footer";
+import { Navigation } from "./_sections/Navigation";
+import { SiteHeader } from "./_sections/SiteHeader";
 import "../globals.css";
 
 export async function generateStaticParams() {
@@ -24,9 +27,42 @@ export default async function RootLayout({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
 
+  const t = getDictionary(lang);
+  // Якорі з / і мовою: працюють з будь-якої сторінки й не скидають мову
+  const links = t.links.map((link) => ({ ...link, href: `/${lang}${link.href}` }));
+  const language = { label: t.langLabel, current: lang, options: [...languageOptions] };
+
   return (
-    <html lang={getDictionary(lang).htmlLang} className={fontVariables}>
-      <body>{children}</body>
+    <html lang={t.htmlLang} className={fontVariables}>
+      <body>
+        <SiteHeader>
+          <Navigation
+            name={t.name}
+            homeHref={`/${lang}`}
+            links={links}
+            navLabel={t.navLabel}
+            menuLabel={t.menuLabel}
+            language={language}
+          />
+        </SiteHeader>
+        {children}
+        <Footer
+          name={t.name}
+          homeHref={`/${lang}`}
+          navTitle={t.footer.navTitle}
+          navLabel={t.footer.navLabel}
+          links={links}
+          contactsTitle={t.footer.contactsTitle}
+          contacts={[
+            { label: siteContacts.email, href: `mailto:${siteContacts.email}` },
+            { label: siteContacts.phone, href: siteContacts.phoneHref },
+            { label: "LinkedIn", href: siteContacts.linkedin, external: true },
+            { label: "Behance", href: siteContacts.behance, external: true },
+          ]}
+          language={language}
+          copyright={`© 2026 ${t.name}. ${t.footer.rights}`}
+        />
+      </body>
     </html>
   );
 }

@@ -122,7 +122,7 @@ export function MobileMenu({
         >
           {links.map((link) => {
             // Якір іде звичайним <a>: next/link не прокручує до нього повторно
-            const Anchor = link.href.startsWith("#") ? "a" : Link;
+            const Anchor = link.href.includes("#") ? "a" : Link;
             return (
             <Anchor
               key={link.href}
