@@ -6,7 +6,7 @@ export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 // Тексти першого екрана: з плану сайту (docs/plan.md, розділ 3, блок 1).
-// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#about, #cases, #contact).
+// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#about, #cases); «Контакти» ведуть на сторінку /contact.
 const dictionaries = {
   uk: {
     htmlLang: "uk",
@@ -26,7 +26,7 @@ const dictionaries = {
       { label: "Послуги", href: "#services" },
       { label: "Проекти", href: "#cases" },
       { label: "Про мене", href: "#about" },
-      { label: "Контакти", href: "#contact" },
+      { label: "Контакти", href: "/contact" },
     ],
     title: "Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.",
     tagline: "Архітектура + діджитал",
@@ -134,6 +134,18 @@ const dictionaries = {
       another: "Написати ще одне повідомлення",
       trapLabel: "Не заповнюйте це поле",
     },
+    // Сторінка «Контакти» (/uk/contact); форма береться з `contact`
+    contactPage: {
+      title: "Контакти",
+      subtitle: "Розкажіть про проєкт або просто напишіть. Відповідаю протягом одного робочого дня",
+      channelsTitle: "Канали зв'язку",
+      emailLabel: "Пошта",
+      copy: "Скопіювати пошту",
+      copied: "Скопійовано",
+      copyFailed: "Не вдалося скопіювати. Виділіть адресу й скопіюйте вручну",
+      formTitle: "Або напишіть тут",
+      bannerAlt: "Єва за робочим столом у світлій студії: ноутбук, архітектурні креслення й макет будинку",
+    },
   },
   en: {
     htmlLang: "en",
@@ -153,7 +165,7 @@ const dictionaries = {
       { label: "Services", href: "#services" },
       { label: "Projects", href: "#cases" },
       { label: "About me", href: "#about" },
-      { label: "Contacts", href: "#contact" },
+      { label: "Contacts", href: "/contact" },
     ],
     title: "Digital experience as an architectural route: logic, scale and a sense of space.",
     tagline: "Architecture + digital",
@@ -260,6 +272,18 @@ const dictionaries = {
       successText: "I'll get back to you within one business day. Have a lovely day!",
       another: "Send Another Message",
       trapLabel: "Do not fill in this field",
+    },
+    // "Contact" page (/en/contact); the form comes from `contact`
+    contactPage: {
+      title: "Contact",
+      subtitle: "Tell me about your project or just say hello. I reply within one business day",
+      channelsTitle: "Ways to reach me",
+      emailLabel: "Email",
+      copy: "Copy email",
+      copied: "Copied",
+      copyFailed: "Couldn't copy. Select the address and copy it manually",
+      formTitle: "Or write here",
+      bannerAlt: "Yeva at her desk in a bright studio: a laptop, architectural drawings and a house model",
     },
   },
 } as const;

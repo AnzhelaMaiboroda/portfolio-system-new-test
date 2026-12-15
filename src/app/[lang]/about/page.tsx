@@ -31,7 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         title={about.next.title}
         text={about.next.text}
         ctaLabel={about.next.cta}
-        ctaHref={`/${lang}#contact`}
+        ctaHref={`/${lang}/contact`}
         reply={about.next.reply}
       />
     </main>

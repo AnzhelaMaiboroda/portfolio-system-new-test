@@ -1,0 +1,43 @@
+import { notFound } from "next/navigation";
+import { getDictionary, hasLocale, siteContacts } from "@/i18n/dictionaries";
+import { submitContact } from "../actions";
+import banner from "@/assets/contact-banner.jpg";
+import { ContactChannels } from "../_sections/ContactChannels";
+import { ContactFormBlock } from "../_sections/ContactFormBlock";
+import { ContactBlueprint } from "../_sections/ContactBlueprint";
+import { ContactIntro } from "../_sections/ContactIntro";
+
+export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const t = getDictionary(lang);
+  const page = t.contactPage;
+
+  return (
+    <main id="main-content">
+      <ContactIntro
+        title={page.title}
+        subtitle={page.subtitle}
+        image={banner}
+        imageAlt={page.bannerAlt}
+      />
+      <ContactChannels
+        title={page.channelsTitle}
+        email={siteContacts.email}
+        copyLabel={page.copy}
+        copiedLabel={page.copied}
+        copyFailedText={page.copyFailed}
+        links={[
+          { label: "LinkedIn", href: siteContacts.linkedin },
+          { label: "Behance", href: siteContacts.behance },
+        ]}
+      />
+      <ContactFormBlock
+        title={page.formTitle}
+        form={t.contact}
+        action={submitContact.bind(null, lang)}
+      />
+      <ContactBlueprint />
+    </main>
+  );
+}
