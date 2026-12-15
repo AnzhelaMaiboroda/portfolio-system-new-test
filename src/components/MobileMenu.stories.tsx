@@ -49,7 +49,7 @@ import { MobileMenu } from "@/components/MobileMenu";
     label="Меню"
     links={[
       { label: "Про мене", href: "#about" },
-      { label: "Проекти", href: "#cases" },
+      { label: "Проєкти", href: "#cases" },
     ]}
   />
 </header>
@@ -72,7 +72,7 @@ import { MobileMenu } from "@/components/MobileMenu";
     disabledReason: "",
     links: [
       { label: "Про мене", href: "#about" },
-      { label: "Проекти", href: "#cases" },
+      { label: "Проєкти", href: "#cases" },
       { label: "Контакти", href: "#contact" },
     ],
   },

@@ -131,7 +131,7 @@ export function Hero({
         {/* Відступи зверху й знизу gutter на всіх ширинах: текст не липне до меню, фото й навичок */}
         <div className="relative z-10 flex flex-1 items-center py-gutter">
           <div className="grid w-full grid-cols-4 gap-4 page-px tablet:grid-cols-12 tablet:gap-6">
-            <div className="col-span-4 flex flex-col items-start cta-gap tablet:col-span-5 desktop:col-span-6">
+            <div className="col-span-4 flex flex-col items-start cta-gap tablet:col-span-6">
               <div className="flex flex-col gap-8">
                 <h1 className="m-0 font-body text-display-sm text-ink desktop:text-display">
                   {title}

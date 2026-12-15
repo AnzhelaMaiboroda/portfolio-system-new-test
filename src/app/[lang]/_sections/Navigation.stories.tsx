@@ -81,7 +81,7 @@ import { Navigation } from "@/app/[lang]/_sections/Navigation";
     menuLabel: "Меню",
     links: [
       { label: "Послуги", href: "/#services" },
-      { label: "Проекти", href: "/#cases" },
+      { label: "Проєкти", href: "/#cases" },
       { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/contact" },
     ],

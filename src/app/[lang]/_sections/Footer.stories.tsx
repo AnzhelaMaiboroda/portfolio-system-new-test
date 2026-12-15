@@ -83,7 +83,7 @@ import { Footer } from "@/app/[lang]/_sections/Footer";
     navLabel: "Навігація внизу сторінки",
     links: [
       { label: "Послуги", href: "#services" },
-      { label: "Проекти", href: "#cases" },
+      { label: "Проєкти", href: "#cases" },
       { label: "Про мене", href: "#about" },
       { label: "Контакти", href: "#contact" },
     ],
