@@ -6,7 +6,7 @@ export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 // Тексти першого екрана: з плану сайту (docs/plan.md, розділ 3, блок 1).
-// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#about, #cases); «Контакти» ведуть на сторінку /contact.
+// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#cases); «Про мене» і «Контакти» ведуть на сторінки /about і /contact.
 const dictionaries = {
   uk: {
     htmlLang: "uk",
@@ -25,7 +25,7 @@ const dictionaries = {
     links: [
       { label: "Послуги", href: "#services" },
       { label: "Проекти", href: "#cases" },
-      { label: "Про мене", href: "#about" },
+      { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/contact" },
     ],
     title: "Цифровий досвід як архітектурний маршрут: логіка, масштаб і відчуття простору.",
@@ -170,7 +170,7 @@ const dictionaries = {
     links: [
       { label: "Services", href: "#services" },
       { label: "Projects", href: "#cases" },
-      { label: "About me", href: "#about" },
+      { label: "About me", href: "/about" },
       { label: "Contacts", href: "/contact" },
     ],
     title: "Digital experience as an architectural route: logic, scale and a sense of space.",

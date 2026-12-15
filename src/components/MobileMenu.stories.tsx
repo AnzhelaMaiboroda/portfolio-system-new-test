@@ -15,23 +15,24 @@ const meta = {
 **Параметри**
 - \`label\`: підпис кнопки й навігації для читача екрана, наприклад «Меню». Обов'язковий.
 - \`links\`: пункти меню (\`label\`, \`href\`).
-- \`current\`: адреса поточного розділу, цей пункт підсвічується.
+- \`current\`: адреса поточної сторінки, цей пункт підсвічується й отримує \`aria-current="page"\`; коли вона змінюється, меню закривається.
 - \`disabled\`: вимикає меню (через \`aria-disabled\`, бургер лишається у фокусі).
 - \`disabledReason\`: пояснення для читача екрана, зв'язане з кнопкою через \`aria-describedby\`.
 
 **Варіанти.** Один вигляд.
 
 **Стани**
-- default: кнопка 44×44 (\`touch\`) з іконкою з трьох ліній кольору \`ink\`; hover: заливка \`hover-fill\`.
+- default: кнопка 48×48 (іконка 24 і відступ 12 з кожного боку) з іконкою з трьох ліній кольору \`ink\`; hover: заливка \`hover-fill\`.
 - відкрите: іконка стає хрестиком, під шапкою випадає панель \`overlay\` з пунктами стовпчиком (\`text-lead\`, \`rounded-control\`, відступ 16, без розділювачів). Панель позиціонується від найближчого предка з \`relative\` (шапки).
-- hover і натиснутий пункт: заливка \`hover-fill\` (hover лише на пристроях з курсором).
-- поточний розділ: заливка \`accent\`, текст \`ink-on-accent\`.
+- hover пункту: підкреслення 2px кольору \`accent\` (лише на пристроях з курсором); натиснутий пункт: заливка \`hover-fill\`.
+- поточна сторінка: заливка \`accent\`, текст \`ink-on-accent\`.
 - focus (клавіатура): контур 2px кольору \`accent\` з відступом 4px.
 - disabled: іконка кольору \`ink-muted\`, курсор \`not-allowed\`, без hover; клік і Enter панель не відкривають, відкрита панель закривається.
-- Закривається: Escape, вибір пункту (в обох випадках фокус повертається на бургер), клік поза меню, вихід фокуса з меню, перехід на ширину від 901px.
+- Патерн disclosure: кнопка з \`aria-expanded\` і \`aria-controls\` на список; список завжди в коді, закритий схований атрибутом \`hidden\`, тому Tab у нього не заходить. Без \`role="menu"\`.
+- Закривається: Escape, вибір пункту (в обох випадках фокус повертається на бургер), зміна адреси, клік поза меню, вихід фокуса з меню, перехід на ширину від 901px.
 - Анімація: панель з'являється за 0,2s (\`animate-menu-in\`), без анімації при \`prefers-reduced-motion\`.
 
-**Токени:** \`ink\`, \`ink-muted\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`, \`touch\`.
+**Токени:** \`ink\`, \`ink-muted\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`.
 
 **Контраст** (порахований): \`ink-muted\` на \`canvas\` 8,37:1 (вимкнений бургер); \`ink\` на \`overlay\` не менше 14:1; \`ink\` на \`hover-fill\` 8,88:1; \`ink-on-accent\` на \`accent\` 14,13:1; контур фокусу \`accent\` на \`canvas\` 14,13:1.
 
@@ -59,7 +60,7 @@ import { MobileMenu } from "@/components/MobileMenu";
   },
   argTypes: {
     label: { control: "text" },
-    current: { control: "select", options: ["", "#about", "#cases", "#contact"] },
+    current: { control: "select", options: ["", "/about", "/contact", "#about", "#cases"] },
     links: { control: false },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },

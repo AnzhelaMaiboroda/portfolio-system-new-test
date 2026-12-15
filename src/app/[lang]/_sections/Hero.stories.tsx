@@ -10,6 +10,8 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
+    // Navigation в header викликає usePathname
+    nextjs: { appDirectory: true },
     docs: {
       description: {
         component: `

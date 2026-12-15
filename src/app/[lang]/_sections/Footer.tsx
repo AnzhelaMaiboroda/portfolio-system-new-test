@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LanguageSwitcher, type LanguageSwitcherProps } from "./LanguageSwitcher";
 
 export interface FooterLink {
@@ -31,7 +32,7 @@ export interface FooterProps {
 }
 
 const linkClass =
-  "-mx-2 inline-flex min-h-touch items-center rounded-control px-2 font-body text-body text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:bg-hover-fill focus-visible:outline-2";
+  "-mx-2 inline-flex min-h-touch items-center rounded-control px-2 font-body text-body text-ink decoration-accent decoration-2 underline-offset-8 outline-offset-4 outline-accent transition-colors duration-200 hover:underline focus-visible:outline-2";
 
 function FooterAnchor({ label, href, external }: FooterLink) {
   if (external) {
@@ -42,11 +43,13 @@ function FooterAnchor({ label, href, external }: FooterLink) {
       </a>
     );
   }
-  // Якір і зовнішні адреси: звичайний <a> (next/link не прокручує до того самого якоря повторно)
+  // Сторінки сайту йдуть через Link. Якорі, mailto: і tel: лишаються звичайним <a>
+  // (next/link не прокручує до того самого якоря повторно)
+  const Anchor = href.startsWith("/") && !href.includes("#") ? Link : "a";
   return (
-    <a href={href} className={linkClass}>
+    <Anchor href={href} className={linkClass}>
       {label}
-    </a>
+    </Anchor>
   );
 }
 

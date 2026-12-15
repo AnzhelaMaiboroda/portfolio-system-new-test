@@ -179,7 +179,10 @@ body {
 
 /* Проміжок між пунктами меню */
 @utility nav-gap-lg {
-  gap: var(--spacing-nav-gap);
+  gap: --spacing(6);
+  @media (min-width: 1121px) {
+    gap: var(--spacing-nav-gap);
+  }
 }
 
 /* Перший екран: висота екрана мінус шапка з layout (`--header-h` виставляє SiteHeader) */
@@ -187,10 +190,12 @@ body {
   min-height: calc(100vh - var(--header-h, 0px));
 }
 
-/* Проміжок у правій частині навігації: 8, від 901px nav-gap */
+/* Проміжок у правій частині навігації: до 900px немає (вистачає відступів кнопок), від 901px 24, від 1121px nav-gap */
 @utility nav-gap-sm {
-  gap: --spacing(2);
   @media (min-width: 901px) {
+    gap: --spacing(6);
+  }
+  @media (min-width: 1121px) {
     gap: var(--spacing-nav-gap);
   }
 }

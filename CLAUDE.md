@@ -37,8 +37,8 @@
 |---|---|---|---|
 | `text-display` | 48 | 700 | головний заголовок |
 | `text-display-sm` | 32 | 700 | заголовок до 1120px |
-| `text-heading` | 32 | 700 | логотип (`font-display`) |
-| `text-heading-sm` | 22 | 700 | логотип на мобільному |
+| `text-heading` | 32 | 700 | логотип (`font-display`) від 1121px |
+| `text-heading-sm` | 22 | 700 | логотип до 1120px |
 | `text-lead` | 24 | 500 | текст кнопки `lg`, пункти мобільного меню |
 | `text-skill` | 24 | 400 | навички (`font-display`) |
 | `text-lang` | 24 | 400 | перемикач мови |
@@ -49,7 +49,7 @@
 ## Відступи, радіуси й пропорції
 
 - **Відступи:** стандартна шкала Tailwind, лише кроки 8, 12, 16, 24, 32 px: `p-2`, `p-3`, `p-4`, `p-6`, `p-8` (так само `gap-*`, `m-*`).
-- **Токени розкладки:** `gutter` 60 (бічні відступи на десктопі), `nav-gap` 40 (між пунктами меню), `touch` 44 (мінімальна зона натискання: `min-h-touch`), `section` 100 (відступ зверху й знизу в блоках сторінки: `py-section`).
+- **Токени розкладки:** `gutter` 60 (бічні відступи на десктопі), `nav-gap` 40 (між пунктами меню від 1121px; від 901 до 1120px 24), `touch` 44 (мінімальна зона натискання: `min-h-touch`), `section` 100 (відступ зверху й знизу в блоках сторінки: `py-section`).
 - **Радіуси:** `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 9px. Решта кутів прямі.
 - **Пропорції:** `aspect-portrait` (688 / 954, портрет hero), `aspect-cover` (4 / 3, обкладинка картки).
 - **Контейнер:** `max-w-page` (1376) лише на сторінках, бічні поля 32.
@@ -62,8 +62,9 @@
 - **`Button`**: `variant` `primary` (`bg-accent`, `text-ink-on-accent`) і `secondary` (межа `ink-muted`); `size` `md` і `lg`. Hover: `primary` на `ink-muted`, `secondary` на `hover-fill`. З `href` стає посиланням. Вимкнена через `aria-disabled` і `disabledReason` (`aria-describedby`).
 - **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань на поле; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`. `hint` (підказка під полем, замість неї показується помилка) і `aside` (вміст праворуч під полем, наприклад лічильник символів).
 - **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-cover`, назва, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
-- **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Закривається по Escape, кліку поза меню, виборі пункту, виході фокуса й на ширині >900; фокус повертається на бургер. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
-- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
+- **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Патерн disclosure: кнопка «Меню» (48×48) з `aria-expanded` і `aria-controls`, список завжди в коді, закритий має `hidden`; без `role="menu"`. Закривається по Escape, виборі пункту (в обох випадках фокус повертається на бургер), зміні адреси, кліку поза меню, виході фокуса й на ширині >900. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
+- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами.
+- **Навігація** (`Navigation`): ім'я → головна, пункти в рядок від 901px, до 900px `MobileMenu`. Клієнтський компонент: поточну сторінку визначає через `usePathname`, її посилання отримує `aria-current="page"`, пункт меню ще й заливку `accent` (ім'я-логотип не виділяється). Hover пунктів меню, імені в шапці й посилань футера: підкреслення `accent`, без заливки. Переходи через `Link` (лише якір на поточній сторінці звичайним `<a>`); секції головної це якорі `/uk#services`. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
 - **Мови:** тексти в `src/i18n/dictionaries.ts`, `src/proxy.ts` переспрямовує `/` за мовою браузера.
 
 Спільне: focus-контур 2px `accent` з відступом 4px (`focus-visible`), hover лише через `hover:` на пристроях з курсором, стани стилізуються в самому компоненті.

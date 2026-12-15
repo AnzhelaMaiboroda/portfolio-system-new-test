@@ -22,10 +22,10 @@ const meta = {
 **Варіанти.** Один вигляд; логотип завжди на всю ширину (бічні відступи 16 px, від 901px 32 px); до 900px меню й контакти йдуть одне під одним, від 901px меню ліворуч, контакти праворуч; від 1121px бічний відступ груп \`gutter\` (утиліта \`page-px\`).
 
 **Стани** (посилання)
-- default: \`text-body\`, \`ink\`; hover: заливка \`hover-fill\` (лише на пристроях з курсором); focus (клавіатура): контур 2px \`accent\` з відступом 4px; висота не менша за \`touch\`.
+- default: \`text-body\`, \`ink\`; hover: підкреслення 2px кольору \`accent\` без заливки (лише на пристроях з курсором); focus (клавіатура): контур 2px \`accent\` з відступом 4px; висота не менша за \`touch\`.
 - disabled немає: посилання або є, або його не показують.
 
-**Токени:** \`canvas\`, \`ink\`, \`ink-muted\`, \`hover-fill\`, \`accent\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-subtitle\`, \`text-body\`, \`text-caption\`, \`touch\`, \`max-w-page\`, \`page-px\`, \`tablet:\`.
+**Токени:** \`canvas\`, \`ink\`, \`ink-muted\`, \`accent\`, \`rounded-control\`, \`font-display\`, \`font-body\`, \`text-subtitle\`, \`text-body\`, \`text-caption\`, \`touch\`, \`max-w-page\`, \`page-px\`, \`tablet:\`.
 
 **Контраст** (порахований): \`ink\` на \`canvas\` 16,11:1; \`ink-muted\` на \`canvas\` 8,37:1; контур фокусу \`accent\` на \`canvas\` 14,13:1.
 
