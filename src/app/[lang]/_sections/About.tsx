@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import Link from "next/link";
 import { TABLET_MIN } from "@/breakpoints";
 import { BlueprintDecor } from "./BlueprintDecor";
 
@@ -73,12 +74,12 @@ export function About({
               ))}
             </div>
             {link ? (
-              <a
+              <Link
                 href={link.href}
                 className="inline-flex min-h-touch items-center rounded-control font-body text-body text-ink-on-accent underline underline-offset-4 outline-offset-4 outline-ink-on-accent hover:no-underline focus-visible:outline-2"
               >
                 {link.label}
-              </a>
+              </Link>
             ) : null}
           </div>
         </div>

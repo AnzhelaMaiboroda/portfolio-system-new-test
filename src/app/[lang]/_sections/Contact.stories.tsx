@@ -32,6 +32,7 @@ const meta = {
 **Параметри** (усі обов'язкові)
 - \`title\`, \`description\`: заголовок і опис секції.
 - \`form\`: усі тексти форми (мітки, підказки, помилки, успіх), у проєкті беруться зі словника \`t.contact\`.
+- \`more\`: рядок під формою в темній картці (\`ink-muted\`): \`before\`, \`link\` (посилання \`next/link\` на \`href\`, \`ink\`, підкреслене, hover знімає підкреслення, focus контур 2px \`accent\` з відступом 4px), \`after\`.
 - \`action\`: серверна функція форми \`(попередній стан, FormData) => новий стан\`. У сторінці це \`submitContact\` з \`actions.ts\`, у Storybook її імітує функція з тими самими перевірками.
 
 **Стани форми**
@@ -65,6 +66,7 @@ import { submitContact } from "@/app/[lang]/actions";
   description={t.contact.description}
   form={t.contact}
   action={submitContact.bind(null, lang)}
+  more={{ ...t.contactMore, href: "/uk/contact" }}
 />
 \`\`\`
 `,
@@ -76,6 +78,12 @@ import { submitContact } from "@/app/[lang]/actions";
     description: contact.description,
     form: contact,
     action: mockAction,
+    more: {
+      before: "Інші способи зв'язку — на сторінці ",
+      link: "„Контакти“",
+      after: "",
+      href: "/uk/contact",
+    },
   },
 } satisfies Meta<typeof Contact>;
 

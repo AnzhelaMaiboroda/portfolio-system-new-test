@@ -52,6 +52,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       description={t.contact.description}
       form={t.contact}
       action={submitContact.bind(null, lang)}
+      more={{ ...t.contactMore, href: `/${lang}/contact` }}
     />
     </>
   );

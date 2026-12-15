@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm, type ContactFormProps, type ContactTexts } from "./ContactForm";
 
 export interface ContactProps {
@@ -9,6 +10,8 @@ export interface ContactProps {
   form: ContactTexts;
   /** Серверна функція форми. */
   action: ContactFormProps["action"];
+  /** Рядок під формою: текст до посилання, текст посилання, текст після нього й адреса сторінки «Контакти». */
+  more: { before: string; link: string; after: string; href: string };
 }
 
 /* Перспективний ескіз: дві точки сходу на лінії горизонту, об'єми зміщені й накладені один на одного */
@@ -243,7 +246,7 @@ function HouseDrawing() {
  * Секція «Contact» (`id="contact"`): ліворуч заголовок з коротким описом і креслення будинку
  * внизу, праворуч форма. До 900px усе в одну колонку: текст, форма, креслення.
  */
-export function Contact({ title, description, form, action }: ContactProps) {
+export function Contact({ title, description, form, action, more }: ContactProps) {
   return (
     <section
       id="contact"
@@ -262,8 +265,18 @@ export function Contact({ title, description, form, action }: ContactProps) {
         </div>
         <div className="tablet:col-span-6 tablet:col-start-7 tablet:row-span-2 tablet:row-start-1 tablet:self-center">
           {/* Темна картка на світлому фоні: поля й кнопка лишаються у своїх кольорах */}
-          <div className="rounded-card bg-canvas p-6 text-ink tablet:p-8">
+          <div className="flex flex-col gap-6 rounded-card bg-canvas p-6 text-ink tablet:p-8">
             <ContactForm texts={form} action={action} />
+            <p className="m-0 font-body text-body text-ink-muted">
+              {more.before}
+              <Link
+                href={more.href}
+                className="rounded-control text-ink underline underline-offset-4 outline-offset-4 outline-accent hover:no-underline focus-visible:outline-2"
+              >
+                {more.link}
+              </Link>
+              {more.after}
+            </p>
           </div>
         </div>
         <div className="tablet:col-span-5 tablet:row-start-2 tablet:self-end tablet:w-4/5">

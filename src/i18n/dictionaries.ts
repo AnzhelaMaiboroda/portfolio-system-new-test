@@ -67,12 +67,18 @@ const dictionaries = {
     ],
     servicesCtaText: "Маєте задачу? Надішліть повідомлення через форму.",
     aboutTitle: "Про мене",
-    // Скорочений текст секції на головній: докладніше на сторінці «Про мене» (docs/about.md)
+    // Короткий текст секції на головній: решта на сторінці «Про мене» (docs/about.md)
     aboutText: [
-      "Я Єва, студентка архітектури, яка проєктує інтерфейси як маршрути. Відкрита до стажування, Junior-позиції та фрилансу.",
+      "Я Єва, студентка архітектури. Проєктую інтерфейси як маршрути: щоб кожен крок був зрозумілим, а шлях легким. Відкрита до стажування, Junior-позиції та фрилансу.",
     ],
-    aboutMore: "Докладніше про мене",
+    aboutMore: "Більше про мене",
     aboutPhotoAlts: ["Єва в кріслі з ноутбуком", "Єва за робочим столом з кресленнями"],
+    // Рядок під формою на головній: посилання на сторінку «Контакти»
+    contactMore: {
+      before: "Інші способи зв'язку — на сторінці ",
+      link: "„Контакти“",
+      after: "",
+    },
     // Сторінка «Про мене» (/uk/about): тексти з docs/about.md
     aboutPage: {
       title: "Про мене",
@@ -206,12 +212,18 @@ const dictionaries = {
     ],
     servicesCtaText: "Have a task? Send a message through the form.",
     aboutTitle: "About me",
-    // Shortened home section text: the full story is on the About page (docs/about.md)
+    // Short home section text: the rest is on the About page (docs/about.md)
     aboutText: [
-      "I'm Yeva, an architecture student who designs interfaces as routes. I'm open to internships, Junior roles and freelance work.",
+      "I'm Yeva, an architecture student. I design interfaces as routes: so that every step is clear and the way feels easy. I'm open to internships, Junior roles and freelance work.",
     ],
     aboutMore: "More about me",
     aboutPhotoAlts: ["Yeva in an armchair with a laptop", "Yeva at her desk with drawings"],
+    // Line under the form on the home page: link to the Contact page
+    contactMore: {
+      before: "Other ways to get in touch are on the ",
+      link: "“Contact”",
+      after: " page",
+    },
     // About page (/en/about): texts from docs/about.md
     aboutPage: {
       title: "About me",
