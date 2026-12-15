@@ -100,4 +100,5 @@
 - Спільне для всіх сторінок (шапка, футер, меню й якорі): `docs/layout.md`
 - Головна сторінка: `docs/homepage.md`
 - Сторінка «Про мене» (`/uk/about`, `/en/about`): `docs/about.md`
+- Сторінка «Контакти» (`/uk/contact`, `/en/contact`): `docs/contact.md`
 - Storybook: `npm run storybook`, http://localhost:6006 (сторінка «Токени» і розділ «Components»)
