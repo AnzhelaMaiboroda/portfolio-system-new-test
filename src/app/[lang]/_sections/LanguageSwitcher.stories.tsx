@@ -7,16 +7,20 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "padded",
+    // usePathname працює в історіях лише з App Router
+    nextjs: { appDirectory: true, navigation: { pathname: "/uk/about" } },
     docs: {
       description: {
         component: `
-Перемикач мови сайту: кнопка з поточною мовою («UA ▾») і випадний список посилань на сторінки іншими мовами.
+Перемикач мови сайту: кнопка з поточною мовою («UA ▾») і випадний список посилань на ту саму сторінку іншими мовами.
 
 **Параметри**
 - \`label\`: підпис для читача екрана, наприклад «Мова». Обов'язковий.
 - \`current\`: код поточної мови (\`uk\` або \`en\`).
-- \`options\`: усі мови: \`code\`, короткий підпис \`label\` (\`UA\`) і адреса \`href\` (\`/uk\`).
+- \`options\`: усі мови: \`code\`, короткий підпис \`label\` (\`UA\`) і адреса головної \`href\` (\`/uk\`).
 - \`dropUp\`: список відкривається вгору (для футера внизу сторінки). За замовчуванням вниз.
+
+**Та сама сторінка.** Компонент читає адресу через \`usePathname\` і замінює префікс поточної мови: з \`/uk/about\` пункт EN веде на \`/en/about\`. Якщо адреса не починається з \`href\` поточної мови, веде на головну. Якір (\`#services\`) не переноситься. В історіях адресу задає \`parameters.nextjs.navigation.pathname\`.
 
 **Варіанти.** Список відкривається вниз (шапка) або вгору (\`dropUp\`, футер).
 
@@ -65,8 +69,8 @@ import { LanguageSwitcher } from "@/app/[lang]/_sections/LanguageSwitcher";
     current: "uk",
     dropUp: false,
     options: [
-      { code: "uk", label: "UA", href: "#uk" },
-      { code: "en", label: "EN", href: "#en" },
+      { code: "uk", label: "UA", href: "/uk" },
+      { code: "en", label: "EN", href: "/en" },
     ],
   },
 } satisfies Meta<typeof LanguageSwitcher>;

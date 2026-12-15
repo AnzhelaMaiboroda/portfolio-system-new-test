@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 export interface LanguageOption {
@@ -8,7 +9,7 @@ export interface LanguageOption {
   code: string;
   /** Короткий підпис, наприклад `UA`. */
   label: string;
-  /** Адреса сторінки цією мовою. */
+  /** Адреса головної цією мовою, наприклад `/uk`. */
   href: string;
 }
 
@@ -26,6 +27,8 @@ export interface LanguageSwitcherProps {
 /**
  * Перемикач мови: кнопка з поточною мовою й випадний список посилань.
  * Закривається по Escape, кліку поза списком і після вибору.
+ * Веде на ту саму сторінку іншою мовою: з адреси (`usePathname`) замінює префікс
+ * поточної мови на `href` обраної. Якщо префікса немає, веде на `href`.
  */
 export function LanguageSwitcher({ label, current, options, dropUp = false }: LanguageSwitcherProps) {
   const [open, setOpen] = useState(false);
@@ -33,6 +36,12 @@ export function LanguageSwitcher({ label, current, options, dropUp = false }: La
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listId = useId();
   const active = options.find((option) => option.code === current) ?? options[0];
+  const pathname = usePathname();
+  // Частина адреси після префікса мови: `/uk/about` → `/about`, головна → ``
+  const rest =
+    pathname === active.href || pathname.startsWith(`${active.href}/`)
+      ? pathname.slice(active.href.length)
+      : "";
 
   useEffect(() => {
     if (!open) return;
@@ -85,7 +94,7 @@ export function LanguageSwitcher({ label, current, options, dropUp = false }: La
           {options.map((option) => (
             <li key={option.code}>
               <Link
-                href={option.href}
+                href={option.href + rest}
                 lang={option.code}
                 hrefLang={option.code}
                 aria-current={option.code === active.code ? "true" : undefined}

@@ -7,6 +7,8 @@ const meta = {
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
+    // LanguageSwitcher викликає usePathname
+    nextjs: { appDirectory: true },
     docs: {
       description: {
         component: `

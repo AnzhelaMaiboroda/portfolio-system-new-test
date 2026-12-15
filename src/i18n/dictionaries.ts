@@ -315,7 +315,7 @@ export const siteContacts = {
   resume: "https://example.com/resume.pdf",
 } as const;
 
-// Мови для перемикача: короткий підпис і адреса сторінки
+// Мови для перемикача: короткий підпис і адреса головної (перемикач сам додає поточну сторінку)
 export const languageOptions = [
   { code: "uk", label: "UA", href: "/uk" },
   { code: "en", label: "EN", href: "/en" },
