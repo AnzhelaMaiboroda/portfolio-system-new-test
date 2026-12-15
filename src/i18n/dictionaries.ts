@@ -67,12 +67,41 @@ const dictionaries = {
     ],
     servicesCtaText: "Маєте задачу? Надішліть повідомлення через форму.",
     aboutTitle: "Про мене",
+    // Скорочений текст секції на головній: докладніше на сторінці «Про мене» (docs/about.md)
     aboutText: [
-      "Я Єва Мартинюк, студентка архітектурного університету в Чернівцях, спеціальність «Архітектура та містобудування». Завершила курс UX/UI і маю 1 рік досвіду в навчальних проєктах.",
-      "Архітектура навчила мене мислити маршрутом: де людина починає, куди повертає і як знаходить вихід. Цей підхід я переношу в інтерфейси через чітку композицію, зрозумілу навігацію та увагу до деталей.",
-      "Шукаю стажування або Junior UX/UI позицію в студії на межі архітектури та діджитал у країнах Європи. Відкрита й до фрилансу.",
+      "Я Єва, студентка архітектури, яка проєктує інтерфейси як маршрути. Відкрита до стажування, Junior-позиції та фрилансу.",
     ],
+    aboutMore: "Докладніше про мене",
     aboutPhotoAlts: ["Єва в кріслі з ноутбуком", "Єва за робочим столом з кресленнями"],
+    // Сторінка «Про мене» (/uk/about): тексти з docs/about.md
+    aboutPage: {
+      title: "Про мене",
+      photoAlt: "Єва за робочим столом: ноутбук з інтерфейсом, архітектурні ескізи й макет будинку",
+      text: [
+        "Я — Єва Мартинюк, студентка архітектури з Чернівців та UX/UI-дизайнерка. Я проєктую користувацький шлях так, як архітектор проєктує рух будівлею. Як і у фізичному проєктуванні, де кожен квадратний метр має власну функцію, у цифрових інтерфейсах я фокусуюся на відсутності «сліпих зон».",
+        "Навчаюся в архітектурному університеті за спеціальністю «Архітектура та містобудування». У курсових проєктах розробляла концепції будівель, громадських просторів та містобудівних генпланів. Це навчило мене системно працювати з масштабом, сітками та сценаріями руху людини. З архітектури я принесла ArchiCAD, AutoCAD і 3ds Max: навички роботи з суворими геометричними сітками, осями, просторовими планами та 3D-моделюванням.",
+        "У 2025–2026 роках пройшла спеціалізований курс з UX/UI-дизайну. Дипломним проєктом став Phygital-сервіс бронювання місць у коворкінгу (успішно захищений), де я поєднала план фізичного поверху з інтерактивним сценарієм вибору робочої зони. Наразі всі мої проєкти навчальні та концептуальні.",
+        "У Figma створюю UI Kit і дизайн-системи, працюю з Auto Layout, анімацією Motion та інтерактивними прототипами; також користуюся FigJam і Miro. З UX-методів будую User Flow, розробляю інформаційну архітектуру, роблю модульний Wireframing («креслення» екранів) і WCAG-аудит доступності.",
+        "Українська для мене рідна, англійська на рівні B2: цього достатньо для UX-досліджень, супровідних листів і впевненої комунікації з міжнародними замовниками. Я відкрита до стажування чи Junior UI/UX-позиції в студіях та до комерційних фриланс-проєктів. Демонструю прозору дослідницьку дисципліну, інженерну точність і готовність викладатися на 100%.",
+      ],
+      approach: {
+        title: "Цифровий продукт як будівля",
+        intro: "Екран — це простір, а не просто сторінка.",
+        stepsLabel: "Етапи шляху",
+        steps: [
+          { title: "Вхід", text: "Людина одразу розуміє, де вона і куди йти." },
+          { title: "Повороти й паузи", text: "Кожен крок має свій масштаб і час на рішення." },
+          { title: "Вихід", text: "Шлях завершується зрозумілою дією без тупиків." },
+        ],
+        note: "Враховую просторовий контекст, фізичну ергономіку та Phygital-сценарії.",
+      },
+      next: {
+        title: "Що далі",
+        text: "Я коротко розповіла про себе, тепер розкажіть про себе й свій проєкт: вебсайт, Phygital-сервіс чи e-commerce. Працюю віддалено, гібридно або офлайн.",
+        cta: "Написати мені",
+        reply: "Відповідаю протягом одного робочого дня на пошту.",
+      },
+    },
     // Тексти форми заявки: з таблиці текстів секції «Contact & Connect»
     contact: {
       title: "Збудуймо новий цифровий маршрут разом",
@@ -165,12 +194,41 @@ const dictionaries = {
     ],
     servicesCtaText: "Have a task? Send a message through the form.",
     aboutTitle: "About me",
+    // Shortened home section text: the full story is on the About page (docs/about.md)
     aboutText: [
-      "I'm Yeva Martynyuk, a student at the architecture university in Chernivtsi, majoring in Architecture and Urban Planning. I've completed a UX/UI course and have 1 year of experience in study projects.",
-      "Architecture taught me to think in routes: where a person starts, where they turn and how they find the way out. I bring this approach to interfaces through clear composition, simple navigation and attention to detail.",
-      "I'm looking for an internship or a junior UX/UI position at a studio where architecture meets digital, in European countries. I'm also open to freelance work.",
+      "I'm Yeva, an architecture student who designs interfaces as routes. I'm open to internships, Junior roles and freelance work.",
     ],
+    aboutMore: "More about me",
     aboutPhotoAlts: ["Yeva in an armchair with a laptop", "Yeva at her desk with drawings"],
+    // About page (/en/about): texts from docs/about.md
+    aboutPage: {
+      title: "About me",
+      photoAlt: "Yeva at her desk: a laptop with an interface, architectural sketches and a house model",
+      text: [
+        "I'm Yeva Martynyuk, an architecture student from Chernivtsi and a UX/UI designer. I design the user journey the way an architect designs movement through a building. As in physical design, where every square metre has its own function, in digital interfaces I focus on leaving no “blind spots”.",
+        "I study at an architecture university, majoring in Architecture and Urban Planning. In my coursework I developed concepts for buildings, public spaces and urban master plans. It taught me to work systematically with scale, grids and the way people move. From architecture I bring ArchiCAD, AutoCAD and 3ds Max: experience with strict geometric grids, axes, spatial plans and 3D modelling.",
+        "In 2025–2026 I completed a specialised UX/UI design course. My final project was a Phygital seat booking service for a coworking space (successfully defended), where I combined a physical floor plan with an interactive workspace selection flow. For now, all my projects are study and concept projects.",
+        "In Figma I build UI kits and design systems and work with Auto Layout, Motion animation and interactive prototypes; I also use FigJam and Miro. My UX methods are User Flow, information architecture, modular wireframing (“drawings” of screens) and WCAG accessibility audits.",
+        "Ukrainian is my native language and my English is B2: enough for UX research, cover letters and confident communication with international clients. I'm open to an internship or a Junior UI/UX role at a studio, and to commercial freelance projects. I bring transparent research discipline, engineering precision and a readiness to give 100%.",
+      ],
+      approach: {
+        title: "A digital product as a building",
+        intro: "A screen is a space, not just a page.",
+        stepsLabel: "Stages of the route",
+        steps: [
+          { title: "Entrance", text: "People immediately understand where they are and where to go." },
+          { title: "Turns and pauses", text: "Every step has its own scale and time to decide." },
+          { title: "Exit", text: "The path ends with a clear action and no dead ends." },
+        ],
+        note: "I take spatial context, physical ergonomics and Phygital scenarios into account.",
+      },
+      next: {
+        title: "What's next",
+        text: "I've told you a little about myself, now tell me about yourself and your project: a website, a Phygital service or e-commerce. I work remotely, hybrid or on site.",
+        cta: "Write to me",
+        reply: "I reply by email within one business day.",
+      },
+    },
     // Form texts: from the "Contact & Connect" texts table
     contact: {
       title: "Let's Build a New Digital Journey Together",

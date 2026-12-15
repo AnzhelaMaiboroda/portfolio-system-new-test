@@ -45,6 +45,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       text={[...t.aboutText]}
       photos={[aboutPhoto1, aboutPhoto2]}
       photoAlts={[t.aboutPhotoAlts[0], t.aboutPhotoAlts[1]]}
+      link={{ label: t.aboutMore, href: `/${lang}/about` }}
     />
     <Contact
       title={t.contact.title}

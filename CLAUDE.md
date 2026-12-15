@@ -63,7 +63,7 @@
 - **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань на поле; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`. `hint` (підказка під полем, замість неї показується помилка) і `aside` (вміст праворуч під полем, наприклад лічильник символів).
 - **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-cover`, назва, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
 - **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Закривається по Escape, кліку поза меню, виборі пункту, виході фокуса й на ширині >900; фокус повертається на бургер. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
-- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
+- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
 - **Мови:** тексти в `src/i18n/dictionaries.ts`, `src/proxy.ts` переспрямовує `/` за мовою браузера.
 
 Спільне: focus-контур 2px `accent` з відступом 4px (`focus-visible`), hover лише через `hover:` на пристроях з курсором, стани стилізуються в самому компоненті.
@@ -98,4 +98,5 @@
 - План сайту: `docs/plan.md`
 - Спільне для всіх сторінок (шапка, футер, меню й якорі): `docs/layout.md`
 - Головна сторінка: `docs/homepage.md`
+- Сторінка «Про мене» (`/uk/about`, `/en/about`): `docs/about.md`
 - Storybook: `npm run storybook`, http://localhost:6006 (сторінка «Токени» і розділ «Components»)
