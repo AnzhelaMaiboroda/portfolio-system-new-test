@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedCase, getPublishedCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
 import { CaseStudy } from "../../_sections/CaseStudy";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
   if (!hasLocale(lang)) return {};
   const item = await getPublishedCase(slug, lang);
   if (!item) return {};
-  return { title: `${item.title} — ${getDictionary(lang).name}`, description: item.summary };
+  return pageMetadata(lang, { title: item.title, description: item.summary, image: item.ogImage });
 }
 
 export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug]">) {

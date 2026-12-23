@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/seo";
 import { getPublishedCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
 import { Works } from "../_sections/Works";
@@ -9,7 +10,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work">): P
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const t = getDictionary(lang);
-  return { title: `${t.work.title} — ${t.name}` };
+  return pageMetadata(lang, { title: `${t.work.title} — ${t.name}` });
 }
 
 export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {

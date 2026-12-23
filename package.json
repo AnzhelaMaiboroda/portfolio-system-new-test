@@ -37,5 +37,10 @@
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vite": "8.4.0"
+  },
+  "overrides": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.9"
+    }
   }
 }

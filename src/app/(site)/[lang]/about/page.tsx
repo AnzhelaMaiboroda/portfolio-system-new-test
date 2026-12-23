@@ -1,9 +1,18 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import aboutPhoto from "@/assets/about-page.webp";
+import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { AboutApproach } from "../_sections/AboutApproach";
 import { AboutHero } from "../_sections/AboutHero";
 import { AboutNext } from "../_sections/AboutNext";
+
+export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const t = getDictionary(lang);
+  return pageMetadata(lang, { title: `${t.aboutPage.title} — ${t.name}` });
+}
 
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;

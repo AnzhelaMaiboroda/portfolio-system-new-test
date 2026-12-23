@@ -85,6 +85,12 @@ export default config({
           description: "Say what is in the cover picture, for people who cannot see it.",
           validation: { isRequired: true },
         }),
+        ogImage: fields.image({
+          label: "OG image",
+          description:
+            "Optional. The picture shown when the link is shared, 1200 × 630, JPG or PNG. If empty, the shared site picture is used.",
+          ...workImages,
+        }),
         projectType: fields.select({
           label: "Project type",
           description: "Where this work was made.",

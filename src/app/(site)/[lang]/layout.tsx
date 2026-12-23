@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, languageOptions, locales, siteContacts } from "@/i18n/dictionaries";
+import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "../../fonts";
 import { Footer } from "./_sections/Footer";
 import { Navigation } from "./_sections/Navigation";
@@ -17,7 +18,11 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const dictionary = getDictionary(lang);
-  return { title: dictionary.docTitle, description: dictionary.description };
+  // Значення для головної й сторінок без власних метаданих (наприклад «не знайдено»)
+  return {
+    metadataBase: new URL(siteUrl),
+    ...pageMetadata(lang, { title: dictionary.docTitle }),
+  };
 }
 
 export default async function RootLayout({

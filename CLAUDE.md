@@ -87,6 +87,7 @@
 - Картинки кейсів: `public/images/work/<slug>/`, адреси `/images/work/<slug>/…`. Теку зі slug додає Keystatic, тому в конфігу `{slug}` не пишемо.
 - Кореневих layout два, в окремих route groups: сайт `src/app/(site)/[lang]/layout.tsx`, адмінка `src/app/(keystatic)/keystatic/layout.tsx` (без шапки, футера й стилів сайту). API адмінки: `src/app/(keystatic)/api/keystatic/`.
 - `src/proxy.ts` не додає мову до `/keystatic` і `/api/keystatic`.
+- SEO: метадані всіх сторінок будує `pageMetadata` з `src/lib/seo.ts` (там же `siteUrl` для `metadataBase`). Картинка для шерингу кейсу з поля «OG image» (`ogImage`), без неї спільна `public/og-default.jpg` (поки тимчасова).
 - Модель полів: сторінка з `draft: true` не має показуватися на сайті; `order` задає порядок. 
 - Сайт читає кейси лише через `src/lib/work.ts`: там відсіюються чернетки, сортування за `order` і справжні розміри картинок з файлу. Текст Markdoc перетворює `src/lib/case-markdoc.ts`, малює `_sections/CaseBody.tsx`.
 - Сторінки: `/work` і `/work/[slug]` (`src/app/(site)/[lang]/work/`), «не знайдено» в `[lang]/not-found.tsx`. На головній блок `Works` (`id="cases"`). На сайті кейси називаються «Проєкти» / «Projects».

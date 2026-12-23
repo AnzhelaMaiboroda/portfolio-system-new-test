@@ -37,6 +37,8 @@ export interface CaseStudyData extends CaseSummary {
   tools: string[];
   links: { label: string; url: string }[];
   body: CaseContent;
+  /** Картинка для шерингу з поля «OG image»; без неї сторінка бере спільну. */
+  ogImage?: CaseImage;
   /** Те саме для тексту кейсу: переклад тексту може з'явитися пізніше за назву. */
   bodyLang?: "uk";
 }
@@ -123,6 +125,7 @@ export async function getPublishedCase(slug: string, lang: Locale): Promise<Case
     tools: [...entry.tools],
     links: entry.links.map((link) => ({ label: link.label, url: link.url ?? "" })),
     body: toRenderable(node, images),
+    ogImage: entry.ogImage ? await readImage(entry.ogImage) : undefined,
     bodyLang: en && !hasTranslation ? "uk" : undefined,
   };
 }
