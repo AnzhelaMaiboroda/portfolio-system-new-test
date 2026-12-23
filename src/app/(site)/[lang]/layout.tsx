@@ -5,6 +5,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "../../fonts";
 import { Footer } from "./_sections/Footer";
 import { Navigation } from "./_sections/Navigation";
+import { PreviewBanner } from "./_sections/PreviewBanner";
 import { SiteHeader } from "./_sections/SiteHeader";
 import "../../globals.css";
 
@@ -41,6 +42,7 @@ export default async function RootLayout({
     <html lang={t.htmlLang} className={fontVariables}>
       <body>
         <SiteHeader>
+          <PreviewBanner lang={lang} />
           <Navigation
             name={t.name}
             homeHref={`/${lang}`}

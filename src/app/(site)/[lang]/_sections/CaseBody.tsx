@@ -2,6 +2,7 @@ import Image from "next/image";
 import { createElement, type ReactNode } from "react";
 import { TABLET_MIN } from "@/breakpoints";
 import type { CaseContent } from "@/lib/case-markdoc";
+import { isPreviewImage } from "@/lib/preview-image";
 
 const link =
   "rounded-control text-ink underline underline-offset-4 outline-offset-4 outline-accent hover:no-underline focus-visible:outline-2";
@@ -58,6 +59,7 @@ function render(node: CaseContent, key: number): ReactNode {
           width={width}
           height={height}
           sizes={`(min-width: ${TABLET_MIN}px) 66vw, 100vw`}
+          unoptimized={isPreviewImage(src)}
           className="h-auto max-w-full rounded-card"
         />
         {title ? <figcaption className="text-center text-ink-muted">{title}</figcaption> : null}

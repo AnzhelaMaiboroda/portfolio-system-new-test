@@ -42,6 +42,8 @@ export default config({
     work: collection({
       label: "Work",
       path: "content/work/*",
+      // Кнопка превʼю в адмінці: показує кейс на сайті разом із чернетками
+      previewUrl: "/api/preview?slug={slug}",
       slugField: "slug",
       format: { contentField: "body" },
       // Текст кейсу по центру, решта полів збоку

@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useId } from "react";
 import { DESKTOP_MIN, TABLET_MIN } from "@/breakpoints";
+import { isPreviewImage } from "@/lib/preview-image";
 
 export interface WorkCardProps {
   /** Назва роботи. */
@@ -11,6 +12,7 @@ export interface WorkCardProps {
   /**
    * Обкладинка з її справжніми розмірами: імпортована з теки `assets`
    * або `{ src, width, height }` для обкладинки кейсу з `public/images/work`.
+   * Картинка з адресою превʼю чернеток показується без оптимізації Next.js.
    */
   image: StaticImageData;
   /** Роль у проєкті. */
@@ -67,6 +69,7 @@ export function WorkCard({
           width={image.width}
           height={image.height}
           sizes={`(min-width: ${DESKTOP_MIN}px) 33vw, (min-width: ${TABLET_MIN}px) 50vw, 100vw`}
+          unoptimized={isPreviewImage(image.src)}
           className="absolute inset-0 size-full object-cover object-top"
         />
       </span>

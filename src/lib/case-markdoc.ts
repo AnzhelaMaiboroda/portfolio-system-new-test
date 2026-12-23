@@ -3,8 +3,8 @@ import Markdoc, { Tag, type Config, type Node, type RenderableTreeNode } from "@
 
 export type CaseContent = RenderableTreeNode;
 
-/** `images`: розміри картинок тексту за їхньою адресою. */
-export function toRenderable(node: Node, images: Map<string, { width: number; height: number }>): CaseContent {
+/** `images`: адреса для показу й розміри картинок тексту за їхньою адресою в тексті. */
+export function toRenderable(node: Node, images: Map<string, { src: string; width: number; height: number }>): CaseContent {
   const config: Config = {
     nodes: {
       document: { ...Markdoc.nodes.document, render: "div" },
@@ -27,7 +27,7 @@ export function toRenderable(node: Node, images: Map<string, { width: number; he
         transform: (image) => {
           const { src, alt, title } = image.attributes;
           const size = images.get(src);
-          return size ? new Tag("CaseImage", { src, alt, title, width: size.width, height: size.height }) : null;
+          return size ? new Tag("CaseImage", { src: size.src, alt, title, width: size.width, height: size.height }) : null;
         },
       },
     },

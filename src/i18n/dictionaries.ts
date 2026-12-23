@@ -108,6 +108,12 @@ const dictionaries = {
         reply: "Відповідаю протягом одного робочого дня на пошту.",
       },
     },
+    preview: {
+      label: "Режим превʼю",
+      text: "Режим превʼю: ви бачите й чернетки.",
+      expired: "Вхід у Keystatic завершився: чернетки не показуються. Увійдіть в адмінку знову.",
+      exit: "Вийти з превʼю",
+    },
     work: {
       title: "Проєкти",
       all: "Усі проєкти",
@@ -273,6 +279,12 @@ const dictionaries = {
         cta: "Write to me",
         reply: "I reply by email within one business day.",
       },
+    },
+    preview: {
+      label: "Preview mode",
+      text: "Preview mode: drafts are visible.",
+      expired: "Your Keystatic sign-in has expired, so drafts are hidden. Sign in to the admin again.",
+      exit: "Exit preview",
     },
     work: {
       title: "Projects",

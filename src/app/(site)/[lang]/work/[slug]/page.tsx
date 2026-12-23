@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
-import { getPublishedCase, getPublishedCases } from "@/lib/work";
+import { getCase, getCases, getPublishedCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
 import { CaseStudy } from "../../_sections/CaseStudy";
 import { Works } from "../../_sections/Works";
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) return {};
-  const item = await getPublishedCase(slug, lang);
+  const item = await getCase(slug, lang);
   if (!item) return {};
   return pageMetadata(lang, { title: item.title, description: item.summary, image: item.ogImage });
 }
@@ -28,11 +28,11 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/work/[slug
 export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug]">) {
   const { lang, slug } = await params;
   if (!hasLocale(lang)) notFound();
-  const item = await getPublishedCase(slug, lang);
+  const item = await getCase(slug, lang);
   if (!item) notFound();
 
   const t = getDictionary(lang);
-  const others = (await getPublishedCases(lang)).filter((other) => other.slug !== slug);
+  const others = (await getCases(lang)).filter((other) => other.slug !== slug);
 
   return (
     <main id="main-content">

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseContent } from "@/lib/case-markdoc";
+import { isPreviewImage } from "@/lib/preview-image";
 import { CaseBody } from "./CaseBody";
 
 export interface CaseFact {
@@ -78,6 +79,7 @@ export function CaseStudy({
           height={cover.height}
           sizes="100vw"
           preload
+          unoptimized={isPreviewImage(cover.src)}
           className="mx-auto h-auto max-w-full rounded-card"
         />
 

@@ -88,7 +88,8 @@
 - Кореневих layout два, в окремих route groups: сайт `src/app/(site)/[lang]/layout.tsx`, адмінка `src/app/(keystatic)/keystatic/layout.tsx` (без шапки, футера й стилів сайту). API адмінки: `src/app/(keystatic)/api/keystatic/`.
 - `src/proxy.ts` не додає мову до `/keystatic` і `/api/keystatic`.
 - SEO: метадані всіх сторінок будує `pageMetadata` з `src/lib/seo.ts` (там же `siteUrl` для `metadataBase`). Картинка для шерингу кейсу з поля «OG image» (`ogImage`), без неї спільна `public/og-default.jpg` (поки тимчасова).
-- Модель полів: сторінка з `draft: true` не має показуватися на сайті; `order` задає порядок. 
+- Превʼю чернеток: посилання `previewUrl` в адмінці веде на `/api/preview`, той вмикає Next.js Draft Mode лише тому, хто має право писати в репозиторій (cookie `keystatic-gh-access-token`). У превʼю `getCase`/`getCases` читають кейси з `main` через GitHub reader разом із чернетками, картинки віддає `/api/preview/image`; зверху плашка `PreviewBanner` з виходом. Поза превʼю все як раніше. Репозиторій публічний, тож на GitHub чернетки видно всім.
+- Модель полів: сторінка з `draft: true` не має показуватися відвідувачам; `order` задає порядок. 
 - Сайт читає кейси лише через `src/lib/work.ts`: там відсіюються чернетки, сортування за `order` і справжні розміри картинок з файлу. Текст Markdoc перетворює `src/lib/case-markdoc.ts`, малює `_sections/CaseBody.tsx`.
 - Сторінки: `/work` і `/work/[slug]` (`src/app/(site)/[lang]/work/`), «не знайдено» в `[lang]/not-found.tsx`. На головній блок `Works` (`id="cases"`). На сайті кейси називаються «Проєкти» / «Projects».
 - Англійська версія кейсу в полі `en` (група «English version» в адмінці), картинки її тексту в `public/images/work-en/<slug>/`. Порожнє англійське поле показується українською.

@@ -17,6 +17,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Усі шляхи, крім службових (_next, storybook, адмінка keystatic та її API, файли зі статикою, наприклад favicon.ico)
-  matcher: ["/((?!_next|storybook(?:/|$)|keystatic(?:/|$)|api/keystatic(?:/|$)|.*\\..*).*)"],
+  // Усі шляхи, крім службових (_next, storybook, адмінка keystatic та її API, превʼю чернеток, файли зі статикою, наприклад favicon.ico)
+  matcher: ["/((?!_next|storybook(?:/|$)|keystatic(?:/|$)|api/keystatic(?:/|$)|api/preview(?:/|$)|.*\\..*).*)"],
 };

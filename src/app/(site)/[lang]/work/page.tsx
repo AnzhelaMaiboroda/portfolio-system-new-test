@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
-import { getPublishedCases } from "@/lib/work";
+import { getCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
 import { Works } from "../_sections/Works";
 
@@ -17,7 +17,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const cases = await getPublishedCases(lang);
+  const cases = await getCases(lang);
 
   return (
     <main id="main-content">

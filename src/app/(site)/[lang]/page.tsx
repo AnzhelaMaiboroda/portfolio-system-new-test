@@ -15,14 +15,14 @@ import { Services } from "./_sections/Services";
 import { SkillsBar } from "./_sections/SkillsBar";
 import { Works } from "./_sections/Works";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
-import { getPublishedCases } from "@/lib/work";
+import { getCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
-  const cases = await getPublishedCases(lang);
+  const cases = await getCases(lang);
   // Порядок картинок той самий, що й послуг у словнику
   const serviceImages = [serviceDesign, serviceSpatial, serviceResearch, serviceAudit, serviceSystem];
 
