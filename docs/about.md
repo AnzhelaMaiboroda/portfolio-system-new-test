@@ -1,6 +1,6 @@
 # Сторінка «Про мене»: опис
 
-**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/[lang]/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
+**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/(site)/[lang]/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
 
 Мета: пояснити, хто така Єва, чим архітектурний досвід корисний у UX/UI, і привести до форми заявки. Аудиторія: власники бізнесів і арт-директори, які шукають стажера або Junior.
 
@@ -106,7 +106,7 @@
 ## Системні нотатки
 
 - Компоненти: тільки `Button` (блок 3). Решта розмітка в секціях `_sections` з токенів. Нових компонентів і токенів немає.
-- Файли: секції сторінки в `src/app/[lang]/_sections/`, історії `Sections/<Назва>` у Storybook, тексти в `src/i18n/dictionaries.ts` (обидві мови), фото в `src/assets`.
+- Файли: секції сторінки в `src/app/(site)/[lang]/_sections/`, історії `Sections/<Назва>` у Storybook, тексти в `src/i18n/dictionaries.ts` (обидві мови), фото в `src/assets`.
 - Креслення `BlueprintDecor` винесено з `About` у `_sections/BlueprintDecor.tsx` без зміни вигляду; ним користуються `About` і `AboutHero`. У `AboutHero` додано праворуч деталі (рівні й розмірна лінія).
 - Рух: анімації відкладені; коли додамо, обов'язковий `prefers-reduced-motion`.
 

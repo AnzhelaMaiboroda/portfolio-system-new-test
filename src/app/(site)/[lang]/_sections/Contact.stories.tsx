@@ -58,8 +58,8 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { Contact } from "@/app/[lang]/_sections/Contact";
-import { submitContact } from "@/app/[lang]/actions";
+import { Contact } from "@/app/(site)/[lang]/_sections/Contact";
+import { submitContact } from "@/app/(site)/[lang]/actions";
 
 <Contact
   title={t.contact.title}

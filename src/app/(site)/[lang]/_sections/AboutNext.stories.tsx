@@ -32,7 +32,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { AboutNext } from "@/app/[lang]/_sections/AboutNext";
+import { AboutNext } from "@/app/(site)/[lang]/_sections/AboutNext";
 
 <AboutNext title="Що далі" text="Тепер розкажіть про свій проєкт." ctaLabel="Написати мені" ctaHref="/uk/contact" reply="Відповідаю протягом дня." />
 \`\`\`

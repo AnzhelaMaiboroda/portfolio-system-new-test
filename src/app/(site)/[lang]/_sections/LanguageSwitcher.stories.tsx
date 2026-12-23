@@ -43,7 +43,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { LanguageSwitcher } from "@/app/[lang]/_sections/LanguageSwitcher";
+import { LanguageSwitcher } from "@/app/(site)/[lang]/_sections/LanguageSwitcher";
 
 <LanguageSwitcher
   label="Мова"

@@ -40,7 +40,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { Footer } from "@/app/[lang]/_sections/Footer";
+import { Footer } from "@/app/(site)/[lang]/_sections/Footer";
 
 <Footer
   name="Єва Мартинюк"

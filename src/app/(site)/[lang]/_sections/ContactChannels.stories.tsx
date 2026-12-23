@@ -21,7 +21,7 @@ const meta = {
 **Токени:** \`canvas\`, \`ink\`, \`danger\`, \`hover-fill\`, \`font-body\`, \`text-lead\`, \`text-body\`, \`rounded-control\`, \`touch\`, \`page-px\`, \`section\`, \`max-w-page\`. **Контраст:** \`ink\` на \`canvas\` 16,11:1; \`danger\` на \`canvas\` 6,45:1.
 
 \`\`\`tsx
-import { ContactChannels } from "@/app/[lang]/_sections/ContactChannels";
+import { ContactChannels } from "@/app/(site)/[lang]/_sections/ContactChannels";
 
 <ContactChannels title="Канали зв'язку" email="hello@example.com" copyLabel="Скопіювати пошту" copiedLabel="Скопійовано" copyFailedText="Не вдалося скопіювати" links={[{ label: "LinkedIn", href: "https://example.com" }]} />
 \`\`\`

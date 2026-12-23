@@ -39,7 +39,7 @@ const meta = {
 
 \`\`\`tsx
 import portrait from "@/assets/hero-portrait.png";
-import { Hero } from "@/app/[lang]/_sections/Hero";
+import { Hero } from "@/app/(site)/[lang]/_sections/Hero";
 
 <Hero
   title="«Цифровий досвід як архітектурний маршрут»"

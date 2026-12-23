@@ -33,7 +33,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { AboutApproach } from "@/app/[lang]/_sections/AboutApproach";
+import { AboutApproach } from "@/app/(site)/[lang]/_sections/AboutApproach";
 
 <AboutApproach title="Цифровий продукт як будівля" intro="Вступ" stepsLabel="Етапи" steps={[{ title: "Вхід", text: "Опис" }]} note="Примітка" />
 \`\`\`

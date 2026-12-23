@@ -25,7 +25,7 @@ const meta = {
 
 \`\`\`tsx
 import banner from "@/assets/contact-banner.jpg";
-import { ContactIntro } from "@/app/[lang]/_sections/ContactIntro";
+import { ContactIntro } from "@/app/(site)/[lang]/_sections/ContactIntro";
 
 <ContactIntro title="Контакти" subtitle="Розкажіть про проєкт." image={banner} imageAlt="Опис фото" />
 \`\`\`

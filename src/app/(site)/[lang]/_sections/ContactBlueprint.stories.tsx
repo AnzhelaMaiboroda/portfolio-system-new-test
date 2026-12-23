@@ -25,7 +25,7 @@ const meta = {
 **Коли використовувати.** Завершальний акцент сторінки.
 
 \`\`\`tsx
-import { ContactBlueprint } from "@/app/[lang]/_sections/ContactBlueprint";
+import { ContactBlueprint } from "@/app/(site)/[lang]/_sections/ContactBlueprint";
 
 <ContactBlueprint />
 \`\`\`

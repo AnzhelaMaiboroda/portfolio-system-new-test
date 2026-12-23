@@ -32,7 +32,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { Services } from "@/app/[lang]/_sections/Services";
+import { Services } from "@/app/(site)/[lang]/_sections/Services";
 
 <Services
   title="Послуги"

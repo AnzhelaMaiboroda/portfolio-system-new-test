@@ -34,7 +34,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { AboutHero } from "@/app/[lang]/_sections/AboutHero";
+import { AboutHero } from "@/app/(site)/[lang]/_sections/AboutHero";
 
 <AboutHero title="Про мене" subtitle="Архітектура + діджитал" image={photo} imageAlt="Єва за робочим столом" text={["Перший абзац.", "Другий абзац."]} />
 \`\`\`

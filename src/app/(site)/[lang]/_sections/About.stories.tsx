@@ -35,7 +35,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { About } from "@/app/[lang]/_sections/About";
+import { About } from "@/app/(site)/[lang]/_sections/About";
 
 <About
   title="Про мене"

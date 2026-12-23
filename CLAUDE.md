@@ -63,7 +63,7 @@
 - **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань на поле; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`. `hint` (підказка під полем, замість неї показується помилка) і `aside` (вміст праворуч під полем, наприклад лічильник символів).
 - **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-cover`, назва, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
 - **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Патерн disclosure: кнопка «Меню» (48×48) з `aria-expanded` і `aria-controls`, список завжди в коді, закритий має `hidden`; без `role="menu"`. Закривається по Escape, виборі пункту (в обох випадках фокус повертається на бургер), зміні адреси, кліку поза меню, виході фокуса й на ширині >900. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
-- **Секції сторінки** (`src/app/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/[lang]/actions.ts`). Збираються в `src/app/[lang]/page.tsx` разом з компонентами.
+- **Секції сторінки** (`src/app/(site)/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/(site)/[lang]/actions.ts`). Збираються в `src/app/(site)/[lang]/page.tsx` разом з компонентами.
 - **Навігація** (`Navigation`): ім'я → головна, пункти в рядок від 901px, до 900px `MobileMenu`. Клієнтський компонент: поточну сторінку визначає через `usePathname`, її посилання отримує `aria-current="page"`, пункт меню ще й заливку `accent` (ім'я-логотип не виділяється). Hover пунктів меню, імені в шапці й посилань футера: підкреслення `accent`, без заливки. Переходи через `Link` (лише якір на поточній сторінці звичайним `<a>`); секції головної це якорі `/uk#services`. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
 - **Мови:** тексти в `src/i18n/dictionaries.ts`, `src/proxy.ts` переспрямовує `/` за мовою браузера.
 
@@ -71,13 +71,23 @@
 
 ## Форма заявки
 
-- Секція `Contact` (`id="contact"`) у `src/app/[lang]/_sections/`. Форму викликає серверна функція `submitContact` у `src/app/[lang]/actions.ts`; перевірки полів у `_sections/contact-validation.ts`, тексти в `contact` у `src/i18n/dictionaries.ts`.
+- Секція `Contact` (`id="contact"`) у `src/app/(site)/[lang]/_sections/`. Форму викликає серверна функція `submitContact` у `src/app/(site)/[lang]/actions.ts`; перевірки полів у `_sections/contact-validation.ts`, тексти в `contact` у `src/i18n/dictionaries.ts`.
 - Порядок у функції: пастка для ботів (заповнена: відповідь як на успіх, нічого не робимо), перевірка полів, лист.
 - Лист надсилається через Resend (`resend.emails.send`, клієнт створюється всередині функції): від «Портфоліо <onboarding@resend.dev>», кому адреса власниці, `replyTo` пошта відвідувача, тема «Заявка з сайту від [ім'я]», тіло простим текстом.
 - Будь-який збій (немає ключа, виняток, `error` у відповіді Resend) обробляється однаково: `console.error` на сервері без ключа, форма лишається з введеним, над нею повідомлення про збій; успіх не показується.
 - Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, на Vercel в Environment Variables. У код ключ не записуємо, без префікса `NEXT_PUBLIC_`.
 - Файли `.env*` не відкриваємо й не читаємо (`.env*` у `.gitignore`).
 - Перед змінами SDK дивись типи в `node_modules/resend` (поле адреси відповіді в поточній версії `replyTo`).
+
+## CMS Keystatic і кейси
+
+- Адмінка: `/keystatic` (англійською), поки що лише в локальному режимі (`storage: local`): зміни записуються у файли проєкту. GitHub підключимо пізніше.
+- Конфіг: `keystatic.config.ts` у корені, колекція `work` («Work»).
+- Кейси: `content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу в Markdoc). Slug вписується вручну: лише `a-z`, `0-9` і `-`.
+- Картинки кейсів: `public/images/work/<slug>/`, адреси `/images/work/<slug>/…`. Теку зі slug додає Keystatic, тому в конфігу `{slug}` не пишемо.
+- Кореневих layout два, в окремих route groups: сайт `src/app/(site)/[lang]/layout.tsx`, адмінка `src/app/(keystatic)/keystatic/layout.tsx` (без шапки, футера й стилів сайту). API адмінки: `src/app/(keystatic)/api/keystatic/`.
+- `src/proxy.ts` не додає мову до `/keystatic` і `/api/keystatic`.
+- Модель полів: сторінка з `draft: true` не має показуватися на сайті; `order` задає порядок. Сторінок кейсів на сайті ще немає.
 
 ## Правила
 
@@ -90,8 +100,8 @@
 - Вимкнена кнопка: `aria-disabled` з поясненням (`disabledReason`), не атрибут `disabled`.
 - Текст має контраст не нижче 4,5:1; нові пари перераховувати.
 - Градієнтного світіння немає. За портретом лише рідке креслення, не під текстом, навігацією й навичками.
-- Картинки лежать у `src/assets` і імпортуються в код, не з `public`.
-- Шапка і футер — лише в `src/app/[lang]/layout.tsx`, сторінки їх не повторюють.
+- Картинки інтерфейсу лежать у `src/assets` і імпортуються в код, не з `public`. Виняток: картинки кейсів у `public/images/work/`, їх записує Keystatic.
+- Шапка і футер — лише в `src/app/(site)/[lang]/layout.tsx`, сторінки їх не повторюють.
 - Після змін у компоненті оновлювати його історію й документацію в Storybook (один компонент це одна історія з Controls і docs). Нові компоненти й картинки Storybook підхоплює після перезапуску.
 
 ## Посилання

@@ -31,7 +31,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { SkillsBar } from "@/app/[lang]/_sections/SkillsBar";
+import { SkillsBar } from "@/app/(site)/[lang]/_sections/SkillsBar";
 
 <SkillsBar
   label="Навички"

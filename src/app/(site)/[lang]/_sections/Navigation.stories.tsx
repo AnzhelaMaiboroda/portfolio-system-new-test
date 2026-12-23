@@ -44,7 +44,7 @@ const meta = {
 **Як брати в код**
 
 \`\`\`tsx
-import { Navigation } from "@/app/[lang]/_sections/Navigation";
+import { Navigation } from "@/app/(site)/[lang]/_sections/Navigation";
 
 <Navigation
   name="Єва Мартинюк"

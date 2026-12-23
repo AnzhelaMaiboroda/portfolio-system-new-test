@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, languageOptions, locales, siteContacts } from "@/i18n/dictionaries";
-import { fontVariables } from "../fonts";
+import { fontVariables } from "../../fonts";
 import { Footer } from "./_sections/Footer";
 import { Navigation } from "./_sections/Navigation";
 import { SiteHeader } from "./_sections/SiteHeader";
-import "../globals.css";
+import "../../globals.css";
 
 export async function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
