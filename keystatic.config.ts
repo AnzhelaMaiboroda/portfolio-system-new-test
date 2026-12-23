@@ -27,9 +27,16 @@ const caseImage = (images: typeof workImages) => ({
   },
 });
 
+// На опублікованому сайті кейси зберігаються комітами в GitHub. У розробці за замовчуванням
+// файлами в проєкті, а NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і локально.
+// Префікс NEXT_PUBLIC_ потрібен, щоб адмінка в браузері бачила той самий режим, що й сервер.
+const useGitHub =
+  process.env.NODE_ENV === "production" || process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  // Локальний режим: кейси зберігаються файлами в проєкті
-  storage: { kind: "local" },
+  storage: useGitHub
+    ? { kind: "github", repo: "AnzhelaMaiboroda/portfolio-system-new-test" }
+    : { kind: "local" },
   locale: "en-US",
   collections: {
     work: collection({

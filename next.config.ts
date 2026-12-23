@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // GitHub-вхід Keystatic у розробці повертає на 127.0.0.1, а не на localhost
+  allowedDevOrigins: ["127.0.0.1"],
   cacheComponents: true,
   partialPrefetching: true,
   // Storybook використовує відносні шляхи (./sb-manager/...), тому відкривати

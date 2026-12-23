@@ -81,7 +81,7 @@
 
 ## CMS Keystatic і кейси
 
-- Адмінка: `/keystatic` (англійською), поки що лише в локальному режимі (`storage: local`): зміни записуються у файли проєкту. GitHub підключимо пізніше.
+- Адмінка: `/keystatic` (англійською). На опублікованому сайті GitHub-режим: збереження стають комітами одразу в `main` репозиторію `AnzhelaMaiboroda/portfolio-system-new-test` (нових гілок в адмінці не створюй), тож перед локальною роботою роби `git pull`. У розробці за замовчуванням локальний режим (зміни записуються у файли проєкту); GitHub-режим вмикає `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` при запуску dev. Змінні `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` Keystatic записує в `.env` при створенні GitHub App; на Vercel вони в Environment Variables.
 - Конфіг: `keystatic.config.ts` у корені, колекція `work` («Work»).
 - Кейси: `content/work/<slug>.mdoc` (поля у frontmatter, текст кейсу в Markdoc). Slug вписується вручну: лише `a-z`, `0-9` і `-`.
 - Картинки кейсів: `public/images/work/<slug>/`, адреси `/images/work/<slug>/…`. Теку зі slug додає Keystatic, тому в конфігу `{slug}` не пишемо.
@@ -92,7 +92,7 @@
 - Сайт читає кейси лише через `src/lib/work.ts`: там відсіюються чернетки, сортування за `order` і справжні розміри картинок з файлу. Текст Markdoc перетворює `src/lib/case-markdoc.ts`, малює `_sections/CaseBody.tsx`.
 - Сторінки: `/work` і `/work/[slug]` (`src/app/(site)/[lang]/work/`), «не знайдено» в `[lang]/not-found.tsx`. На головній блок `Works` (`id="cases"`). На сайті кейси називаються «Проєкти» / «Projects».
 - Англійська версія кейсу в полі `en` (група «English version» в адмінці), картинки її тексту в `public/images/work-en/<slug>/`. Порожнє англійське поле показується українською.
-- Поза розробкою `/keystatic` і `/api/keystatic` віддають 404: локальний API не має входу й віддав би чернетки.
+- Локальний API не має входу й віддав би чернетки, тому в локальному режимі поза розробкою `/keystatic` і `/api/keystatic` віддають 404. На сайті GitHub-режим, і адмінка відкрита: увійти може лише той, хто має доступ до репозиторію.
 
 ## Правила
 
