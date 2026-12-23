@@ -8,8 +8,17 @@ export interface WorkCardProps {
   title: string;
   /** Короткий опис під назвою. */
   description: string;
-  /** Обкладинка: картинка, імпортована з теки `assets`. */
+  /**
+   * Обкладинка з її справжніми розмірами: імпортована з теки `assets`
+   * або `{ src, width, height }` для обкладинки кейсу з `public/images/work`.
+   */
   image: StaticImageData;
+  /** Роль у проєкті. */
+  authorRole?: string;
+  /** Рік роботи. */
+  year?: string;
+  /** Теги (напрями роботи). */
+  tags?: string[];
   /** Опис обкладинки для читача екрана. Порожній, якщо назва вже все пояснює. */
   imageAlt?: string;
   /** Куди веде картка. Уся картка є одним посиланням. */
@@ -30,14 +39,17 @@ const base =
   "transition-colors duration-200 outline-offset-4 outline-accent focus-visible:outline-2";
 
 /**
- * Клікабельна картка роботи: обкладинка, назва, короткий опис.
- * Кути `rounded-card`, пропорція обкладинки `aspect-cover`, кольори тільки з токенів.
+ * Клікабельна картка роботи: обкладинка, назва, роль, рік, теги, короткий опис.
+ * Кути `rounded-card`, пропорція обкладинки `aspect-project`, кольори тільки з токенів.
  */
 export function WorkCard({
   title,
   description,
   image,
   imageAlt = "",
+  authorRole,
+  year,
+  tags,
   href,
   disabled = false,
   disabledReason,
@@ -48,16 +60,17 @@ export function WorkCard({
 
   const content = (
     <>
-      <span className="relative block aspect-cover w-full">
+      <span className="relative block aspect-project w-full">
         <Image
           src={image}
           alt={imageAlt}
-          fill
+          width={image.width}
+          height={image.height}
           sizes={`(min-width: ${DESKTOP_MIN}px) 33vw, (min-width: ${TABLET_MIN}px) 50vw, 100vw`}
-          className="object-cover object-top"
+          className="absolute inset-0 size-full object-cover object-top"
         />
       </span>
-      <span className="flex flex-col gap-2 p-4">
+      <span className="flex flex-col gap-2 break-words p-4">
         <span
           className={
             "font-body text-lead " + (disabled ? "text-ink-muted" : "text-ink")
@@ -65,6 +78,17 @@ export function WorkCard({
         >
           {title}
         </span>
+        {authorRole && <span className="font-body text-caption text-ink">{authorRole}</span>}
+        {year && <span className="font-body text-caption text-ink">{year}</span>}
+        {tags && tags.length > 0 && (
+          <span className="flex flex-wrap gap-2">
+            {tags.map((tag) => (
+              <span key={tag} className="rounded-control border border-line px-2 font-body text-caption text-ink">
+                {tag}
+              </span>
+            ))}
+          </span>
+        )}
         <span className="font-body text-body text-ink-muted">{description}</span>
         {hasReason && (
           <span id={reasonId} className="font-body text-caption text-ink-muted">

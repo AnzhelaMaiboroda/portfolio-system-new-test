@@ -51,7 +51,7 @@
 - **Відступи:** стандартна шкала Tailwind, лише кроки 8, 12, 16, 24, 32 px: `p-2`, `p-3`, `p-4`, `p-6`, `p-8` (так само `gap-*`, `m-*`).
 - **Токени розкладки:** `gutter` 60 (бічні відступи на десктопі), `nav-gap` 40 (між пунктами меню від 1121px; від 901 до 1120px 24), `touch` 44 (мінімальна зона натискання: `min-h-touch`), `section` 100 (відступ зверху й знизу в блоках сторінки: `py-section`).
 - **Радіуси:** `rounded-control` (кнопки, поля) і `rounded-card` (картки), обидва 9px. Решта кутів прямі.
-- **Пропорції:** `aspect-portrait` (688 / 954, портрет hero), `aspect-cover` (4 / 3, обкладинка картки).
+- **Пропорції:** `aspect-portrait` (688 / 954, портрет hero), `aspect-cover` (4 / 3, фото секцій), `aspect-project` (16 / 9, обкладинка проєкту).
 - **Контейнер:** `max-w-page` (1376) лише на сторінках, бічні поля 32.
 - **Точки зламу:** `tablet:` від 901px, `desktop:` від 1121px; до 900px мобільна розкладка. Для JS ті самі числа в `src/breakpoints.ts`: змінюй разом з `@theme`.
 
@@ -61,9 +61,9 @@
 
 - **`Button`**: `variant` `primary` (`bg-accent`, `text-ink-on-accent`) і `secondary` (межа `ink-muted`); `size` `md` і `lg`. Hover: `primary` на `ink-muted`, `secondary` на `hover-fill`. З `href` стає посиланням. Вимкнена через `aria-disabled` і `disabledReason` (`aria-describedby`).
 - **`FormField`**: поле з підписом, `bg-surface`, межа `ink-muted`; `multiline` робить його багаторядковим (`textarea`, `rows`, за замовчуванням 4), `autoComplete` і власний `id` (для посилань на поле; без нього `useId`) передаються як звичайні атрибути. Стани: default, hover (межа `ink`), focus, заповнене, `error` (межа `danger`, `aria-invalid`, текст помилки з візуально прихованим префіксом `errorPrefix`, за замовчуванням «Помилка:»), `disabled`. `hint` (підказка під полем, замість неї показується помилка) і `aside` (вміст праворуч під полем, наприклад лічильник символів).
-- **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-cover`, назва, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
+- **`WorkCard`**: клікабельна картка (`next/link`): обкладинка `aspect-project`, назва, роль, рік, теги, опис, `bg-surface` з рамкою `line`, hover `hover-fill`.
 - **`MobileMenu`**: бургер і панель `overlay`, видимі до 900px. Патерн disclosure: кнопка «Меню» (48×48) з `aria-expanded` і `aria-controls`, список завжди в коді, закритий має `hidden`; без `role="menu"`. Закривається по Escape, виборі пункту (в обох випадках фокус повертається на бургер), зміні адреси, кліку поза меню, виході фокуса й на ширині >900. Поява панелі 0,2s (`animate-menu-in`), без анімації при `prefers-reduced-motion`.
-- **Секції сторінки** (`src/app/(site)/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/(site)/[lang]/actions.ts`). Збираються в `src/app/(site)/[lang]/page.tsx` разом з компонентами.
+- **Секції сторінки** (`src/app/(site)/[lang]/_sections/`, історії `Sections/<Назва>`): `Navigation`, `LanguageSwitcher`, `SkillsBar`, `Hero`, `Services`, `Works` (усередині `ProjectTimeline`), `CaseStudy`, `About`, `AboutHero`, `AboutApproach`, `AboutNext` (сторінка `/about`, див. `docs/about.md`), `Contact`, `Footer` (`id="contact"`, форма заявки з серверною функцією `src/app/(site)/[lang]/actions.ts`). Збираються в `src/app/(site)/[lang]/page.tsx` разом з компонентами.
 - **Навігація** (`Navigation`): ім'я → головна, пункти в рядок від 901px, до 900px `MobileMenu`. Клієнтський компонент: поточну сторінку визначає через `usePathname`, її посилання отримує `aria-current="page"`, пункт меню ще й заливку `accent` (ім'я-логотип не виділяється). Hover пунктів меню, імені в шапці й посилань футера: підкреслення `accent`, без заливки. Переходи через `Link` (лише якір на поточній сторінці звичайним `<a>`); секції головної це якорі `/uk#services`. Про форму заявки див. розділ «Форма заявки». Декоративний шар `hero-fade` у `globals.css` і креслення за портретом в `Hero`, лише з токенів.
 - **Мови:** тексти в `src/i18n/dictionaries.ts`, `src/proxy.ts` переспрямовує `/` за мовою браузера.
 
@@ -87,7 +87,11 @@
 - Картинки кейсів: `public/images/work/<slug>/`, адреси `/images/work/<slug>/…`. Теку зі slug додає Keystatic, тому в конфігу `{slug}` не пишемо.
 - Кореневих layout два, в окремих route groups: сайт `src/app/(site)/[lang]/layout.tsx`, адмінка `src/app/(keystatic)/keystatic/layout.tsx` (без шапки, футера й стилів сайту). API адмінки: `src/app/(keystatic)/api/keystatic/`.
 - `src/proxy.ts` не додає мову до `/keystatic` і `/api/keystatic`.
-- Модель полів: сторінка з `draft: true` не має показуватися на сайті; `order` задає порядок. Сторінок кейсів на сайті ще немає.
+- Модель полів: сторінка з `draft: true` не має показуватися на сайті; `order` задає порядок. 
+- Сайт читає кейси лише через `src/lib/work.ts`: там відсіюються чернетки, сортування за `order` і справжні розміри картинок з файлу. Текст Markdoc перетворює `src/lib/case-markdoc.ts`, малює `_sections/CaseBody.tsx`.
+- Сторінки: `/work` і `/work/[slug]` (`src/app/(site)/[lang]/work/`), «не знайдено» в `[lang]/not-found.tsx`. На головній блок `Works` (`id="cases"`). На сайті кейси називаються «Проєкти» / «Projects».
+- Англійська версія кейсу в полі `en` (група «English version» в адмінці), картинки її тексту в `public/images/work-en/<slug>/`. Порожнє англійське поле показується українською.
+- Поза розробкою `/keystatic` і `/api/keystatic` віддають 404: локальний API не має входу й віддав би чернетки.
 
 ## Правила
 

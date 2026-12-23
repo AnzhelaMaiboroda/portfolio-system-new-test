@@ -6,6 +6,27 @@ const workImages = {
   publicPath: "/images/work/",
 };
 
+// Картинки англійського тексту окремо, щоб однакові назви файлів не перетиралися
+const workImagesEn = {
+  directory: "public/images/work-en",
+  publicPath: "/images/work-en/",
+};
+
+const caseImage = (images: typeof workImages) => ({
+  ...images,
+  schema: {
+    alt: fields.text({
+      label: "Alt text",
+      description: "Say what is in the picture, for people who cannot see it.",
+      validation: { isRequired: true },
+    }),
+    title: fields.text({
+      label: "Caption",
+      description: "Shown under the picture.",
+    }),
+  },
+});
+
 export default config({
   // Локальний режим: кейси зберігаються файлами в проєкті
   storage: { kind: "local" },
@@ -141,26 +162,37 @@ export default config({
             itemLabel: (props) => props.fields.label.value,
           },
         ),
+        en: fields.object(
+          {
+            title: fields.text({ label: "Title (English)", validation: { length: { max: 60 } } }),
+            summary: fields.text({
+              label: "Short description (English)",
+              multiline: true,
+              validation: { length: { max: 160 } },
+            }),
+            coverAlt: fields.text({ label: "Cover description (English)" }),
+            statusNote: fields.text({ label: "Status explanation (English)" }),
+            directions: fields.array(fields.text({ label: "Direction", validation: { isRequired: true } }), {
+              label: "Directions (English)",
+              itemLabel: (props) => props.value,
+            }),
+            role: fields.text({ label: "Your role (English)" }),
+            team: fields.text({ label: "Team (English)" }),
+            body: fields.markdoc({
+              label: "Case text (English)",
+              options: { image: caseImage(workImagesEn) },
+            }),
+          },
+          {
+            label: "English version",
+            description: "Shown on the English site. Anything left empty is shown in Ukrainian.",
+          },
+        ),
         body: fields.markdoc({
           label: "Case text",
           description:
             "Suggested order: Context and task (up to 400 characters), Research, Insights (with their source), Solution, Materials, Result (only what really happened). Mark expected effects as “not verified”.",
-          options: {
-            image: {
-              ...workImages,
-              schema: {
-                alt: fields.text({
-                  label: "Alt text",
-                  description: "Say what is in the picture, for people who cannot see it.",
-                  validation: { isRequired: true },
-                }),
-                title: fields.text({
-                  label: "Caption",
-                  description: "Shown under the picture.",
-                }),
-              },
-            },
-          },
+          options: { image: caseImage(workImages) },
         }),
       },
     }),

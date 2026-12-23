@@ -6,7 +6,7 @@ export const hasLocale = (value: string): value is Locale =>
   (locales as readonly string[]).includes(value);
 
 // Тексти першого екрана: з плану сайту (docs/plan.md, розділ 3, блок 1).
-// Посилання на сторінки, яких ще немає, ведуть на якорі секцій (#cases); «Про мене» і «Контакти» ведуть на сторінки /about і /contact.
+// Посилання на сторінки, яких ще немає, ведуть на якорі секцій; «Проєкти», «Про мене» і «Контакти» ведуть на сторінки /work, /about і /contact.
 const dictionaries = {
   uk: {
     htmlLang: "uk",
@@ -24,7 +24,7 @@ const dictionaries = {
     },
     links: [
       { label: "Послуги", href: "#services" },
-      { label: "Проєкти", href: "#cases" },
+      { label: "Проєкти", href: "/work" },
       { label: "Про мене", href: "/about" },
       { label: "Контакти", href: "/contact" },
     ],
@@ -108,6 +108,27 @@ const dictionaries = {
         reply: "Відповідаю протягом одного робочого дня на пошту.",
       },
     },
+    work: {
+      title: "Проєкти",
+      all: "Усі проєкти",
+      other: "Інші проєкти",
+      empty: "Поки немає опублікованих проєктів.",
+      role: "Роль",
+      year: "Рік",
+      type: "Тип проєкту",
+      status: "Статус",
+      team: "Команда",
+      tools: "Інструменти",
+      tags: "Напрями",
+      links: "Посилання",
+      projectTypes: { diploma: "Дипломний проєкт", course: "Курсовий проєкт", university: "Університетський проєкт" },
+      stages: { defended: "Захищено", concept: "Концепт", reformatting: "Переформатовується" },
+    },
+    notFound: {
+      title: "Сторінку не знайдено",
+      text: "Такої сторінки немає або вона ще не опублікована.",
+      cta: "Усі проєкти",
+    },
     // Тексти форми заявки: з таблиці текстів секції «Contact & Connect»
     contact: {
       title: "Збудуймо новий цифровий маршрут разом",
@@ -169,7 +190,7 @@ const dictionaries = {
     },
     links: [
       { label: "Services", href: "#services" },
-      { label: "Projects", href: "#cases" },
+      { label: "Projects", href: "/work" },
       { label: "About me", href: "/about" },
       { label: "Contacts", href: "/contact" },
     ],
@@ -252,6 +273,27 @@ const dictionaries = {
         cta: "Write to me",
         reply: "I reply by email within one business day.",
       },
+    },
+    work: {
+      title: "Projects",
+      all: "All projects",
+      other: "Other projects",
+      empty: "No published projects yet.",
+      role: "Role",
+      year: "Year",
+      type: "Project type",
+      status: "Status",
+      team: "Team",
+      tools: "Tools",
+      tags: "Directions",
+      links: "Links",
+      projectTypes: { diploma: "Diploma project", course: "Course project", university: "University project" },
+      stages: { defended: "Defended", concept: "Concept", reformatting: "Being reformatted" },
+    },
+    notFound: {
+      title: "Page not found",
+      text: "This page does not exist or is not published yet.",
+      cta: "All projects",
     },
     // Form texts: from the "Contact & Connect" texts table
     contact: {

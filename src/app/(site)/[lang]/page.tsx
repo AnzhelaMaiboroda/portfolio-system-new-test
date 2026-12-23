@@ -13,12 +13,16 @@ import { Contact } from "./_sections/Contact";
 import { Hero } from "./_sections/Hero";
 import { Services } from "./_sections/Services";
 import { SkillsBar } from "./_sections/SkillsBar";
+import { Works } from "./_sections/Works";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
+import { getPublishedCases } from "@/lib/work";
+import { toCard } from "@/lib/work-items";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const cases = await getPublishedCases(lang);
   // Порядок картинок той самий, що й послуг у словнику
   const serviceImages = [serviceDesign, serviceSpatial, serviceResearch, serviceAudit, serviceSystem];
 
@@ -40,6 +44,14 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       ctaText={t.servicesCtaText}
       ctaHref="#contact"
     />
+    {cases.length ? (
+      <Works
+        id="cases"
+        title={t.work.title}
+        items={cases.slice(0, 3).map((item) => toCard(lang, item))}
+        more={{ label: t.work.all, href: `/${lang}/work` }}
+      />
+    ) : null}
     <About
       title={t.aboutTitle}
       text={[...t.aboutText]}
