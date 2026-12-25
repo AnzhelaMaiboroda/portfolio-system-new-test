@@ -5,8 +5,11 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const DURATION = 0.65; // поява тексту, рядка чи картки, с
 const DRAW = 0.8; // лінії, креслення й фото, с
-const STAGGER = 0.12; // пауза між елементами, що зайшли на екран разом, с
-const MAX_DELAY = 0.6;
+const STAGGER = 0.15; // пауза між сусідніми елементами в черзі, с
+const CARD_STAGGER = 0.3; // те саме між картками проєктів
+const CARD_WAIT = 0.5; // картки не випереджають заголовок сторінки після відкриття, с
+const MAX_DELAY = 2; // найдовше очікування своєї черги, с
+const CARD_SHIFT = 60;
 const SHIFT = 40; // з якої відстані виїжджає елемент, px
 const CLEAR = "opacity,transform,translate,rotate,scale,clipPath,--draw";
 
@@ -29,6 +32,7 @@ function hide(el: HTMLElement) {
   const kind = el.dataset.reveal!;
   if (kind === "title") gsap.set(words(el), { opacity: 0, y: SHIFT });
   if (kind === "up") gsap.set(el, { opacity: 0, y: SHIFT });
+  if (kind === "card") gsap.set(el, { opacity: 0, y: CARD_SHIFT });
   if (kind in HIDDEN_CLIP) gsap.set(el, { clipPath: HIDDEN_CLIP[kind] });
   if (hasRule(el)) gsap.set(el, { "--draw": 0 });
 }
@@ -38,13 +42,14 @@ function show(el: HTMLElement, delay: number) {
   const vars = { delay, ease: "power2.out", clearProps: CLEAR, lazy: false };
   if (kind === "title") gsap.to(words(el), { ...vars, opacity: 1, y: 0, duration: 0.5, stagger: { amount: 0.25 } });
   if (kind === "up") gsap.to(el, { ...vars, opacity: 1, y: 0, duration: DURATION });
+  if (kind === "card") gsap.to(el, { ...vars, opacity: 1, y: 0, duration: DRAW });
   if (kind in SHOWN_CLIP) gsap.to(el, { ...vars, clipPath: SHOWN_CLIP[kind], duration: DRAW });
   if (hasRule(el)) gsap.to(el, { "--draw": 1, delay, duration: DRAW, ease: "power2.inOut", clearProps: "--draw" });
 }
 
 /**
  * Рух при скролі. Загортає вміст сторінки (або футер). Елементи позначаються:
- * `data-reveal="title|up|line|photo|rule"` (поява один раз), `data-parallax` (фото трохи
+ * `data-reveal="title|up|card|line|photo|rule"` (поява один раз), `data-parallax` (фото трохи
  * рухається за скролом), `data-draw-down` (вертикальна вісь росте за скролом).
  * Перший екран сюди не входить: його анімує `Intro`.
  */
@@ -72,16 +77,25 @@ export function Reveal({ children }: { children: ReactNode }) {
           return !tooLate;
         });
 
+        // Спільна черга: елементи виходять один за одним, навіть якщо зайшли на екран різними порціями
+        const now = () => performance.now() / 1000;
+        const mounted = now();
+        let free = 0;
+
         const reveal = contextSafe!((entries: IntersectionObserverEntry[]) => {
           entries
             .filter((entry) => entry.isIntersecting)
             .map((entry) => entry.target as HTMLElement)
             .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
-            .forEach((el, index) => {
+            .forEach((el) => {
               observer.unobserve(el);
               el.dataset.revealed = "";
               seen.add(el.dataset.revealKey!);
-              show(el, Math.min(index * STAGGER, MAX_DELAY));
+              const card = el.dataset.reveal === "card";
+              const time = now();
+              const start = Math.min(Math.max(time, free, card ? mounted + CARD_WAIT : 0), time + MAX_DELAY);
+              free = start + (card ? CARD_STAGGER : STAGGER);
+              show(el, start - time);
             });
         });
         const observer = new IntersectionObserver(reveal, { rootMargin: "0px 0px -48px 0px" });

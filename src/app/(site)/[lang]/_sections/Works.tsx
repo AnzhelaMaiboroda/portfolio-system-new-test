@@ -48,7 +48,7 @@ export function Works({ title, headingLevel = 2, layout = "timeline", items, emp
         ) : (
           <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 tablet:grid-cols-2 desktop:grid-cols-3">
             {items.map(({ lang, ...item }) => (
-              <li key={item.href} data-reveal="up" lang={lang} className="flex min-w-0">
+              <li key={item.href} data-reveal="card" lang={lang} className="flex min-w-0">
                 <WorkCard {...item} />
               </li>
             ))}

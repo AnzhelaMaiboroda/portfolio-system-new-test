@@ -47,9 +47,9 @@ function Corners() {
 }
 
 /** Розмірна лінія із засічками під обкладинкою. */
-function DimensionLine({ reveal }: { reveal?: "line" }) {
+function DimensionLine() {
   return (
-    <span data-reveal={reveal} aria-hidden="true" className="flex items-center pt-2 text-ink-muted">
+    <span aria-hidden="true" className="flex items-center pt-2 text-ink-muted">
       <span className="h-3 border-l border-current" />
       <span className="flex-1 border-t border-dashed border-current" />
       <span className="h-3 border-l border-current" />
@@ -80,19 +80,15 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
         {items.map((item, index) => {
           // 1-й, 3-й…: факти ліворуч від осі; 2-й, 4-й…: праворуч
           const labelLeft = index % 2 === 0;
-          // Перший проєкт на /work виходить з першим екраном, решта при скролі
-          const intro = itemHeadingLevel === 2 && index === 0;
-          const up = intro ? undefined : "up";
           return (
             <li
               key={item.href}
               lang={item.lang}
-              // Перший проєкт на сторінці /work виходить разом з першим екраном
-              data-intro={intro ? "media" : undefined}
+              // Увесь проєкт виходить однією карткою, по черзі з сусідніми (Reveal)
+              data-reveal="card"
               className="group relative grid grid-cols-1 items-start gap-4 py-8 tablet:grid-cols-2 tablet:gap-0"
             >
               <div
-                data-reveal={up}
                 className={`flex min-w-0 items-start gap-2 ${labelLeft ? "tablet:flex-row-reverse tablet:text-right" : "tablet:order-last"}`}
               >
                 <span aria-hidden="true" className="flex h-8 shrink-0 items-center">
@@ -127,7 +123,7 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
               </div>
 
               <div className="flex min-w-0 flex-col gap-4 pr-2 pl-8 tablet:px-8 desktop:px-gutter">
-                <span data-reveal={intro ? undefined : "photo"} data-parallax className="relative block">
+                <span data-parallax className="relative block">
                   <span className="relative block aspect-project w-full overflow-hidden rounded-card">
                     <Image
                       src={item.image}
@@ -140,8 +136,8 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
                   </span>
                   <Corners />
                 </span>
-                <DimensionLine reveal={intro ? undefined : "line"} />
-                <p data-reveal={up} className="m-0 font-body text-caption text-ink-muted">{item.description}</p>
+                <DimensionLine />
+                <p className="m-0 font-body text-caption text-ink-muted">{item.description}</p>
               </div>
             </li>
           );
