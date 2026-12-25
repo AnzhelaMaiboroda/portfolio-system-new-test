@@ -101,6 +101,16 @@ const dictionaries = {
         ],
         note: "Враховую просторовий контекст, фізичну ергономіку та Phygital-сценарії.",
       },
+      tools: {
+        title: "Інструменти",
+        items: [
+          { name: "Figma", text: "UI Kit, дизайн-системи, Auto Layout та інтерактивні прототипи." },
+          { name: "FigJam", text: "Спільна дошка поруч із макетами у Figma." },
+          { name: "Miro", text: "Ще одна дошка, з якою я працюю." },
+          { name: "ArchiCAD", text: "Просторові плани та 3D-моделювання." },
+          { name: "AutoCAD", text: "Креслення з суворими геометричними сітками й осями." },
+        ],
+      },
       next: {
         title: "Що далі",
         text: "Я коротко розповіла про себе, тепер розкажіть про себе й свій проєкт: вебсайт, Phygital-сервіс чи e-commerce. Працюю віддалено, гібридно або офлайн.",
@@ -272,6 +282,16 @@ const dictionaries = {
           { title: "Exit", text: "The path ends with a clear action and no dead ends." },
         ],
         note: "I take spatial context, physical ergonomics and Phygital scenarios into account.",
+      },
+      tools: {
+        title: "Tools",
+        items: [
+          { name: "Figma", text: "UI kits, design systems, Auto Layout and interactive prototypes." },
+          { name: "FigJam", text: "A shared board next to my Figma files." },
+          { name: "Miro", text: "Another board I work with." },
+          { name: "ArchiCAD", text: "Spatial plans and 3D modelling." },
+          { name: "AutoCAD", text: "Drawings with strict geometric grids and axes." },
+        ],
       },
       next: {
         title: "What's next",

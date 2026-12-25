@@ -8,6 +8,7 @@ import { Intro } from "../_animations/Intro";
 import { AboutApproach } from "../_sections/AboutApproach";
 import { AboutHero } from "../_sections/AboutHero";
 import { AboutNext } from "../_sections/AboutNext";
+import { AboutTools } from "../_sections/AboutTools";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
@@ -41,6 +42,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         steps={[...about.approach.steps]}
         note={about.approach.note}
       />
+      <AboutTools title={about.tools.title} items={[...about.tools.items]} />
       <AboutNext
         title={about.next.title}
         text={about.next.text}

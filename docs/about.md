@@ -1,6 +1,6 @@
 # Сторінка «Про мене»: опис
 
-**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/(site)/[lang]/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
+**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/(site)/[lang]/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutTools`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
 
 Мета: пояснити, хто така Єва, чим архітектурний досвід корисний у UX/UI, і привести до форми заявки. Аудиторія: власники бізнесів і арт-директори, які шукають стажера або Junior.
 
@@ -32,8 +32,9 @@
 | 0 | `top` (шапка з layout) | `canvas` | навігація, активний пункт «Про мене» |
 | 1 | `about-hero` | `accent` | хто я: опис, освіта й досвід, інструменти й методи |
 | 2 | `about-approach` | `canvas` | чим відрізняється підхід |
-| 3 | `about-next` | `canvas` | що шукаю і як написати |
-| 4 | футер з layout | як на головній | без змін |
+| 3 | `about-tools` | `canvas` | з чим працюю |
+| 4 | `about-next` | `canvas` | що шукаю і як написати |
+| 5 | футер з layout | як на головній | без змін |
 
 На `accent` текст і креслення `ink-on-accent`. На `canvas` текст `ink`. Id `about` не використовуємо: він зайнятий секцією на головній.
 
@@ -80,6 +81,13 @@
 | 768 | Те саме. |
 | 1024 | Три колонки по 4 колонки сітки (304px), проміжок 24px. |
 | 1440 | Три колонки по 424px. |
+
+## `about-tools`
+
+- h2: «Інструменти» / "Tools". Список із п'яти інструментів: Figma, FigJam, Miro, ArchiCAD, AutoCAD, під назвою короткий рядок. Тексти в `aboutPage.tools`.
+- Назва `font-display text-subtitle`, рядок `text-caption` `ink-muted`. Ліній і декору немає.
+- Рух: h2 `data-reveal="title"`, пункти `data-reveal="up"`.
+- Розкладка: до 900px одна колонка, від 901px три, від 1121px п'ять.
 
 ## 3. `about-next`
 
