@@ -30,7 +30,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <Reveal>
-    <>
+    <main id="main-content">
     <Intro>
     <Hero
       title={t.title}
@@ -71,7 +71,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       action={submitContact.bind(null, lang)}
       more={{ ...t.contactMore, href: `/${lang}/contact` }}
     />
-    </>
+    </main>
     </Reveal>
   );
 }
