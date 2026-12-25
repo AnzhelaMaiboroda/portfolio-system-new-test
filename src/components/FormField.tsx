@@ -43,15 +43,17 @@ export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 const control =
   "w-full min-h-touch rounded-control border border-ink-muted bg-surface " +
   "px-4 py-3 font-body text-body text-ink placeholder:text-ink-muted " +
-  "transition-colors duration-200 " +
-  "outline-offset-4 outline-accent focus-visible:outline-2 " +
+  "transition duration-200 ease-out motion-reduce:transition-none " +
+  "outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent " +
   "enabled:not-aria-invalid:hover:border-ink " +
+  "enabled:not-aria-invalid:focus-visible:border-accent " +
+  "enabled:active:bg-hover-fill " +
   "aria-invalid:border-danger " +
   "disabled:cursor-not-allowed disabled:border-surface disabled:text-ink-muted";
 
 /**
  * Поле з підписом над ним: однорядкове (`input`) або багаторядкове (`textarea`,
- * `multiline`). Стани: default, hover, focus, заповнене, помилка і disabled.
+ * `multiline`). Стани: default, hover, focus, натискання, заповнене, помилка і disabled.
  * Межа `ink-muted`, кути `rounded-control`, кольори тільки з токенів.
  */
 export function FormField(props: FormFieldProps) {

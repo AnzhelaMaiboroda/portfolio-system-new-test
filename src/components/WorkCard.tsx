@@ -38,7 +38,8 @@ export interface WorkCardProps {
 
 const base =
   "flex w-full flex-col overflow-hidden rounded-card border border-line bg-surface " +
-  "transition-colors duration-200 outline-offset-4 outline-accent focus-visible:outline-2";
+  "transition duration-200 ease-out motion-reduce:transition-none " +
+  "outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent";
 
 /**
  * Клікабельна картка роботи: обкладинка, назва, роль, рік, теги, короткий опис.
@@ -62,7 +63,7 @@ export function WorkCard({
 
   const content = (
     <>
-      <span className="relative block aspect-project w-full">
+      <span className="relative block aspect-project w-full overflow-hidden">
         <Image
           src={image}
           alt={imageAlt}
@@ -70,7 +71,10 @@ export function WorkCard({
           height={image.height}
           sizes={`(min-width: ${DESKTOP_MIN}px) 33vw, (min-width: ${TABLET_MIN}px) 50vw, 100vw`}
           unoptimized={isPreviewImage(image.src)}
-          className="absolute inset-0 size-full object-cover object-top"
+          className={
+            "absolute inset-0 size-full object-cover object-top transition duration-300 ease-out motion-reduce:transition-none " +
+            (disabled ? "" : "motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105")
+          }
         />
       </span>
       <span className="flex flex-col gap-2 break-words p-4">
@@ -120,7 +124,13 @@ export function WorkCard({
   return (
     <Link
       href={href}
-      className={[base, "hover:bg-hover-fill", className].filter(Boolean).join(" ")}
+      className={[
+        base,
+        "group hover:bg-hover-fill focus-visible:bg-hover-fill active:bg-hover-fill motion-safe:active:scale-99",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
       {content}
     </Link>

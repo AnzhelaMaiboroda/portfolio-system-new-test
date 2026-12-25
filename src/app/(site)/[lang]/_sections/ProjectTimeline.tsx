@@ -57,6 +57,14 @@ function DimensionLine() {
   );
 }
 
+/**
+ * Зона кліку поверх тексту чи обкладинки. Для клавіатури й читача екрана посилання одне (назва),
+ * тому ця копія прихована й не отримує фокус.
+ */
+function HitArea({ href }: { href: string }) {
+  return <Link href={href} tabIndex={-1} aria-hidden="true" className="absolute inset-0" />;
+}
+
 export interface ProjectTimelineProps {
   /** Проєкти в потрібному порядку. */
   items: WorksItem[];
@@ -66,7 +74,8 @@ export interface ProjectTimelineProps {
 
 /**
  * Проєкти вздовж осі: від 901px назва й факти по один бік лінії, обкладинка з описом по другий,
- * сторони чергуються. До 900px вісь ліворуч, усе в одну колонку. Увесь проєкт є одним посиланням.
+ * сторони чергуються. До 900px вісь ліворуч, усе в одну колонку. Клік і hover діють лише на тексті
+ * та обкладинці, не на описі під нею й не на порожньому місці: тому `li` має `pointer-events-none`, а ці блоки `auto`.
  */
 export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProps) {
   const Heading = itemHeadingLevel === 2 ? "h2" : "h3";
@@ -86,7 +95,7 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
               lang={item.lang}
               // Увесь проєкт виходить однією карткою, по черзі з сусідніми (Reveal)
               data-reveal="card"
-              className="group relative grid grid-cols-1 items-start gap-4 py-8 tablet:grid-cols-2 tablet:gap-0"
+              className="group pointer-events-none relative grid grid-cols-1 items-start gap-4 rounded-card py-8 outline-2 outline-offset-4 outline-transparent transition-colors duration-200 ease-out has-focus-visible:outline-accent motion-reduce:transition-none tablet:grid-cols-2 tablet:gap-0"
             >
               <div
                 className={`flex min-w-0 items-start gap-2 ${labelLeft ? "tablet:flex-row-reverse tablet:text-right" : "tablet:order-last"}`}
@@ -96,13 +105,12 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
                   <Node />
                 </span>
                 <div
-                  className={`flex min-w-0 flex-col gap-2 break-words ${labelLeft ? "items-start tablet:items-end" : "items-start"}`}
+                  className={`pointer-events-auto relative flex min-w-0 flex-col gap-2 break-words ${labelLeft ? "items-start tablet:items-end" : "items-start"}`}
                 >
                   <Heading className="m-0 font-body text-lead text-ink">
-                    {/* after: посилання накриває весь проєкт разом з обкладинкою */}
                     <Link
                       href={item.href}
-                      className="decoration-accent decoration-2 underline-offset-8 outline-none group-hover:underline after:absolute after:inset-0 after:rounded-card after:outline-accent focus-visible:after:outline-2"
+                      className="decoration-accent decoration-2 underline-offset-8 outline-none group-hover:underline"
                     >
                       {item.title}
                     </Link>
@@ -119,20 +127,25 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
                   <span aria-hidden="true" className="font-display text-display-sm text-ink-muted desktop:text-display">
                     {String(index + 1).padStart(2, "0")}.
                   </span>
+                  <HitArea href={item.href} />
                 </div>
               </div>
 
-              <div className="flex min-w-0 flex-col gap-4 pr-2 pl-8 tablet:px-8 desktop:px-gutter">
-                <span data-parallax className="relative block">
-                  <span className="relative block aspect-project w-full overflow-hidden rounded-card">
+              <div className="flex min-w-0 flex-col gap-4 pr-2 pl-8 transition duration-150 ease-out group-active:opacity-80 motion-reduce:transition-none tablet:px-8 desktop:px-gutter">
+                <span className="relative block">
+                  <span className="pointer-events-auto relative isolate block w-full overflow-hidden rounded-card">
+                    <span className="block will-change-transform transition duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105 motion-safe:group-active:scale-100">
                     <Image
                       src={item.image}
                       alt={item.imageAlt ?? ""}
                       width={item.image.width}
                       height={item.image.height}
                       sizes={`(min-width: ${TABLET_MIN}px) 50vw, 100vw`}
-                      className="absolute inset-0 size-full object-cover object-top"
+                      // Обкладинка у власних пропорціях: у рамці 16:9 зрізалися краї разом з текстом на картинці
+                      className="block h-auto w-full"
                     />
+                    </span>
+                    <HitArea href={item.href} />
                   </span>
                   <Corners />
                 </span>

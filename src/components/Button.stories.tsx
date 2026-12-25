@@ -31,7 +31,9 @@ const meta = {
 **Стани**
 - default: як у варіанті.
 - hover: \`primary\` змінює заливку на \`ink-muted\`, \`secondary\` отримує заливку \`hover-fill\`. Hover працює лише на пристроях з курсором.
-- focus (клавіатура, \`Tab\`): контур 2px кольору \`accent\` з відступом 4px.
+- focus (клавіатура, \`Tab\`): контур 2px кольору \`accent\` з відступом 4px, проявляється плавно.
+- active (натискання мишею, пальцем чи пробілом): заливка як у hover, кнопка трохи меншає (95%) і повертається після відпускання.
+- переходи між станами: 200 мс, \`ease-out\`, лише класами Tailwind. Зі «зменшити рух» зміни миттєві, без зменшення.
 - disabled: заливка \`surface\` (\`primary\`) або межа \`surface\` (\`secondary\`), текст \`ink-muted\`. Курсор «заборонено», hover не діє, клік і \`Enter\` нічого не роблять.
 
 **Токени:** \`accent\`, \`ink-on-accent\`, \`ink\`, \`ink-muted\`, \`hover-fill\`, \`surface\`, \`rounded-control\`, \`text-body\`, \`text-lead\`, \`font-body\`, \`touch\`.

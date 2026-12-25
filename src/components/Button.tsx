@@ -29,18 +29,20 @@ export interface ButtonProps
 
 const base =
   "inline-flex items-center justify-center gap-4 rounded-control border font-body " +
-  "cursor-pointer transition-colors duration-200 " +
-  "outline-offset-4 outline-accent focus-visible:outline-2 " +
+  "cursor-pointer transition duration-200 ease-out motion-reduce:transition-none " +
+  "outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent " +
+  "not-aria-disabled:motion-safe:active:scale-95 " +
   "aria-disabled:cursor-not-allowed";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
     "border-accent bg-accent text-ink-on-accent " +
     "not-aria-disabled:hover:border-ink-muted not-aria-disabled:hover:bg-ink-muted " +
+    "not-aria-disabled:active:border-ink-muted not-aria-disabled:active:bg-ink-muted " +
     "aria-disabled:border-surface aria-disabled:bg-surface aria-disabled:text-ink-muted",
   secondary:
     "border-ink-muted text-ink " +
-    "not-aria-disabled:hover:bg-hover-fill " +
+    "not-aria-disabled:hover:bg-hover-fill not-aria-disabled:active:bg-hover-fill " +
     "aria-disabled:border-surface aria-disabled:text-ink-muted",
 };
 
@@ -51,7 +53,7 @@ const sizes: Record<ButtonSize, string> = {
 
 /**
  * Кнопка дизайн-системи. Два варіанти, два розміри, стани default, hover,
- * focus і disabled. Клас кутів `rounded-control`, кольори й текст тільки з токенів.
+ * focus, active (натискання) і disabled. Клас кутів `rounded-control`, кольори й текст тільки з токенів.
  */
 export function Button({
   variant = "primary",
