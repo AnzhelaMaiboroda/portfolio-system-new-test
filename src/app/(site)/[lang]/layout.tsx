@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { getDictionary, hasLocale, languageOptions, locales, siteContacts } from "@/i18n/dictionaries";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "../../fonts";
@@ -53,7 +54,10 @@ export default async function RootLayout({
             language={language}
           />
         </SiteHeader>
-        {children}
+        {/* Лише запускає перехід між сторінками; перетікає весь екран, див. globals.css */}
+        <ViewTransition>
+          <div className="page-fade">{children}</div>
+        </ViewTransition>
         <Reveal>
         <Footer
           name={t.name}

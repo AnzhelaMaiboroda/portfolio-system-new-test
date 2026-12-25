@@ -257,3 +257,35 @@ body {
     opacity: 1;
   }
 }
+
+/*
+ * Плавний перехід між сторінками (crossfade). Перетікає весь видимий екран одним шаром, тому
+ * прокручена сторінка не «їде». `ViewTransition` у `layout` лише запускає перехід: власної назви
+ * обгортка не отримує. Корінь названий `page`, щоб React не вимикав його, коли шапка не змінилась.
+ * Браузер без View Transitions просто показує нову сторінку одразу.
+ */
+:root {
+  view-transition-name: page !important;
+}
+
+.page-fade {
+  view-transition-name: none !important;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(page),
+::view-transition-old(page),
+::view-transition-new(page) {
+  animation-duration: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+  }
+}
