@@ -30,7 +30,7 @@ const meta = {
 - disabled: іконка кольору \`ink-muted\`, курсор \`not-allowed\`, без hover; клік і Enter панель не відкривають, відкрита панель закривається.
 - Патерн disclosure: кнопка з \`aria-expanded\` і \`aria-controls\` на список; список завжди в коді, закритий схований атрибутом \`hidden\`, тому Tab у нього не заходить. Без \`role="menu"\`.
 - Закривається: Escape, вибір пункту (в обох випадках фокус повертається на бургер), зміна адреси, клік поза меню, вихід фокуса з меню, перехід на ширину від 901px.
-- Анімація: панель з'являється за 0,2s (\`animate-menu-in\`), без анімації при \`prefers-reduced-motion\`.
+- Анімація: панель з'являється за 0,2s (\`animate-menu-in\`), при \`prefers-reduced-motion\` лише проявляється, без зсуву (\`animate-menu-fade\`).
 
 **Токени:** \`ink\`, \`ink-muted\`, \`accent\`, \`ink-on-accent\`, \`hover-fill\`, \`overlay\`, \`rounded-control\`, \`text-lead\`, \`font-body\`.
 

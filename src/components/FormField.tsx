@@ -43,7 +43,7 @@ export type FormFieldProps = FormFieldInputProps | FormFieldTextareaProps;
 const control =
   "w-full min-h-touch rounded-control border border-ink-muted bg-surface " +
   "px-4 py-3 font-body text-body text-ink placeholder:text-ink-muted " +
-  "transition duration-200 ease-out motion-reduce:transition-none " +
+  "transition duration-200 ease-out " +
   "outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent " +
   "enabled:not-aria-invalid:hover:border-ink " +
   "enabled:not-aria-invalid:focus-visible:border-accent " +

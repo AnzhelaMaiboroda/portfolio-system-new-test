@@ -78,7 +78,7 @@ export function LanguageSwitcher({ label, current, options, dropUp = false }: La
           viewBox="0 0 24 24"
           fill="currentColor"
           aria-hidden="true"
-          className={`size-6 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`size-6 duration-200 motion-safe:transition-transform ${open ? "rotate-180" : ""}`}
         >
           <path d="M7 10l5 5 5-5z" />
         </svg>

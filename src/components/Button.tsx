@@ -29,7 +29,7 @@ export interface ButtonProps
 
 const base =
   "inline-flex items-center justify-center gap-4 rounded-control border font-body " +
-  "cursor-pointer transition duration-200 ease-out motion-reduce:transition-none " +
+  "cursor-pointer transition duration-200 ease-out " +
   "outline-2 outline-offset-4 outline-transparent focus-visible:outline-accent " +
   "not-aria-disabled:motion-safe:active:scale-95 " +
   "aria-disabled:cursor-not-allowed";

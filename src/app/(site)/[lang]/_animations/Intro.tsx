@@ -12,7 +12,8 @@ const DURATION = 0.4; // поява однієї групи, с
 /**
  * Вхідна анімація першого екрана. Загортає вміст сторінки; елементи позначаються `data-intro`.
  * Шапка (`SiteHeader`) анімується разом зі сторінкою лише при повному завантаженні: під час
- * переходів вона вже на екрані. До старту елементи приховує CSS у `globals.css`.
+ * переходів вона вже на екрані. До старту елементи приховує CSS у `globals.css`. Зі «зменшити рух»
+ * лише проявлення.
  */
 export function Intro({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -20,7 +21,11 @@ export function Intro({ children }: { children: ReactNode }) {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Зі «зменшити рух» елементи лише проявляються: без зсувів, масштабу й обрізання
+      mm.add(
+        { motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" },
+        (context) => {
+          const reduce = Boolean(context.conditions?.reduce);
         const root = document.documentElement;
         const firstLoad = !root.hasAttribute("data-intro-done");
         const scopes = firstLoad
@@ -46,6 +51,7 @@ export function Intro({ children }: { children: ReactNode }) {
         // До 1120px блоки стоять один під одним (фото вище тексту), тож виходять зверху вниз, як на екрані
         const stacked = window.innerWidth < DESKTOP_MIN;
         const top = (el: HTMLElement) => el.getBoundingClientRect().top;
+        const shift = reduce ? 0 : 16;
         const groups = stacked
           ? targets
               .filter((el) => el.getClientRects().length)
@@ -57,8 +63,8 @@ export function Intro({ children }: { children: ReactNode }) {
           const name = group[0].dataset.intro;
           if (name === "title") {
             const words = group.flatMap((el) => Array.from(el.querySelectorAll("[data-intro-word]")));
-            timeline.from(words, { opacity: 0, y: 16, stagger: { amount: 0.2 }, clearProps: "opacity,transform,translate,rotate,scale" }, at);
-          } else if (name === "skills") {
+            timeline.from(words, { opacity: 0, y: shift, stagger: { amount: 0.2 }, clearProps: "opacity,transform,translate,rotate,scale" }, at);
+          } else if (name === "skills" && !reduce) {
             timeline.fromTo(
               group,
               { clipPath: "inset(0% 0% 100% 0%)" },
@@ -66,7 +72,7 @@ export function Intro({ children }: { children: ReactNode }) {
               at,
             );
           } else {
-            timeline.from(group, { opacity: 0, y: 16, clearProps: "opacity,transform,translate,rotate,scale" }, at);
+            timeline.from(group, { opacity: 0, y: shift, clearProps: "opacity,transform,translate,rotate,scale" }, at);
           }
         });
 
@@ -74,7 +80,8 @@ export function Intro({ children }: { children: ReactNode }) {
         return () => {
           if (firstLoad && !finished) root.removeAttribute("data-intro-done");
         };
-      });
+        },
+      );
     },
     { scope: ref },
   );

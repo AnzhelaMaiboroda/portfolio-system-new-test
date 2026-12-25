@@ -95,7 +95,7 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
               lang={item.lang}
               // Увесь проєкт виходить однією карткою, по черзі з сусідніми (Reveal)
               data-reveal="card"
-              className="group pointer-events-none relative grid grid-cols-1 items-start gap-4 rounded-card py-8 outline-2 outline-offset-4 outline-transparent transition-colors duration-200 ease-out has-focus-visible:outline-accent motion-reduce:transition-none tablet:grid-cols-2 tablet:gap-0"
+              className="group pointer-events-none relative grid grid-cols-1 items-start gap-4 rounded-card py-8 outline-2 outline-offset-4 outline-transparent transition-colors duration-200 ease-out has-focus-visible:outline-accent tablet:grid-cols-2 tablet:gap-0"
             >
               <div
                 className={`flex min-w-0 items-start gap-2 ${labelLeft ? "tablet:flex-row-reverse tablet:text-right" : "tablet:order-last"}`}
@@ -131,10 +131,10 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
                 </div>
               </div>
 
-              <div className="flex min-w-0 flex-col gap-4 pr-2 pl-8 transition duration-150 ease-out group-active:opacity-80 motion-reduce:transition-none tablet:px-8 desktop:px-gutter">
+              <div className="flex min-w-0 flex-col gap-4 pr-2 pl-8 transition duration-150 ease-out group-active:opacity-80 tablet:px-8 desktop:px-gutter">
                 <span className="relative block">
                   <span className="pointer-events-auto relative isolate block w-full overflow-hidden rounded-card">
-                    <span className="block will-change-transform transition duration-300 ease-out motion-reduce:transition-none motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105 motion-safe:group-active:scale-100">
+                    <span className="block will-change-transform transition duration-300 ease-out motion-safe:group-hover:scale-105 motion-safe:group-has-focus-visible:scale-105 motion-safe:group-active:scale-100">
                     <Image
                       src={item.image}
                       alt={item.imageAlt ?? ""}

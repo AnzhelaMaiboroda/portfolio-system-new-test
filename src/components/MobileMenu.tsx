@@ -98,7 +98,7 @@ export function MobileMenu({
           if (disabled) return;
           setOpen((value) => !value);
         }}
-        className="group flex cursor-pointer p-3 items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 motion-reduce:transition-none not-aria-disabled:hover:bg-hover-fill focus-visible:outline-2 aria-disabled:cursor-not-allowed aria-disabled:text-ink-muted"
+        className="group flex cursor-pointer p-3 items-center justify-center rounded-control text-ink outline-offset-4 outline-accent transition-colors duration-200 not-aria-disabled:hover:bg-hover-fill focus-visible:outline-2 aria-disabled:cursor-not-allowed aria-disabled:text-ink-muted"
       >
         <svg
           viewBox="0 0 24 24"
@@ -121,7 +121,7 @@ export function MobileMenu({
       <nav
         aria-label={label}
         hidden={!open}
-        className="absolute inset-x-4 top-full z-20 mt-2 animate-menu-in rounded-control bg-overlay p-4 motion-reduce:animate-none"
+        className="absolute inset-x-4 top-full z-20 mt-2 animate-menu-in rounded-control bg-overlay p-4 motion-reduce:animate-menu-fade"
       >
         <ul id={listId} className="m-0 flex list-none flex-col gap-2 p-0">
           {links.map((link) => {

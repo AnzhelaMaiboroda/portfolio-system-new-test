@@ -28,8 +28,12 @@ const seen = new Set<string>();
 const words = (el: Element) => el.querySelectorAll("[data-intro-word]");
 const hasRule = (el: Element) => el.classList.contains("draw-top") || el.classList.contains("draw-bottom");
 
-function hide(el: HTMLElement) {
+function hide(el: HTMLElement, reduce: boolean) {
   const kind = el.dataset.reveal!;
+  if (reduce) {
+    gsap.set(kind === "title" ? words(el) : el, { opacity: 0 });
+    return;
+  }
   if (kind === "title") gsap.set(words(el), { opacity: 0, y: SHIFT });
   if (kind === "up") gsap.set(el, { opacity: 0, y: SHIFT });
   if (kind === "card") gsap.set(el, { opacity: 0, y: CARD_SHIFT });
@@ -37,9 +41,13 @@ function hide(el: HTMLElement) {
   if (hasRule(el)) gsap.set(el, { "--draw": 0 });
 }
 
-function show(el: HTMLElement, delay: number) {
+function show(el: HTMLElement, delay: number, reduce: boolean) {
   const kind = el.dataset.reveal!;
   const vars = { delay, ease: "power2.out", clearProps: CLEAR, lazy: false };
+  if (reduce) {
+    gsap.to(kind === "title" ? words(el) : el, { ...vars, opacity: 1, duration: DURATION });
+    return;
+  }
   if (kind === "title") gsap.to(words(el), { ...vars, opacity: 1, y: 0, duration: 0.5, stagger: { amount: 0.25 } });
   if (kind === "up") gsap.to(el, { ...vars, opacity: 1, y: 0, duration: DURATION });
   if (kind === "card") gsap.to(el, { ...vars, opacity: 1, y: 0, duration: DRAW });
@@ -51,7 +59,7 @@ function show(el: HTMLElement, delay: number) {
  * Рух при скролі. Загортає вміст сторінки (або футер). Елементи позначаються:
  * `data-reveal="title|up|card|line|photo|rule"` (поява один раз), `data-parallax` (фото трохи
  * рухається за скролом), `data-draw-down` (вертикальна вісь росте за скролом).
- * Перший екран сюди не входить: його анімує `Intro`.
+ * Перший екран сюди не входить: його анімує `Intro`. Зі «зменшити рух» лише проявлення.
  */
 export function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,7 +67,11 @@ export function Reveal({ children }: { children: ReactNode }) {
   useGSAP(
     (_, contextSafe) => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Зі «зменшити рух» елементи лише проявляються: без зсувів, масштабу й обрізання
+      mm.add(
+        { motion: "(prefers-reduced-motion: no-preference)", reduce: "(prefers-reduced-motion: reduce)" },
+        (context) => {
+          const reduce = Boolean(context.conditions?.reduce);
         const root = ref.current!;
 
         const pending = Array.from(root.querySelectorAll<HTMLElement>("[data-reveal]")).filter((el, index) => {
@@ -71,7 +83,7 @@ export function Reveal({ children }: { children: ReactNode }) {
           }
           // JavaScript прийшов запізно і CSS уже показав елемент: вдруге не ховаємо
           const tooLate = el.dataset.revealReady === undefined && getComputedStyle(el).opacity !== "0";
-          if (!tooLate) hide(el);
+          if (!tooLate) hide(el, reduce);
           else el.dataset.revealed = "";
           el.dataset.revealReady = "";
           return !tooLate;
@@ -95,13 +107,14 @@ export function Reveal({ children }: { children: ReactNode }) {
               const time = now();
               const start = Math.min(Math.max(time, free, card ? mounted + CARD_WAIT : 0), time + MAX_DELAY);
               free = start + (card ? CARD_STAGGER : STAGGER);
-              show(el, start - time);
+              show(el, start - time, reduce);
             });
         });
         const observer = new IntersectionObserver(reveal, { rootMargin: "0px 0px -48px 0px" });
         pending.forEach((el) => observer.observe(el));
 
-        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+        // Паралакс і ріст осі це чистий рух: зі «зменшити рух» їх немає
+        gsap.utils.toArray<HTMLElement>(reduce ? [] : "[data-parallax]").forEach((el) => {
           const image = el.querySelector("img");
           if (!image) return;
           // "down": портрет першого екрана, без рамки; інакше фото в рамці, із запасом масштабу
@@ -118,7 +131,7 @@ export function Reveal({ children }: { children: ReactNode }) {
           );
         });
 
-        gsap.utils.toArray<HTMLElement>("[data-draw-down]").forEach((el) => {
+        gsap.utils.toArray<HTMLElement>(reduce ? [] : "[data-draw-down]").forEach((el) => {
           gsap.fromTo(
             el,
             { scaleY: 0, transformOrigin: "top" },
@@ -135,7 +148,8 @@ export function Reveal({ children }: { children: ReactNode }) {
           observer.disconnect();
           resize.disconnect();
         };
-      });
+        },
+      );
     },
     { scope: ref },
   );
