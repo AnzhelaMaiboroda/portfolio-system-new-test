@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IntroWords } from "../_animations/IntroWords";
 import { LanguageSwitcher, type LanguageSwitcherProps } from "./LanguageSwitcher";
 
 export interface FooterLink {
@@ -55,11 +56,13 @@ function FooterAnchor({ label, href, external }: FooterLink) {
 
 function Group({ title, items }: { title: string; items: FooterLink[] }) {
   return (
-    <div className="flex flex-col gap-2">
-      <h2 className="m-0 font-display text-subtitle text-ink-muted">{title}</h2>
-      <ul className="m-0 flex list-none flex-col p-0">
+    <div className="flex flex-col items-center gap-2 text-center desktop:items-start desktop:text-left">
+      <h2 data-reveal="title" className="m-0 font-display text-subtitle text-ink-muted">
+        <IntroWords text={title} />
+      </h2>
+      <ul className="m-0 flex list-none flex-col items-center p-0 desktop:items-start">
         {items.map((item) => (
-          <li key={item.href}>
+          <li key={item.href} data-reveal="up">
             <FooterAnchor {...item} />
           </li>
         ))}
@@ -100,7 +103,7 @@ function Logo({ name, href }: { name: string; href: string }) {
 
 /**
  * Футер сайту: ім'я великим логотипом на всю ширину, під ним ліворуч меню, праворуч контакти,
- * унизу по центру рядок з правами, праворуч перемикач мови. До 900px групи йдуть одна під одною.
+ * унизу по центру рядок з правами, праворуч перемикач мови. До 1120px групи йдуть одна під одною по центру, перемикач мови під рядком з правами.
  */
 export function Footer({
   name,
@@ -115,11 +118,11 @@ export function Footer({
 }: FooterProps) {
   return (
     <footer className="flex flex-col gap-8 bg-canvas py-8 text-ink">
-      <div className="px-4 tablet:px-8">
+      <div data-reveal="up" className="px-4 tablet:px-8">
         <Logo name={name} href={homeHref} />
       </div>
       <div className="flex flex-col gap-8 page-px">
-        <div className="flex flex-col gap-8 tablet:flex-row tablet:justify-between">
+        <div className="flex flex-col gap-8 desktop:flex-row desktop:justify-between">
           <nav aria-label={navLabel}>
             <Group title={navTitle} items={links} />
           </nav>
@@ -127,7 +130,7 @@ export function Footer({
         </div>
         <div className="relative flex flex-col items-center gap-4">
           <p className="m-0 text-center font-body text-caption text-ink-muted">{copyright}</p>
-          <div className="tablet:absolute tablet:right-0 tablet:top-1/2 tablet:-translate-y-1/2">
+          <div className="desktop:absolute desktop:right-0 desktop:top-1/2 desktop:-translate-y-1/2">
             <LanguageSwitcher {...language} dropUp />
           </div>
         </div>

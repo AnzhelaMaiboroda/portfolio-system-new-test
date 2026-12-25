@@ -30,9 +30,9 @@ export function AboutNext({ title, text, ctaLabel, ctaHref, reply }: AboutNextPr
           <h2 id="about-next-title" className="sr-only">
             {title}
           </h2>
-          <p className="m-0 font-body text-caption text-ink">{text}</p>
+          <p data-reveal="up" className="m-0 font-body text-caption text-ink">{text}</p>
         </div>
-        <div className="flex flex-col items-start gap-3 tablet:col-span-4 tablet:col-start-9">
+        <div data-reveal="up" className="flex flex-col items-start gap-3 tablet:col-span-4 tablet:col-start-9">
           <Button href={ctaHref} size="lg">
             {ctaLabel}
           </Button>

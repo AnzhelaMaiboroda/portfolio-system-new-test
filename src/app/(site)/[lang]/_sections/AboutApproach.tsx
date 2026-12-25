@@ -1,3 +1,5 @@
+import { IntroWords } from "../_animations/IntroWords";
+
 export interface AboutApproachProps {
   /** Заголовок блоку (h2). */
   title: string;
@@ -27,11 +29,12 @@ export function AboutApproach({ title, intro, stepsLabel, steps, note }: AboutAp
         <div className="flex flex-col gap-4">
           <h2
             id="about-approach-title"
+            data-reveal="title"
             className="m-0 font-body text-display-sm text-ink desktop:text-display"
           >
-            {title}
+            <IntroWords text={title} />
           </h2>
-          <p className="m-0 font-body text-lead text-ink">{intro}</p>
+          <p data-reveal="up" className="m-0 font-body text-lead text-ink">{intro}</p>
         </div>
 
         <ol
@@ -39,7 +42,7 @@ export function AboutApproach({ title, intro, stepsLabel, steps, note }: AboutAp
           className="m-0 grid list-none grid-cols-1 gap-8 p-0 tablet:grid-cols-3 tablet:gap-6"
         >
           {steps.map((step, index) => (
-            <li key={step.title} className="flex flex-col gap-2">
+            <li key={step.title} data-reveal="up" className="flex flex-col gap-2">
               <span aria-hidden="true" className="font-display text-subtitle text-ink-muted">
                 {String(index + 1).padStart(2, "0")}
               </span>
@@ -49,7 +52,7 @@ export function AboutApproach({ title, intro, stepsLabel, steps, note }: AboutAp
           ))}
         </ol>
 
-        <p className="m-0 font-body text-caption text-ink-muted">{note}</p>
+        <p data-reveal="up" className="m-0 font-body text-caption text-ink-muted">{note}</p>
       </div>
     </section>
   );

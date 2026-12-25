@@ -145,6 +145,33 @@
   );
 }
 
+/* Лінія зверху чи знизу, яку Reveal «малює» зліва направо (змінна --draw від 0 до 1) */
+@utility draw-top {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    border-top: 1px solid var(--color-line);
+    transform-origin: left;
+    scale: var(--draw, 1) 1;
+  }
+}
+
+@utility draw-bottom {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    border-bottom: 1px solid var(--color-line);
+    transform-origin: left;
+    scale: var(--draw, 1) 1;
+  }
+}
+
 html,
 body {
   background: var(--color-canvas);
@@ -218,7 +245,8 @@ body {
   показуємо все.
 */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  html:not([data-intro-done]) [data-intro-scope] [data-intro] {
+  html:not([data-intro-done]) [data-intro-scope] [data-intro],
+  [data-reveal-scope] [data-reveal]:not([data-reveal-ready]) {
     opacity: 0;
     animation: intro-failsafe 0s 3s forwards;
   }

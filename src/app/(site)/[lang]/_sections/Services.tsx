@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import { TABLET_MIN } from "@/breakpoints";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface ServiceItem {
   /** Назва послуги. */
@@ -171,17 +172,18 @@ export function Services({
   return (
     <section id="services" aria-labelledby="services-title" className="bg-canvas py-section text-ink">
       <div className="mx-auto w-full max-w-page">
-        <div className="grid grid-cols-1 border-b border-line tablet:grid-cols-2">
+        <div data-reveal="rule" className="draw-bottom grid grid-cols-1 tablet:grid-cols-2">
           <div className="flex flex-col items-start justify-center gap-6 page-px pb-8">
             <h2
               id="services-title"
+              data-reveal="title"
               className="m-0 font-body text-display-sm text-ink desktop:text-display"
             >
-              {title}
+              <IntroWords text={title} />
             </h2>
-            <p className="m-0 font-body text-lead text-ink">{intro}</p>
+            <p data-reveal="up" className="m-0 font-body text-lead text-ink">{intro}</p>
           </div>
-          <div className="flex items-end tablet:order-first">
+          <div data-reveal="line" className="flex items-end tablet:order-first">
             <BuildingDrawing />
           </div>
         </div>
@@ -191,7 +193,8 @@ export function Services({
             {items.map((item, index) => (
               <li
                 key={item.title}
-                className="grid grid-cols-1 gap-4 border-b border-line py-6 tablet:grid-cols-12 tablet:items-center tablet:gap-6"
+                data-reveal="up"
+                className="draw-bottom grid grid-cols-1 gap-4 py-6 tablet:grid-cols-12 tablet:items-center tablet:gap-6"
               >
                 <span
                   aria-hidden="true"
@@ -203,17 +206,19 @@ export function Services({
                   <h3 className="m-0 font-display text-subtitle text-ink">{item.title}</h3>
                   <p className="m-0 font-body text-caption text-ink-muted">{item.description}</p>
                 </div>
-                <Image
-                  src={item.image}
-                  alt=""
-                  sizes={`(min-width: ${TABLET_MIN}px) 33vw, 100vw`}
-                  className="h-auto w-full tablet:col-span-4"
-                />
+                <div data-reveal="photo" data-parallax className="overflow-hidden tablet:col-span-4">
+                  <Image
+                    src={item.image}
+                    alt=""
+                    sizes={`(min-width: ${TABLET_MIN}px) 33vw, 100vw`}
+                    className="h-auto w-full"
+                  />
+                </div>
               </li>
             ))}
           </ol>
 
-          <div className="flex justify-center pt-8">
+          <div data-reveal="up" className="flex justify-center pt-8">
             <a
               href={ctaHref}
               className="flex min-h-touch flex-col items-center gap-4 rounded-control p-2 text-center font-display text-subtitle text-ink outline-offset-4 outline-accent transition-colors duration-200 hover:text-ink-muted focus-visible:outline-2"

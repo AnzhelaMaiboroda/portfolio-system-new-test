@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
+import { DESKTOP_MIN } from "@/breakpoints";
 import { gsap, useGSAP } from "@/lib/gsap";
 
-/** Порядок виходу: значення атрибута `data-intro`. Груп, яких на сторінці немає, не чекаємо. */
+/** Порядок виходу на десктопі: значення атрибута `data-intro`. Груп, яких на сторінці немає, не чекаємо. */
 const ORDER = ["logo", "menu", "card", "title", "text", "button", "media", "skills"];
 const STEP = 0.15; // пауза між групами, с
 const DURATION = 0.4; // поява однієї групи, с
@@ -42,9 +43,15 @@ export function Intro({ children }: { children: ReactNode }) {
           },
         });
 
-        const groups = ORDER.map((name) => targets.filter((el) => el.dataset.intro === name)).filter(
-          (group) => group.length,
-        );
+        // До 1120px блоки стоять один під одним (фото вище тексту), тож виходять зверху вниз, як на екрані
+        const stacked = window.innerWidth < DESKTOP_MIN;
+        const top = (el: HTMLElement) => el.getBoundingClientRect().top;
+        const groups = stacked
+          ? targets
+              .filter((el) => el.getClientRects().length)
+              .sort((a, b) => top(a) - top(b))
+              .map((el) => [el])
+          : ORDER.map((name) => targets.filter((el) => el.dataset.intro === name)).filter((group) => group.length);
         groups.forEach((group, index) => {
           const at = index * STEP;
           const name = group[0].dataset.intro;
@@ -73,7 +80,7 @@ export function Intro({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div ref={ref} data-intro-scope className="contents">
+    <div ref={ref} data-intro-scope>
       {children}
     </div>
   );

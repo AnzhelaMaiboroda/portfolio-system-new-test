@@ -3,6 +3,7 @@ import { createElement, type ReactNode } from "react";
 import { TABLET_MIN } from "@/breakpoints";
 import type { CaseContent } from "@/lib/case-markdoc";
 import { isPreviewImage } from "@/lib/preview-image";
+import { IntroWords } from "../_animations/IntroWords";
 
 const link =
   "rounded-control text-ink underline underline-offset-4 outline-offset-4 outline-accent hover:no-underline focus-visible:outline-2";
@@ -51,7 +52,7 @@ function render(node: CaseContent, key: number): ReactNode {
       height: number;
     };
     return (
-      <figure key={key} className="m-0 flex flex-col items-center gap-2">
+      <figure key={key} data-reveal="photo" className="m-0 flex flex-col items-center gap-2">
         {/* Справжні розміри файлу: пропорції зберігаються, маленька картинка не розтягується */}
         <Image
           src={src}
@@ -71,7 +72,16 @@ function render(node: CaseContent, key: number): ReactNode {
   for (const attribute of allowed) {
     if (attributes[attribute] !== undefined) props[reactNames[attribute] ?? attribute] = attributes[attribute];
   }
-  const content = children.length ? children.map(render) : undefined;
+  let content: ReactNode = children.length ? children.map(render) : undefined;
+  // Поява при скролі: підзаголовки по словах, абзаци, пункти списків і блоки по черзі
+  if (/^h[2-6]$/.test(name) && children.length && children.every((child) => typeof child === "string")) {
+    content = <IntroWords text={children.join("")} />;
+    props["data-reveal"] = "title";
+  } else if (/^(h[2-6]|p|li|blockquote|pre|table)$/.test(name)) {
+    props["data-reveal"] = "up";
+  } else if (name === "hr") {
+    props["data-reveal"] = "line";
+  }
   const element = createElement(name, props, content);
   // Широка таблиця гортається сама, а не розтягує сторінку
   return name === "table" ? (

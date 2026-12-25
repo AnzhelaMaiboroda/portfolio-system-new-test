@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactForm, type ContactFormProps, type ContactTexts } from "./ContactForm";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface ContactProps {
   /** Заголовок секції. */
@@ -257,15 +258,16 @@ export function Contact({ title, description, form, action, more }: ContactProps
         <div className="flex flex-col items-start gap-6 tablet:col-span-5 tablet:row-start-1">
           <h2
             id="contact-title"
+            data-reveal="title"
             className="m-0 font-body text-display-sm text-ink-on-accent desktop:text-display"
           >
-            {title}
+            <IntroWords text={title} />
           </h2>
-          <p className="m-0 font-body text-lead text-ink-on-accent">{description}</p>
+          <p data-reveal="up" className="m-0 font-body text-lead text-ink-on-accent">{description}</p>
         </div>
         <div className="tablet:col-span-6 tablet:col-start-7 tablet:row-span-2 tablet:row-start-1 tablet:self-center">
           {/* Темна картка на світлому фоні: поля й кнопка лишаються у своїх кольорах */}
-          <div className="flex flex-col gap-6 rounded-card bg-canvas p-6 text-ink tablet:p-8">
+          <div data-reveal="up" className="flex flex-col gap-6 rounded-card bg-canvas p-6 text-ink tablet:p-8">
             <ContactForm texts={form} action={action} />
             <p className="m-0 font-body text-body text-ink-muted">
               {more.before}
@@ -279,7 +281,7 @@ export function Contact({ title, description, form, action, more }: ContactProps
             </p>
           </div>
         </div>
-        <div className="tablet:col-span-5 tablet:row-start-2 tablet:self-end tablet:w-4/5">
+        <div data-reveal="line" className="tablet:col-span-5 tablet:row-start-2 tablet:self-end tablet:w-4/5">
           <HouseDrawing />
         </div>
       </div>

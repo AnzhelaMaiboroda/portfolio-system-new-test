@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale, siteContacts } from "@/i18n/dictionaries";
 import { submitContact } from "../actions";
 import banner from "@/assets/contact-banner.jpg";
+import { Reveal } from "../_animations/Reveal";
 import { Intro } from "../_animations/Intro";
 import { ContactChannels } from "../_sections/ContactChannels";
 import { ContactFormBlock } from "../_sections/ContactFormBlock";
@@ -24,6 +25,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const page = t.contactPage;
 
   return (
+    <Reveal>
     <main id="main-content">
       <Intro>
       <ContactIntro
@@ -51,5 +53,6 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
       />
       <ContactBlueprint />
     </main>
+    </Reveal>
   );
 }

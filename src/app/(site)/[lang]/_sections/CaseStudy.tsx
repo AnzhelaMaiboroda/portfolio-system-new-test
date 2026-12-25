@@ -88,7 +88,7 @@ export function CaseStudy({
         <div className="grid grid-cols-1 items-start gap-8 tablet:grid-cols-12 tablet:gap-6">
           <dl className="m-0 flex min-w-0 flex-col gap-4 break-words tablet:col-span-4">
             {facts.map((fact) => (
-              <div key={fact.label} className="flex flex-col gap-2 border-t border-line pt-3">
+              <div key={fact.label} data-reveal="up" className="draw-top flex flex-col gap-2 pt-3">
                 <dt className="font-body text-caption text-ink-muted">{fact.label}</dt>
                 <dd lang={contentLang} className="m-0 font-body text-body">
                   {fact.value}
@@ -96,7 +96,7 @@ export function CaseStudy({
               </div>
             ))}
             {tags.length ? (
-              <div className="flex flex-col gap-2 border-t border-line pt-3">
+              <div data-reveal="up" className="draw-top flex flex-col gap-2 pt-3">
                 <dt className="font-body text-caption text-ink-muted">{tagsLabel}</dt>
                 <dd lang={contentLang} className="m-0 flex flex-wrap gap-2 font-body text-caption">
                   {tags.map((tag) => (
@@ -108,7 +108,7 @@ export function CaseStudy({
               </div>
             ) : null}
             {links.length ? (
-              <div className="flex flex-col gap-2 border-t border-line pt-3">
+              <div data-reveal="up" className="draw-top flex flex-col gap-2 pt-3">
                 <dt className="font-body text-caption text-ink-muted">{linksLabel}</dt>
                 {links.map((item) => (
                   <dd key={item.url} className="m-0">

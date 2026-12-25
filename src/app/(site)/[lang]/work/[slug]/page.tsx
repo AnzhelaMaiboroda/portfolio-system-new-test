@@ -4,6 +4,7 @@ import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCase, getCases, getPublishedCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
+import { Reveal } from "../../_animations/Reveal";
 import { Intro } from "../../_animations/Intro";
 import { CaseStudy } from "../../_sections/CaseStudy";
 import { Works } from "../../_sections/Works";
@@ -36,6 +37,7 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
   const others = (await getCases(lang)).filter((other) => other.slug !== slug);
 
   return (
+    <Reveal>
     <main id="main-content">
       <Intro>
       <CaseStudy
@@ -65,5 +67,6 @@ export default async function CasePage({ params }: PageProps<"/[lang]/work/[slug
         <Works title={t.work.other} layout="grid" items={others.map((other) => toCard(lang, other))} />
       ) : null}
     </main>
+    </Reveal>
   );
 }

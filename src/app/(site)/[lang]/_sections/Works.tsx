@@ -36,9 +36,10 @@ export function Works({ title, headingLevel = 2, layout = "timeline", items, emp
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <Heading
           data-intro={headingLevel === 1 ? "title" : undefined}
+          data-reveal={headingLevel === 1 ? undefined : "title"}
           className="m-0 font-body text-display-sm text-ink desktop:text-display"
         >
-          {headingLevel === 1 ? <IntroWords text={title} /> : title}
+          <IntroWords text={title} />
         </Heading>
         {!items.length ? (
           <p data-intro={headingLevel === 1 ? "text" : undefined} className="m-0 font-body text-body text-ink-muted">{emptyText}</p>
@@ -47,14 +48,14 @@ export function Works({ title, headingLevel = 2, layout = "timeline", items, emp
         ) : (
           <ul className="m-0 grid list-none grid-cols-1 gap-6 p-0 tablet:grid-cols-2 desktop:grid-cols-3">
             {items.map(({ lang, ...item }) => (
-              <li key={item.href} lang={lang} className="flex min-w-0">
+              <li key={item.href} data-reveal="up" lang={lang} className="flex min-w-0">
                 <WorkCard {...item} />
               </li>
             ))}
           </ul>
         )}
         {more ? (
-          <div className="flex justify-center">
+          <div data-reveal="up" className="flex justify-center">
             <Button href={more.href} variant="secondary">
               {more.label}
             </Button>

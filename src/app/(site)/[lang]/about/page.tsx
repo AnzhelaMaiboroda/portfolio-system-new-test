@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import aboutPhoto from "@/assets/about-page.webp";
 import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
+import { Reveal } from "../_animations/Reveal";
 import { Intro } from "../_animations/Intro";
 import { AboutApproach } from "../_sections/AboutApproach";
 import { AboutHero } from "../_sections/AboutHero";
@@ -22,6 +23,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   const about = t.aboutPage;
 
   return (
+    <Reveal>
     <main id="main-content">
       <Intro>
       <AboutHero
@@ -47,5 +49,6 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         reply={about.next.reply}
       />
     </main>
+    </Reveal>
   );
 }

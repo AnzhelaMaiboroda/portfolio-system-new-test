@@ -4,7 +4,8 @@ import { Fragment } from "react";
 export function IntroWords({ text }: { text: string }) {
   return text.split(" ").map((word, index) => (
     <Fragment key={index}>
-      {index > 0 ? " " : null}
+      {/* Пробіл в окремому елементі: голий текстовий вузол плутається після перемикання мови */}
+      {index > 0 ? <span> </span> : null}
       <span data-intro-word className="inline-block max-w-full">
         {word}
       </span>

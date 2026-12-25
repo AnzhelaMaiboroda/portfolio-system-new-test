@@ -269,7 +269,7 @@ export interface ContactBlueprintProps {
  */
 export function ContactBlueprint({ label }: ContactBlueprintProps) {
   return (
-    <section id="contact-blueprint" className="bg-canvas pb-section">
+    <section data-reveal="line" id="contact-blueprint" className="bg-canvas pb-section">
       <svg
         viewBox="0 0 1440 720"
         fill="none"

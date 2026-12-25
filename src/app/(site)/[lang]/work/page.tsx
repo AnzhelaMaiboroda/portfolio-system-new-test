@@ -4,6 +4,7 @@ import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
+import { Reveal } from "../_animations/Reveal";
 import { Intro } from "../_animations/Intro";
 import { Works } from "../_sections/Works";
 
@@ -21,6 +22,7 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
   const cases = await getCases(lang);
 
   return (
+    <Reveal>
     <main id="main-content">
       <Intro>
       <Works
@@ -31,5 +33,6 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
       />
       </Intro>
     </main>
+    </Reveal>
   );
 }

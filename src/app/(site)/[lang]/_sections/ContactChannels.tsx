@@ -117,12 +117,12 @@ export function ContactChannels({
           {title}
         </h2>
         <ul className="m-0 flex list-none flex-col items-center gap-6 p-0 tablet:flex-row tablet:flex-wrap tablet:items-center tablet:justify-center tablet:gap-x-8">
-          <li>
+          <li data-reveal="up">
             <a href={`mailto:${email}`} className={`${linkClass} underline underline-offset-4`}>
               {email}
             </a>
           </li>
-          <li>
+          <li data-reveal="up">
             <Button
               variant="secondary"
               onClick={copy}
@@ -133,7 +133,7 @@ export function ContactChannels({
             </Button>
           </li>
           {links.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} data-reveal="up">
               <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                 {link.label}
                 <span className="sr-only"> (↗)</span>

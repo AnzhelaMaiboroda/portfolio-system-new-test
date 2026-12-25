@@ -87,7 +87,7 @@ export function AboutHero({ title, subtitle, image, imageAlt, text }: AboutHeroP
           >
             <SideDetails />
           </div>
-          <div className="relative aspect-cover w-full">
+          <div data-parallax className="relative aspect-cover w-full overflow-hidden rounded-card">
             <Image
               src={image}
               alt={imageAlt}

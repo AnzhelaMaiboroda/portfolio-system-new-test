@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getDictionary, hasLocale, languageOptions, locales, siteContacts } from "@/i18n/dictionaries";
 import { pageMetadata, siteUrl } from "@/lib/seo";
 import { fontVariables } from "../../fonts";
+import { Reveal } from "./_animations/Reveal";
 import { Footer } from "./_sections/Footer";
 import { Navigation } from "./_sections/Navigation";
 import { PreviewBanner } from "./_sections/PreviewBanner";
@@ -53,6 +54,7 @@ export default async function RootLayout({
           />
         </SiteHeader>
         {children}
+        <Reveal>
         <Footer
           name={t.name}
           homeHref={`/${lang}`}
@@ -69,6 +71,7 @@ export default async function RootLayout({
           language={language}
           copyright={`© 2026 ${t.name}. ${t.footer.rights}`}
         />
+        </Reveal>
       </body>
     </html>
   );
