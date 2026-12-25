@@ -69,6 +69,17 @@
 
 Спільне: focus-контур 2px `accent` з відступом 4px (`focus-visible`), hover лише через `hover:` на пристроях з курсором, стани стилізуються в самому компоненті.
 
+## Анімації (GSAP)
+
+- Для анімацій на сайті використовуємо GSAP (`gsap` і `@gsap/react`), інші бібліотеки анімацій не додаємо. Наявні прості CSS-переходи (hover, `animate-menu-in`) лишаються на CSS.
+- Імпорт лише з `@/lib/gsap` (там зареєстровані `useGSAP` і `ScrollTrigger`); новий плагін реєструємо там само.
+- Код анімацій живе в клієнтських обгортках (`"use client"`) у `src/app/(site)/[lang]/_animations/` (теку створюємо з першою анімацією). Секції лишаються серверними й загортають у них свій вміст.
+- Пишемо через `useGSAP` зі `scope` (ref), щоб анімації прибиралися при переході між сторінками.
+- Рух лише всередині `gsap.matchMedia()` з `(prefers-reduced-motion: no-preference)`: кому рух заважає, бачить усе одразу.
+- Вміст не ховаємо в CSS: початковий стан задає `gsap.from`, тож без JavaScript усе видно.
+- Точки зламу для анімацій беремо з `src/breakpoints.ts`.
+- Перед написанням анімацій дивись скіли `gsap-*` (`.claude/skills/`).
+
 ## Форма заявки
 
 - Секція `Contact` (`id="contact"`) у `src/app/(site)/[lang]/_sections/`. Форму викликає серверна функція `submitContact` у `src/app/(site)/[lang]/actions.ts`; перевірки полів у `_sections/contact-validation.ts`, тексти в `contact` у `src/i18n/dictionaries.ts`.
