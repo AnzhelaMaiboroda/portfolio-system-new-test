@@ -4,6 +4,7 @@ import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
+import { Intro } from "../_animations/Intro";
 import { Works } from "../_sections/Works";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work">): Promise<Metadata> {
@@ -21,12 +22,14 @@ export default async function WorkPage({ params }: PageProps<"/[lang]/work">) {
 
   return (
     <main id="main-content">
+      <Intro>
       <Works
         title={t.work.title}
         headingLevel={1}
         items={cases.map((item) => toCard(lang, item))}
         emptyText={t.work.empty}
       />
+      </Intro>
     </main>
   );
 }

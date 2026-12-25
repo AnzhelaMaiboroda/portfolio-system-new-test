@@ -84,6 +84,8 @@ export function ProjectTimeline({ items, itemHeadingLevel }: ProjectTimelineProp
             <li
               key={item.href}
               lang={item.lang}
+              // Перший проєкт на сторінці /work виходить разом з першим екраном
+              data-intro={itemHeadingLevel === 2 && index === 0 ? "media" : undefined}
               className="group relative grid grid-cols-1 items-start gap-4 py-8 tablet:grid-cols-2 tablet:gap-0"
             >
               <div

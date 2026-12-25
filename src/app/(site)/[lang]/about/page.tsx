@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import aboutPhoto from "@/assets/about-page.webp";
 import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
+import { Intro } from "../_animations/Intro";
 import { AboutApproach } from "../_sections/AboutApproach";
 import { AboutHero } from "../_sections/AboutHero";
 import { AboutNext } from "../_sections/AboutNext";
@@ -22,6 +23,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
 
   return (
     <main id="main-content">
+      <Intro>
       <AboutHero
         title={about.title}
         subtitle={t.tagline}
@@ -29,6 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
         imageAlt={about.photoAlt}
         text={[...about.text]}
       />
+      </Intro>
       <AboutApproach
         title={about.approach.title}
         intro={about.approach.intro}

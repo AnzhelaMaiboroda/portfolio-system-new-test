@@ -1,4 +1,5 @@
 import Image, { type StaticImageData } from "next/image";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface ContactIntroProps {
   /** Заголовок сторінки (h1). */
@@ -26,20 +27,22 @@ export function ContactIntro({ title, subtitle, image, imageAlt }: ContactIntroP
     >
       <div className="mx-auto flex w-full max-w-page flex-col">
         <Image
+          data-intro="media"
           src={image}
           alt={imageAlt}
           sizes="(min-width: 1121px) 1320px, 100vw"
           priority
           className="aspect-cover h-auto w-full rounded-card object-cover tablet:aspect-auto"
         />
-        <div className="relative -mt-8 flex flex-col gap-4 rounded-card bg-surface p-6 text-center tablet:mx-auto tablet:w-2/3 tablet:p-8">
+        <div data-intro="card" className="relative -mt-8 flex flex-col gap-4 rounded-card bg-surface p-6 text-center tablet:mx-auto tablet:w-2/3 tablet:p-8">
           <h1
             id="contact-intro-title"
+            data-intro="title"
             className="m-0 font-body text-display-sm text-ink desktop:text-display"
           >
-            {title}
+            <IntroWords text={title} />
           </h1>
-          <p className="m-0 font-body text-lead text-ink">{subtitle}</p>
+          <p data-intro="text" className="m-0 font-body text-lead text-ink">{subtitle}</p>
         </div>
       </div>
     </section>

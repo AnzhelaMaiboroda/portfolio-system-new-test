@@ -44,6 +44,7 @@ export function Navigation({
     <header className="relative z-30 border-b border-line">
       <div className="flex items-center justify-between page-px py-2 tablet:py-4">
         <Link
+          data-intro="logo"
           href={homeHref}
           aria-current={atHome ? "page" : undefined}
           // Посилання на ту саму сторінку не прокручує її: повертаємо нагору самі
@@ -54,7 +55,7 @@ export function Navigation({
         >
           {name}
         </Link>
-        <div className="flex items-center nav-gap-sm">
+        <div data-intro="menu" className="flex items-center nav-gap-sm">
           <nav aria-label={navLabel} className="hidden items-center nav-gap-lg tablet:flex">
             {links.map((link) => {
               // Якір на цій самій сторінці іде звичайним <a>: next/link не прокручує до нього повторно

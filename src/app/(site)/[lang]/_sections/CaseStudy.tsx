@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { CaseContent } from "@/lib/case-markdoc";
 import { isPreviewImage } from "@/lib/preview-image";
 import { CaseBody } from "./CaseBody";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface CaseFact {
   label: string;
@@ -61,18 +62,19 @@ export function CaseStudy({
     <article className="bg-canvas py-section text-ink page-px">
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <header className="flex flex-col items-start gap-4">
-          <Link href={back.href} className={textLink}>
+          <Link data-intro="button" href={back.href} className={textLink}>
             ← {back.label}
           </Link>
-          <h1 lang={contentLang} className="m-0 max-w-full break-words font-body text-display-sm desktop:text-display">
-            {title}
+          <h1 data-intro="title" lang={contentLang} className="m-0 max-w-full break-words font-body text-display-sm desktop:text-display">
+            <IntroWords text={title} />
           </h1>
-          <p lang={contentLang} className="m-0 font-body text-lead">
+          <p data-intro="text" lang={contentLang} className="m-0 font-body text-lead">
             {summary}
           </p>
         </header>
 
         <Image
+          data-intro="media"
           src={cover.src}
           alt={coverAlt}
           width={cover.width}

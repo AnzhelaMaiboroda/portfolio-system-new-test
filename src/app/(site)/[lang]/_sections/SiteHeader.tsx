@@ -25,7 +25,7 @@ export function SiteHeader({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} id="top" className="bg-canvas px-4 text-ink tablet:px-8">
+    <div ref={ref} id="top" data-intro-scope className="bg-canvas px-4 text-ink tablet:px-8">
       {children}
     </div>
   );

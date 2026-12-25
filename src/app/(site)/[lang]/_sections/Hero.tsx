@@ -2,6 +2,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 import { TABLET_MIN } from "@/breakpoints";
 import { Button } from "@/components/Button";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface HeroProps {
   /** Головний заголовок. */
@@ -115,7 +116,7 @@ export function Hero({
       <div className="relative flex flex-1 flex-col">
         {/* Від 901px висота портрета дорівнює висоті екрана (модель видно повністю,
             а не обрізану по плечі), ширина йде за пропорцією aspect-portrait */}
-        <div className="hero-fade relative aspect-portrait w-full tablet:absolute tablet:inset-y-0 tablet:right-0 tablet:flex tablet:aspect-auto tablet:w-1/2 tablet:justify-center">
+        <div data-intro="media" className="hero-fade relative aspect-portrait w-full tablet:absolute tablet:inset-y-0 tablet:right-0 tablet:flex tablet:aspect-auto tablet:w-1/2 tablet:justify-center">
           <HeroBlueprint />
           <div className="relative size-full tablet:aspect-portrait tablet:h-full tablet:w-auto tablet:max-w-full">
             <Image
@@ -133,15 +134,17 @@ export function Hero({
           <div className="grid w-full grid-cols-4 gap-4 page-px tablet:grid-cols-12 tablet:gap-6">
             <div className="col-span-4 flex flex-col items-start cta-gap tablet:col-span-6">
               <div className="flex flex-col gap-8">
-                <h1 className="m-0 font-body text-display-sm text-ink desktop:text-display">
-                  {title}
+                <h1 data-intro="title" className="m-0 font-body text-display-sm text-ink desktop:text-display">
+                  <IntroWords text={title} />
                 </h1>
-                <p className="m-0 font-display text-subtitle text-ink">{tagline}</p>
+                <p data-intro="text" className="m-0 font-display text-subtitle text-ink">{tagline}</p>
               </div>
-              <Button href={ctaHref} size="lg">
-                {ctaLabel}
-                <ArrowRight />
-              </Button>
+              <div data-intro="button">
+                <Button href={ctaHref} size="lg">
+                  {ctaLabel}
+                  <ArrowRight />
+                </Button>
+              </div>
             </div>
           </div>
         </div>

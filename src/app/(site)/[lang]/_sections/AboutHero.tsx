@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { TABLET_MIN } from "@/breakpoints";
 import { BlueprintDecor } from "./BlueprintDecor";
+import { IntroWords } from "../_animations/IntroWords";
 
 export interface AboutHeroProps {
   /** Великий заголовок сторінки (h1). */
@@ -64,14 +65,15 @@ export function AboutHero({ title, subtitle, image, imageAlt, text }: AboutHeroP
         <div className="flex flex-col items-center gap-4 text-center tablet:col-span-8 tablet:col-start-3">
           <h1
             id="about-hero-title"
+            data-intro="title"
             className="m-0 font-body text-display-sm text-ink-on-accent desktop:text-display"
           >
-            {title}
+            <IntroWords text={title} />
           </h1>
-          <p className="m-0 font-display text-subtitle text-ink-on-accent">{subtitle}</p>
+          <p data-intro="text" className="m-0 font-display text-subtitle text-ink-on-accent">{subtitle}</p>
         </div>
 
-        <div className="relative tablet:col-span-8 tablet:col-start-3">
+        <div data-intro="media" className="relative tablet:col-span-8 tablet:col-start-3">
           {/* Креслення виходить за межі фото вбік: ліворуч BlueprintDecor, праворуч деталі. Над і під фото його немає, щоб не заходити під текст. */}
           <div
             aria-hidden="true"
@@ -97,7 +99,7 @@ export function AboutHero({ title, subtitle, image, imageAlt, text }: AboutHeroP
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 tablet:col-span-6 tablet:col-start-4">
+        <div data-intro="text" className="flex flex-col gap-4 tablet:col-span-6 tablet:col-start-4">
           {text.map((paragraph) => (
             <p key={paragraph} className="m-0 font-body text-caption text-ink-on-accent">
               {paragraph}

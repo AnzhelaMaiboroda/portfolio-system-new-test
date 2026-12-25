@@ -1,6 +1,7 @@
 import { Button } from "@/components/Button";
 import { WorkCard, type WorkCardProps } from "@/components/WorkCard";
 import { ProjectTimeline } from "./ProjectTimeline";
+import { IntroWords } from "../_animations/IntroWords";
 
 export type WorksItem = Pick<
   WorkCardProps,
@@ -33,9 +34,14 @@ export function Works({ title, headingLevel = 2, layout = "timeline", items, emp
   return (
     <section id={id} className="bg-canvas py-section text-ink page-px">
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
-        <Heading className="m-0 font-body text-display-sm text-ink desktop:text-display">{title}</Heading>
+        <Heading
+          data-intro={headingLevel === 1 ? "title" : undefined}
+          className="m-0 font-body text-display-sm text-ink desktop:text-display"
+        >
+          {headingLevel === 1 ? <IntroWords text={title} /> : title}
+        </Heading>
         {!items.length ? (
-          <p className="m-0 font-body text-body text-ink-muted">{emptyText}</p>
+          <p data-intro={headingLevel === 1 ? "text" : undefined} className="m-0 font-body text-body text-ink-muted">{emptyText}</p>
         ) : layout === "timeline" ? (
           <ProjectTimeline items={items} itemHeadingLevel={headingLevel === 1 ? 2 : 3} />
         ) : (

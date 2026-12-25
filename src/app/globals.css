@@ -134,6 +134,17 @@
   }
 }
 
+/* Краї рухомого рядка навичок згасають (маска; важлива лише прозорість) */
+@utility marquee-fade {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-ink) 12%,
+    var(--color-ink) 88%,
+    transparent 100%
+  );
+}
+
 html,
 body {
   background: var(--color-canvas);
@@ -198,5 +209,23 @@ body {
   }
   @media (min-width: 1121px) {
     gap: var(--spacing-nav-gap);
+  }
+}
+
+/*
+  Вхідна анімація першого екрана (_animations/Intro): до старту GSAP елементи приховані,
+  щоб не блимали. Без JavaScript і зі «зменшити рух» не ховаємо; якщо скрипт не стартував за 3 с,
+  показуємо все.
+*/
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  html:not([data-intro-done]) [data-intro-scope] [data-intro] {
+    opacity: 0;
+    animation: intro-failsafe 0s 3s forwards;
+  }
+}
+
+@keyframes intro-failsafe {
+  to {
+    opacity: 1;
   }
 }

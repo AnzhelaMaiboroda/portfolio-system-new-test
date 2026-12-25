@@ -4,6 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale, siteContacts } from "@/i18n/dictionaries";
 import { submitContact } from "../actions";
 import banner from "@/assets/contact-banner.jpg";
+import { Intro } from "../_animations/Intro";
 import { ContactChannels } from "../_sections/ContactChannels";
 import { ContactFormBlock } from "../_sections/ContactFormBlock";
 import { ContactBlueprint } from "../_sections/ContactBlueprint";
@@ -24,12 +25,14 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
 
   return (
     <main id="main-content">
+      <Intro>
       <ContactIntro
         title={page.title}
         subtitle={page.subtitle}
         image={banner}
         imageAlt={page.bannerAlt}
       />
+      </Intro>
       <ContactChannels
         title={page.channelsTitle}
         email={siteContacts.email}

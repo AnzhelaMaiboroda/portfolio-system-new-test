@@ -8,6 +8,7 @@ import serviceResearch from "@/assets/service-research.webp";
 import serviceAudit from "@/assets/service-audit.webp";
 import serviceSystem from "@/assets/service-system.webp";
 import { submitContact } from "./actions";
+import { Intro } from "./_animations/Intro";
 import { About } from "./_sections/About";
 import { Contact } from "./_sections/Contact";
 import { Hero } from "./_sections/Hero";
@@ -28,6 +29,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
   return (
     <>
+    <Intro>
     <Hero
       title={t.title}
       tagline={t.tagline}
@@ -37,6 +39,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       imageAlt={t.portraitAlt}
       footer={<SkillsBar skills={[...t.skills]} label={t.skillsLabel} />}
     />
+    </Intro>
     <Services
       title={t.servicesTitle}
       intro={t.servicesIntro}
