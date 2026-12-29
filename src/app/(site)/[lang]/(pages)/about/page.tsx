@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import aboutPhoto from "@/assets/about-page.webp";
 import { pageMetadata } from "@/lib/seo";
 import { getDictionary, hasLocale } from "@/i18n/dictionaries";
-import { Reveal } from "../_animations/Reveal";
-import { Intro } from "../_animations/Intro";
-import { AboutApproach } from "../_sections/AboutApproach";
-import { AboutHero } from "../_sections/AboutHero";
-import { AboutNext } from "../_sections/AboutNext";
-import { AboutTools } from "../_sections/AboutTools";
+import { Reveal } from "../../_animations/Reveal";
+import { Intro } from "../../_animations/Intro";
+import { AboutApproach } from "../../_sections/AboutApproach";
+import { AboutHero } from "../../_sections/AboutHero";
+import { AboutNext } from "../../_sections/AboutNext";
+import { AboutTools } from "../../_sections/AboutTools";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;

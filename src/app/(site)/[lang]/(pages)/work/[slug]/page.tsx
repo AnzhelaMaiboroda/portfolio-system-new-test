@@ -4,10 +4,10 @@ import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCase, getCases, getPublishedCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
-import { Reveal } from "../../_animations/Reveal";
-import { Intro } from "../../_animations/Intro";
-import { CaseStudy } from "../../_sections/CaseStudy";
-import { Works } from "../../_sections/Works";
+import { Reveal } from "../../../_animations/Reveal";
+import { Intro } from "../../../_animations/Intro";
+import { CaseStudy } from "../../../_sections/CaseStudy";
+import { Works } from "../../../_sections/Works";
 
 // Усі опубліковані кейси готові наперед (generateStaticParams). Інші адреси (чернетка, помилка в slug)
 // чекають на відповідь сервера без заглушки й отримують справжній статус 404

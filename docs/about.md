@@ -1,6 +1,6 @@
 # Сторінка «Про мене»: опис
 
-**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/(site)/[lang]/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutTools`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
+**Стан: реалізовано.** Сторінка зроблена за цим описом (`src/app/(site)/[lang]/(pages)/about/page.tsx`, секції `AboutHero`, `AboutApproach`, `AboutTools`, `AboutNext`). Що має бути на `/uk/about` і `/en/about`. Складено з PDF «Сторінка «Про мене»: опис зверху вниз», `docs/homepage.md`, `docs/layout.md`, `CLAUDE.md`. Якщо щось розходиться з `@theme`, правда в `@theme`.
 
 Мета: пояснити, хто така Єва, чим архітектурний досвід корисний у UX/UI, і привести до форми заявки. Аудиторія: власники бізнесів і арт-директори, які шукають стажера або Junior.
 

@@ -4,9 +4,9 @@ import { getDictionary, hasLocale } from "@/i18n/dictionaries";
 import { pageMetadata } from "@/lib/seo";
 import { getCases } from "@/lib/work";
 import { toCard } from "@/lib/work-items";
-import { Reveal } from "../_animations/Reveal";
-import { Intro } from "../_animations/Intro";
-import { Works } from "../_sections/Works";
+import { Reveal } from "../../_animations/Reveal";
+import { Intro } from "../../_animations/Intro";
+import { Works } from "../../_sections/Works";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/work">): Promise<Metadata> {
   const { lang } = await params;
