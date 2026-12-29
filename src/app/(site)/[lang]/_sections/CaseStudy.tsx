@@ -120,7 +120,7 @@ export function CaseStudy({
               </div>
             ) : null}
           </dl>
-          <div lang={bodyLang} className="min-w-0 tablet:col-span-8">
+          <div lang={bodyLang} className="min-w-0 tablet:col-span-8 desktop:col-span-7">
             <CaseBody content={body} />
           </div>
         </div>

@@ -273,7 +273,7 @@ export function Contact({ title, description, form, action, more }: ContactProps
               {more.before}
               <Link
                 href={more.href}
-                className="rounded-control text-ink underline underline-offset-4 outline-offset-4 outline-accent hover:no-underline focus-visible:outline-2"
+                className="rounded-control py-3 text-ink underline underline-offset-4 outline-offset-4 outline-accent hover:no-underline focus-visible:outline-2"
               >
                 {more.link}
               </Link>

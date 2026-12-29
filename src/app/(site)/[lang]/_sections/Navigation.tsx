@@ -42,7 +42,7 @@ export function Navigation({
 
   return (
     <header className="relative z-30 border-b border-line">
-      <div className="flex items-center justify-between page-px py-2 tablet:py-4">
+      <div className="flex items-center justify-between py-2 tablet:page-px tablet:py-4">
         <Link
           data-intro="logo"
           href={homeHref}
@@ -67,7 +67,7 @@ export function Navigation({
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={
-                    "-mx-3 rounded-control px-3 py-2 font-body text-body whitespace-nowrap outline-offset-4 outline-accent transition-colors duration-200 focus-visible:outline-2 " +
+                    "-mx-3 inline-flex min-h-touch items-center rounded-control px-3 py-2 font-body text-body whitespace-nowrap outline-offset-4 outline-accent transition-colors duration-200 focus-visible:outline-2 " +
                     (active ? "bg-accent text-ink-on-accent" : "text-ink decoration-accent decoration-2 underline-offset-8 hover:underline")
                   }
                 >

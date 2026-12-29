@@ -121,7 +121,7 @@ export function MobileMenu({
       <nav
         aria-label={label}
         hidden={!open}
-        className="absolute inset-x-4 top-full z-20 mt-2 animate-menu-in rounded-control bg-overlay p-4 motion-reduce:animate-menu-fade"
+        className="absolute inset-x-0 top-full z-20 mt-2 animate-menu-in rounded-control border border-line bg-overlay p-4 motion-reduce:animate-menu-fade"
       >
         <ul id={listId} className="m-0 flex list-none flex-col gap-2 p-0">
           {links.map((link) => {
