@@ -18,7 +18,8 @@ export default async function NotFound() {
           <IntroWords text={t.title} />
         </h1>
         <p data-intro="text" className="m-0 font-body text-body text-ink-muted">{t.text}</p>
-        <div data-intro="button">
+        <div data-intro="button" className="flex flex-wrap gap-4">
+          <Button href={`/${lang}`}>{t.home}</Button>
           <Button href={`/${lang}/work`} variant="secondary">
             {t.cta}
           </Button>

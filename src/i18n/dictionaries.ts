@@ -143,6 +143,7 @@ const dictionaries = {
     notFound: {
       title: "Сторінку не знайдено",
       text: "Такої сторінки немає або вона ще не опублікована.",
+      home: "На головну",
       cta: "Усі проєкти",
     },
     // Тексти форми заявки: з таблиці текстів секції «Contact & Connect»
@@ -325,6 +326,7 @@ const dictionaries = {
     notFound: {
       title: "Page not found",
       text: "This page does not exist or is not published yet.",
+      home: "Home page",
       cta: "All projects",
     },
     // Form texts: from the "Contact & Connect" texts table
