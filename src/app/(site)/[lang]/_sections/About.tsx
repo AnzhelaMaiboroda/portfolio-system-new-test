@@ -47,22 +47,20 @@ export function About({
         <div className="grid grid-cols-1 items-center gap-8 pt-8 tablet:grid-cols-12 tablet:items-center tablet:gap-6 tablet:pt-gutter">
           <div className="relative flex flex-col pb-8 tablet:col-span-6 tablet:pb-0">
             <BlueprintDecor />
-            <div data-reveal="photo" data-parallax className="relative aspect-cover w-3/5 overflow-hidden rounded-card">
+            <div data-reveal="photo" className="relative w-3/5">
               <Image
                 src={photos[0]}
                 alt={photoAlts[0]}
-                fill
                 sizes={photoSizes}
-                className="rounded-card object-cover"
+                className="h-auto w-full rounded-card"
               />
             </div>
-            <div data-reveal="photo" data-parallax className="relative -mt-8 ml-auto aspect-cover w-3/5 rotate-3 overflow-hidden rounded-card">
+            <div data-reveal="photo" className="relative -mt-3 ml-auto w-3/5 rotate-3">
               <Image
                 src={photos[1]}
                 alt={photoAlts[1]}
-                fill
                 sizes={photoSizes}
-                className="rounded-card object-cover"
+                className="h-auto w-full rounded-card"
               />
             </div>
           </div>
