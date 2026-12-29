@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import design from "@/assets/service-design.webp";
-import spatial from "@/assets/service-spatial.webp";
+import design from "@/assets/service-design.jpg";
+import spatial from "@/assets/service-spatial.jpg";
 import { Services } from "./Services";
 
 const meta = {
