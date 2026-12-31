@@ -165,6 +165,10 @@ export default config({
               description: "For example: Figma prototype, Presentation.",
               validation: { isRequired: true },
             }),
+            labelEn: fields.text({
+              label: "Link text (English)",
+              description: "Shown on the English site. If empty, the text above is shown.",
+            }),
             url: fields.url({
               label: "Address",
               description: "The full address, starting with https://",

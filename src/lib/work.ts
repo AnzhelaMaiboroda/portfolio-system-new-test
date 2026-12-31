@@ -152,7 +152,7 @@ async function readCase(source: Source, slug: string, lang: Locale): Promise<Cas
     statusNote: en?.statusNote || entry.status.note,
     team: en?.team || entry.team,
     tools: [...entry.tools],
-    links: entry.links.map((link) => ({ label: link.label, url: link.url ?? "" })),
+    links: entry.links.map((link) => ({ label: (en && link.labelEn) || link.label, url: link.url ?? "" })),
     body: toRenderable(node, images),
     ogImage: entry.ogImage ? await source.image(entry.ogImage) : undefined,
     bodyLang: en && !hasTranslation ? "uk" : undefined,
